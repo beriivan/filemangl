@@ -1,0 +1,16 @@
+# FileManGL
+
+> FileManGL is an open-source React file manager component with a WebGL2-accelerated interface. It provides folder navigation, file upload, preview and ACL-based access control. Works with React 18 and 19.
+
+## Links
+
+- [Demo and documentation](https://filemangl.truncgil.com/): live demo and docs site
+- [GitHub repository](https://github.com/umitunc/filemangl): source code and issue tracker
+- [npm package](https://www.npmjs.com/package/filemangl): install with `npm install filemangl`
+
+## Details
+
+- License: MIT
+- Requires: React >= 18 and react-dom >= 18
+- Language: TypeScript
+- Author: Truncgil Teknoloji (https://www.truncgil.com)
