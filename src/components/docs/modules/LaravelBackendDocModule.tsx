@@ -170,9 +170,9 @@ class FileManGLConnectorController extends Controller
 export const LaravelBackendDocModule: IDocModuleDefinition = {
   id: 'laravel_backend',
   stepNumber: 3,
-  title: '3. Laravel 10/11 Disk & ACL Backend',
-  subtitle: 'PHP 8.3 Sanctum Rotaları, Sandbox Güvenlik Duvarı ve Kota Servisi',
-  badge: 'PHP 8.3',
+  titleKey: 'docs.laravel_backend.title',
+  subtitleKey: 'docs.laravel_backend.subtitle',
+  badgeKey: 'docs.laravel_backend.badge',
   routeSlug: '/documentation/laravel',
   solidFocus: ['SRP', 'OCP', 'DIP'],
   searchKeywords: ['laravel', 'php', 'sanctum', 'storage', 'controller', 'chmod', 'quota'],

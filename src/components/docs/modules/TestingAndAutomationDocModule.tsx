@@ -102,9 +102,9 @@ describe('Windows 11 Drag & Drop + Marquee Selection Isolation', () => {
 export const TestingAndAutomationDocModule: IDocModuleDefinition = {
   id: 'testing_automation',
   stepNumber: 8,
-  title: '8. UX/UI Test Otomasyonu (Vitest)',
-  subtitle: 'Birim, Entegrasyon, Sürükle-Bırak, Çoklu Sekme ve WebGL2 Otomasyon Testleri',
-  badge: '26+ Tests',
+  titleKey: 'docs.testing_automation.title',
+  subtitleKey: 'docs.testing_automation.subtitle',
+  badgeKey: 'docs.testing_automation.badge',
   routeSlug: '/documentation/testing',
   solidFocus: ['SRP', 'LSP', 'DIP'],
   searchKeywords: ['test', 'vitest', 'automation', 'otomasyon', 'drag', 'drop', 'marquee'],

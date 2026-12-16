@@ -120,9 +120,9 @@ export function authorizeFileWrite(
 export const PermissionQuotaDocModule: IDocModuleDefinition = {
   id: 'permission_engine',
   stepNumber: 5,
-  title: '5. Hibrit ACL + POSIX + Kota Motoru',
-  subtitle: '5 Katmanlı NTFS ACL, POSIX 0755, Klasör Kilidi ve MB Kota Denetimi',
-  badge: 'Zero-Trust',
+  titleKey: 'docs.permission_engine.title',
+  subtitleKey: 'docs.permission_engine.subtitle',
+  badgeKey: 'docs.permission_engine.badge',
   routeSlug: '/documentation/permissions',
   solidFocus: ['SRP', 'OCP'],
   searchKeywords: ['acl', 'posix', '0755', 'permission', 'quota', 'lock', 'eacces', 'enospc'],

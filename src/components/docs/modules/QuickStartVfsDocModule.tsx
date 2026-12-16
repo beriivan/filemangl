@@ -491,11 +491,10 @@ npx filemangl demo`}
               key={tab.id}
               type="button"
               onClick={() => setCatFilter(tab.id)}
-              className={`px-3 py-1.5 rounded-lg text-xs font-semibold border transition ${
-                catFilter === tab.id
+              className={`px-3 py-1.5 rounded-lg text-xs font-semibold border transition ${catFilter === tab.id
                   ? 'bg-blue-600 text-white border-blue-500'
                   : 'bg-slate-900/80 text-slate-300 border-slate-800 hover:bg-slate-800'
-              }`}
+                }`}
             >
               {tab.label}
             </button>
@@ -703,9 +702,9 @@ const vaultConfig = { ...DEFAULT_FILE_MANAGER_CONFIG, ...CONFIG_PRESETS.zero_tru
 export const QuickStartVfsDocModule: IDocModuleDefinition = {
   id: 'quickstart',
   stepNumber: 1,
-  title: '1. Kurulum, Props & Config Referansı',
-  subtitle: '<FileManGL /> Props, IFileManagerConfig (34 Özellik), Tema/Radius ve Yükleme Ayarları',
-  badge: 'Props & API',
+  titleKey: 'docs.quickstart.title',
+  subtitleKey: 'docs.quickstart.subtitle',
+  badgeKey: 'docs.quickstart.badge',
   routeSlug: '/documentation/quickstart',
   solidFocus: ['SRP', 'DIP'],
   searchKeywords: [

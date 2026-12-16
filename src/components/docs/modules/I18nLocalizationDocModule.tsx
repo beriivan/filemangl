@@ -93,9 +93,9 @@ export function CustomToolbarButton() {
 export const I18nLocalizationDocModule: IDocModuleDefinition = {
   id: 'i18n_localization',
   stepNumber: 7,
-  title: '7. Çoklu Dil (i18n JSON: TR / EN / DE / RU)',
-  subtitle: 'tr.json, en.json, de.json, ru.json Sözlükleri, useI18n Hook ve Dil Ayarları',
-  badge: 'i18n JSON',
+  titleKey: 'docs.i18n_localization.title',
+  subtitleKey: 'docs.i18n_localization.subtitle',
+  badgeKey: 'docs.i18n_localization.badge',
   routeSlug: '/documentation/i18n',
   solidFocus: ['OCP', 'DIP'],
   searchKeywords: ['i18n', 'json', 'tr', 'en', 'de', 'ru', 'localization', 'ceviri', 'dil'],

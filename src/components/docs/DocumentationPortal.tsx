@@ -8,6 +8,7 @@ import {
   filterDocModules,
   getDocModuleById,
 } from './registry/docModuleRegistry';
+import { useI18n } from '../../core/i18n/I18nProvider'; // çeviri hook'u
 
 export type { DocSectionId } from './contracts/docTypes';
 
@@ -27,7 +28,7 @@ export const DocumentationPortal: React.FC<DocumentationPortalProps> = ({
   const [activeSubId, setActiveSubId] = useState<string>('');
   const [searchQuery, setSearchQuery] = useState<string>('');
   const [sidebarCollapsed, setSidebarCollapsed] = useState<boolean>(false);
-
+  const { t } = useI18n();
   // Resizable Sidebar Width (persisted in localStorage)
   const [sidebarWidth, setSidebarWidth] = useState<number>(() => {
     try {
@@ -108,8 +109,8 @@ export const DocumentationPortal: React.FC<DocumentationPortalProps> = ({
   }, [isResizing]);
 
   const filteredModules = useMemo(() => {
-    return filterDocModules(searchQuery);
-  }, [searchQuery]);
+    return filterDocModules(searchQuery,t);
+  }, [searchQuery,t]);
 
   const activeModule = useMemo(
     () => getDocModuleById(activeDoc),
@@ -226,7 +227,7 @@ export const DocumentationPortal: React.FC<DocumentationPortalProps> = ({
               >
                 {DOC_MODULE_REGISTRY.map((m) => (
                   <option key={m.id} value={m.id}>
-                    {m.title} ({m.badge})
+                    {t(m.titleKey)} ({t(m.badgeKey)})
                   </option>
                 ))}
               </select>
@@ -292,7 +293,7 @@ export const DocumentationPortal: React.FC<DocumentationPortalProps> = ({
                       </span>
                       <div className="min-w-0 flex-1">
                         <div className="text-xs font-semibold leading-snug break-words">
-                          {item.title}
+                          {t(item.titleKey)}
                         </div>
                         <div className="text-[10px] text-slate-400 mt-0.5 font-mono">
                           {item.routeSlug}
@@ -302,7 +303,7 @@ export const DocumentationPortal: React.FC<DocumentationPortalProps> = ({
 
                     <div className="flex items-center gap-1 pr-2 shrink-0">
                       <span className="text-[10px] font-mono px-1.5 py-0.5 rounded bg-slate-950 text-slate-300 border border-slate-800">
-                        {item.badge}
+                        {t(item.badgeKey)}
                       </span>
                       {subItems.length > 0 && (
                         <button
@@ -421,7 +422,7 @@ export const DocumentationPortal: React.FC<DocumentationPortalProps> = ({
                 {activeModule.routeSlug}
               </span>
               <span className="hidden sm:inline">•</span>
-              <span className="text-xs text-slate-300 font-sans">{activeModule.subtitle}</span>
+              <span className="text-xs text-slate-300 font-sans">{t(activeModule.subtitleKey)}</span>
             </div>
 
             {activeModule.subItems && activeModule.subItems.length > 0 && (
@@ -460,7 +461,7 @@ export const DocumentationPortal: React.FC<DocumentationPortalProps> = ({
               </span>
               <div className="text-left min-w-0">
                 <div className="text-[10px] text-slate-400">Önceki Bölüm</div>
-                <div className="font-semibold text-white">{prevModule.title}</div>
+                <div className="font-semibold text-white">{t(prevModule.titleKey)}</div>
               </div>
             </button>
           ) : (
@@ -474,7 +475,7 @@ export const DocumentationPortal: React.FC<DocumentationPortalProps> = ({
             >
               <div className="text-left sm:text-right min-w-0">
                 <div className="text-[10px] text-slate-400">Sonraki Bölüm</div>
-                <div className="font-semibold text-white">{nextModule.title}</div>
+                <div className="font-semibold text-white">{t(nextModule.titleKey)}</div>
               </div>
               <span className="material-symbols-outlined shrink-0" style={{ fontSize: '16px' }}>
                 arrow_forward
