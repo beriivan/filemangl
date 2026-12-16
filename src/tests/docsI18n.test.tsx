@@ -1,0 +1,32 @@
+import { describe, it, expect } from 'vitest';
+import tr from '../core/i18n/locales/tr.json';
+import en from '../core/i18n/locales/en.json';
+import de from '../core/i18n/locales/de.json';
+import ru from '../core/i18n/locales/ru.json';
+import { DOC_MODULE_REGISTRY } from '../components/docs/registry/docModuleRegistry';
+
+function collectKeys(node: object, prefix = ''): string[] {
+    return Object.entries(node).flatMap(([key, value]) => {
+        const path = prefix ? `${prefix}.${key}` : key;
+        if (typeof value !== 'object' || value == null) return [path];
+        return collectKeys(value, path);
+    });
+}
+describe('docs çeviri anahtarları', () => {
+    const trKeys = collectKeys(tr.docs).sort();
+
+    it("her docs bölümünün title, subtitle, ve badge anahtarı vardır", () => {
+        for (const { id } of DOC_MODULE_REGISTRY) {
+            expect(trKeys).toEqual(
+                expect.arrayContaining([`${id}.title`, `${id}.subtitle`, `${id}.badge`])
+            );
+        }
+    });
+    it.each([
+        ['en', en],
+        ['de', de],
+        ['ru', ru],
+    ])('%s sözlüğü tr ile aynı docs anahtarlarına sahiptir', (_locale, dict) => {
+        expect(collectKeys(dict.docs).sort()).toEqual(trKeys);
+    });
+});
