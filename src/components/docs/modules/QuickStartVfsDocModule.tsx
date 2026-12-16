@@ -491,9 +491,9 @@ npx filemangl demo`}
               key={tab.id}
               type="button"
               onClick={() => setCatFilter(tab.id)}
-              className={`px-3 py-1.5 rounded-lg text-xs font-semibold border transition ${catFilter === tab.id
-                  ? 'bg-blue-600 text-white border-blue-500'
-                  : 'bg-slate-900/80 text-slate-300 border-slate-800 hover:bg-slate-800'
+              className={`px-3 py-1.5 rounded-lg text-xs font-semibold border transition ${catFilter === tab.id 
+                  ? 'bg-blue-600 text-white border-blue-500' 
+                  : 'bg-slate-900/80 text-slate-300 border-slate-800 hover:bg-slate-800' 
                 }`}
             >
               {tab.label}
