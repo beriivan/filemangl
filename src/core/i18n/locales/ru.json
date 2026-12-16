@@ -143,5 +143,15 @@
     "mountLabel": "Точка монтирования диска",
     "blockedExtLabel": "Заблокированные расширения",
     "languageLabel": "Язык интерфейса (i18n Locale)"
+  },
+    "docs": {
+    "quickstart": { "title": "1. Установка, Props и справочник Config", "subtitle": "<FileManGL /> Props, IFileManagerConfig (34 параметра), тема/радиус и настройки загрузки", "badge": "Props & API" },
+    "connector_spec": { "title": "2. Универсальный протокол коннектора", "subtitle": "Стандартная схема команд JSON/Multipart и архитектура RestConnectorDriver", "badge": "JSON Spec" },
+    "laravel_backend": { "title": "3. Laravel 10/11 Disk & ACL Backend", "subtitle": "Маршруты PHP 8.3 Sanctum, защита песочницы и сервис квот", "badge": "PHP 8.3" },
+    "nodejs_backend": { "title": "4. Node.js / Express Disk Connector", "subtitle": "TypeScript Sandbox Guard, POSIX Chmod и мультиарендное подключение дисков", "badge": "Node 20+" },
+    "permission_engine": { "title": "5. Гибридный движок ACL + POSIX + квоты", "subtitle": "5-уровневый NTFS ACL, POSIX 0755, блокировка папок и контроль квоты в МБ", "badge": "Zero-Trust" },
+    "solid_architecture": { "title": "6. Архитектура SOLID и конвейер WebGL", "subtitle": "Примеры кода SRP, OCP, LSP, ISP, DIP, драйвер S3 и движок шейдеров GLSL", "badge": "SOLID + GPU" },
+    "i18n_localization": { "title": "7. Локализация (i18n JSON: TR / EN / DE / RU)", "subtitle": "Словари tr.json, en.json, de.json, ru.json, хук useI18n и настройки языка", "badge": "i18n JSON" },
+    "testing_automation": { "title": "8. Автоматизация UX/UI-тестов (Vitest)", "subtitle": "Модульные, интеграционные, Drag-and-Drop, многовкладочные и WebGL2-тесты", "badge": "26+ Tests" }
   }
 }

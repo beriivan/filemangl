@@ -143,5 +143,48 @@
     "mountLabel": "Disk Mount Yolu (Mount Point)",
     "blockedExtLabel": "Global Yasaklı Uzantılar",
     "languageLabel": "Arayüz Dili (i18n Locale)"
+  },
+    "docs": {
+    "quickstart": {
+      "title": "1. Kurulum, Props & Config Referansı",
+      "subtitle": "<FileManGL /> Props, IFileManagerConfig (34 Özellik), Tema/Radius ve Yükleme Ayarları",
+      "badge": "Props & API"
+    },
+    "connector_spec": {
+      "title": "2. Universal Connector Protokolü",
+      "subtitle": "Standart JSON/Multipart Komut Şeması ve RestConnectorDriver Mimarisi",
+      "badge": "JSON Spec"
+    },
+    "laravel_backend": {
+      "title": "3. Laravel 10/11 Disk & ACL Backend",
+      "subtitle": "PHP 8.3 Sanctum Rotaları, Sandbox Güvenlik Duvarı ve Kota Servisi",
+      "badge": "PHP 8.3"
+    },
+    "nodejs_backend": {
+      "title": "4. Node.js / Express Disk Connector",
+      "subtitle": "TypeScript Sandbox Guard, POSIX Chmod ve Multi-Tenant Disk Bağlama",
+      "badge": "Node 20+"
+    },
+    "permission_engine": {
+      "title": "5. Hibrit ACL + POSIX + Kota Motoru",
+      "subtitle": "5 Katmanlı NTFS ACL, POSIX 0755, Klasör Kilidi ve MB Kota Denetimi",
+      "badge": "Zero-Trust"
+    },
+    "solid_architecture": {
+      "title": "6. SOLID Mimari & WebGL Pipeline",
+      "subtitle": "SRP, OCP, LSP, ISP, DIP Kod Örnekleri, S3 Sürücüsü ve GLSL Shader Motoru",
+      "badge": "SOLID + GPU"
+    },
+    "i18n_localization": {
+      "title": "7. Çoklu Dil (i18n JSON: TR / EN / DE / RU)",
+      "subtitle": "tr.json, en.json, de.json, ru.json Sözlükleri, useI18n Hook ve Dil Ayarları",
+      "badge": "i18n JSON"
+    },
+    "testing_automation": {
+      "title": "8. UX/UI Test Otomasyonu (Vitest)",
+      "subtitle": "Birim, Entegrasyon, Sürükle-Bırak, Çoklu Sekme ve WebGL2 Otomasyon Testleri",
+      "badge": "26+ Tests"
+    }
   }
 }
+
