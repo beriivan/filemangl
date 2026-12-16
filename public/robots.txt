@@ -1,0 +1,34 @@
+# FileManGL (https://filemangl.truncgil.com/) — GEO & AI Search Optimized robots.txt
+User-agent: Googlebot
+Allow: /
+
+User-agent: Bingbot
+Allow: /
+
+User-agent: OAI-SearchBot
+Allow: /
+
+User-agent: ChatGPT-User
+Allow: /
+
+User-agent: PerplexityBot
+Allow: /
+
+User-agent: ClaudeBot
+Allow: /
+
+User-agent: anthropic-ai
+Allow: /
+
+User-agent: Google-Extended
+Allow: /
+
+User-agent: GPTBot
+Allow: /
+
+User-agent: *
+Allow: /
+
+Content-Signal: search=yes, ai-retrieval=yes, ai-train=no
+
+Sitemap: https://filemangl.truncgil.com/sitemap.xml

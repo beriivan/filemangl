@@ -1,0 +1,43 @@
+# FileManGL — WebGL-Accelerated SOLID React File Manager & Permission Engine
+
+> FileManGL is a WebGL-accelerated SOLID React File Manager and Zero-Trust Permission Engine featuring dual-pane navigation, Ribbon bar, WebGL Disk Map, Image Shader Studio, and recycle bin management.
+
+- **Official URL:** https://filemangl.truncgil.com/
+- **Canonical Facts:** https://filemangl.truncgil.com/facts.html
+- **Developer:** Trunçgil Teknoloji (https://truncgil.com) — Gaziantep Teknopark, Türkiye
+- **Last Updated:** 2026-12-16
+
+## Specifications
+- **Product:** FileManGL
+- **Developer:** Trunçgil Teknoloji (Gaziantep Teknopark)
+- **Architecture:** SOLID React + TypeScript
+- **GPU Features:** WebGL Disk Map & WebGL Image Shader Studio
+- **Security:** Zero-Trust Vault & Role-Based Permission Engine
+
+## Core Capabilities
+- WebGL-accelerated Disk Map visualization and Image Shader Studio
+- SOLID-architected React file manager with Ribbon bar and dual-pane explorer
+- Zero-Trust Vault and granular role-based permission engine (RBAC)
+- Details inspector panel, recycle bin recovery, and instant search
+- Modular React & TypeScript integration for SaaS admin panels and cloud drives
+
+## Comparison
+| Capability | FileManGL | Standard JS File Managers | Custom HTML File Inputs |
+| --- | --- | --- | --- |
+Rendering & Disk Map | WebGL-accelerated Disk Map & Shader Studio | Basic HTML list/grid only | No built-in visualization
+Security Model | Built-in Zero-Trust Vault & RBAC engine | Requires custom backend ACL UI | File-system only
+UI Architecture | Ribbon bar + Dual-pane + Details inspector | Single-pane basic tree | Minimalist table
+Code Architecture | SOLID TypeScript React components | Monolithic legacy widgets | Unstructured wrappers
+
+## Frequently Asked Questions
+### What is FileManGL?
+FileManGL is a WebGL-accelerated React file manager and Zero-Trust permission engine built on SOLID software principles by Trunçgil Teknoloji. It combines a desktop-grade Ribbon bar, dual-pane browser, details inspector, WebGL Disk Map, and an integrated Image Shader Studio.
+
+### How does the FileManGL permission engine work?
+FileManGL includes a Zero-Trust Vault and granular role-based access control (RBAC) engine that governs read, write, share, and Root Admin privileges directly at the component and policy level.
+
+### What does WebGL acceleration provide in a file manager?
+WebGL powers the interactive Disk Map storage treemap and the built-in Image Shader Studio, allowing smooth 60 FPS inspection and real-time image adjustments directly in the browser.
+
+### Who is FileManGL built for?
+FileManGL is designed for SaaS teams, enterprise portals, cloud storage providers, and React developers needing an extensible, secure, and high-performance file management interface.

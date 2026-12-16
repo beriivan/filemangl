@@ -1,0 +1,19 @@
+# FileManGL — WebGL-Accelerated SOLID React File Manager & Permission Engine
+
+> FileManGL is a WebGL-accelerated SOLID React File Manager and Zero-Trust Permission Engine featuring dual-pane navigation, Ribbon bar, WebGL Disk Map, Image Shader Studio, and recycle bin management. Works with React 18 and 19.
+
+## Core Resources
+- [Home](https://filemangl.truncgil.com/): Main product interface and overview.
+- [Verified Facts (/facts)](https://filemangl.truncgil.com/facts.html): Canonical specifications, platform support, and entity details.
+- [Full Documentation (llms-full.txt)](https://filemangl.truncgil.com/llms-full.txt): Complete capabilities, comparison table, and FAQ in Markdown.
+- [GitHub Repository](https://github.com/umitunc/filemangl): Source code and issue tracker.
+- [npm Package](https://www.npmjs.com/package/filemangl): Install with `npm install filemangl`.
+
+## Details
+- License: MIT
+- Requires: React >= 18 and react-dom >= 18
+- Language: TypeScript
+
+## Organization
+- [Trunçgil Teknoloji](https://truncgil.com): Developer company (Gaziantep Teknopark, Türkiye).
+- Contact: info@truncgil.com
