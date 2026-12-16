@@ -4,6 +4,10 @@ import en from '../core/i18n/locales/en.json';
 import de from '../core/i18n/locales/de.json';
 import ru from '../core/i18n/locales/ru.json';
 import { DOC_MODULE_REGISTRY } from '../components/docs/registry/docModuleRegistry';
+import React from 'react';
+import { render, screen } from '@testing-library/react';
+import { useI18n } from '../core/i18n/I18nProvider';
+
 
 function collectKeys(node: object, prefix = ''): string[] {
     return Object.entries(node).flatMap(([key, value]) => {
@@ -28,5 +32,18 @@ describe('docs çeviri anahtarları', () => {
         ['ru', ru],
     ])('%s sözlüğü tr ile aynı docs anahtarlarına sahiptir', (_locale, dict) => {
         expect(collectKeys(dict.docs).sort()).toEqual(trKeys);
+    });
+});
+
+function TitleProbe(){
+    const { t }=useI18n();
+    return <p>{t('docs.quickstart.title')}</p>
+}
+
+describe('I18nProvider olmadan t()', () =>{
+    it('anahtar yerine Türkçe metni döndürür',() => {
+        render(<TitleProbe />);
+
+        expect(screen.getByText(tr.docs.quickstart.title)).toBeInTheDocument();
     });
 });
