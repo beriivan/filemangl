@@ -8,6 +8,13 @@ import {
   filterDocModules,
   getDocModuleById,
 } from './registry/docModuleRegistry';
+import {
+  INITIAL_EXPANDED_MODULES,
+  SIDEBAR_DEFAULT_WIDTH,
+  SIDEBAR_MAX_WIDTH,
+  SIDEBAR_MIN_WIDTH,
+  SIDEBAR_STORAGE_KEY,
+} from './portal/portalConstants'; // taşıdığımız sabitleri geri getirir
 import { useI18n } from '../../core/i18n/I18nProvider'; // çeviri hook'u
 
 export type { DocSectionId } from './contracts/docTypes';
@@ -16,10 +23,7 @@ interface DocumentationPortalProps {
   initialSection?: DocSectionId;
 }
 
-const SIDEBAR_MIN_WIDTH = 240;
-const SIDEBAR_MAX_WIDTH = 560;
-const SIDEBAR_DEFAULT_WIDTH = 340;
-const SIDEBAR_STORAGE_KEY = 'filemangl_docs_sidebar_width';
+
 
 export const DocumentationPortal: React.FC<DocumentationPortalProps> = ({
   initialSection = 'quickstart',
@@ -47,17 +51,10 @@ export const DocumentationPortal: React.FC<DocumentationPortalProps> = ({
     startWidth: SIDEBAR_DEFAULT_WIDTH,
   });
 
-  // Expandable / Dropdown sections state in sidebar
-  const [expandedModules, setExpandedModules] = useState<Record<string, boolean>>(() => ({
-    quickstart: true,
-    connector_spec: true,
-    laravel_backend: false,
-    nodejs_backend: false,
-    permission_engine: true,
-    solid_architecture: false,
-    i18n_localization: false,
-    testing_automation: false,
-  }));
+    // Expandable / Dropdown sections state in sidebar
+  const [expandedModules, setExpandedModules] = useState<Record<string, boolean>>(
+    () => ({ ...INITIAL_EXPANDED_MODULES }) // sabitin kopyasıyla başla
+  );
 
   useEffect(() => {
     if (initialSection) {
