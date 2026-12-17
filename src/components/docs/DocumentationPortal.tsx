@@ -14,14 +14,13 @@ import {
   SIDEBAR_MAX_WIDTH,
   SIDEBAR_MIN_WIDTH,
   SIDEBAR_STORAGE_KEY,
-} from './portal/portalConstants'; // taşıdığımız sabitleri geri getirir
-import { useI18n } from '../../core/i18n/I18nProvider'; // çeviri hook'u
+} from './portal/portalConstants';
+import { useI18n } from '../../core/i18n/I18nProvider';
+import type { DocumentationPortalProps } from './portal/portalTypes';
 
 export type { DocSectionId } from './contracts/docTypes';
 
-interface DocumentationPortalProps {
-  initialSection?: DocSectionId;
-}
+
 
 
 
