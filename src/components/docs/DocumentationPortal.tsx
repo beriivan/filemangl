@@ -1,4 +1,4 @@
-import React, { useCallback, useEffect, useMemo, useRef, useState } from 'react';
+import React, { useEffect, useMemo, useState } from 'react';
 import {
   DocSectionId,
   DocSubSectionItem,
@@ -8,13 +8,7 @@ import {
   filterDocModules,
   getDocModuleById,
 } from './registry/docModuleRegistry';
-import {
-  INITIAL_EXPANDED_MODULES,
-  SIDEBAR_DEFAULT_WIDTH,
-  SIDEBAR_MAX_WIDTH,
-  SIDEBAR_MIN_WIDTH,
-  SIDEBAR_STORAGE_KEY,
-} from './portal/portalConstants';
+import { INITIAL_EXPANDED_MODULES } from './portal/portalConstants';
 import { useI18n } from '../../core/i18n/I18nProvider';
 import type { DocumentationPortalProps } from './portal/portalTypes';
 import {
@@ -24,6 +18,7 @@ import {
   getResizeGripClass,
   getResizeHandleClass,
 } from './portal/portalStyles';
+import { useSidebarResize } from './portal/useSidebarResize';
 
 export type { DocSectionId } from './contracts/docTypes';
 
@@ -39,23 +34,8 @@ export const DocumentationPortal: React.FC<DocumentationPortalProps> = ({
   const [searchQuery, setSearchQuery] = useState<string>('');
   const [sidebarCollapsed, setSidebarCollapsed] = useState<boolean>(false);
   const { t } = useI18n();
-  // Resizable Sidebar Width (persisted in localStorage)
-  const [sidebarWidth, setSidebarWidth] = useState<number>(() => {
-    try {
-      const saved = Number(localStorage.getItem(SIDEBAR_STORAGE_KEY));
-      if (!Number.isNaN(saved) && saved >= SIDEBAR_MIN_WIDTH && saved <= SIDEBAR_MAX_WIDTH) {
-        return saved;
-      }
-    } catch {
-      // ignore storage errors
-    }
-    return SIDEBAR_DEFAULT_WIDTH;
-  });
-  const [isResizing, setIsResizing] = useState<boolean>(false);
-  const dragStartRef = useRef<{ startX: number; startWidth: number }>({
-    startX: 0,
-    startWidth: SIDEBAR_DEFAULT_WIDTH,
-  });
+  const { sidebarWidth, isResizing, handleStartResize, resetWidth, resetWidthAndSave } =
+    useSidebarResize();
 
     // Expandable / Dropdown sections state in sidebar
   const [expandedModules, setExpandedModules] = useState<Record<string, boolean>>(
@@ -68,48 +48,6 @@ export const DocumentationPortal: React.FC<DocumentationPortalProps> = ({
       setExpandedModules((prev) => ({ ...prev, [initialSection]: true }));
     }
   }, [initialSection]);
-
-  // Handle mouse drag for resizing the documentation sidebar width
-  const handleStartResize = useCallback(
-    (e: React.MouseEvent<HTMLDivElement>) => {
-      e.preventDefault();
-      dragStartRef.current = {
-        startX: e.clientX,
-        startWidth: sidebarWidth,
-      };
-      setIsResizing(true);
-    },
-    [sidebarWidth]
-  );
-
-  useEffect(() => {
-    if (!isResizing) return;
-
-    const onMouseMove = (e: MouseEvent) => {
-      const delta = e.clientX - dragStartRef.current.startX;
-      const nextWidth = Math.min(
-        SIDEBAR_MAX_WIDTH,
-        Math.max(SIDEBAR_MIN_WIDTH, dragStartRef.current.startWidth + delta)
-      );
-      setSidebarWidth(nextWidth);
-      try {
-        localStorage.setItem(SIDEBAR_STORAGE_KEY, String(nextWidth));
-      } catch {
-        // ignore
-      }
-    };
-
-    const onMouseUp = () => {
-      setIsResizing(false);
-    };
-
-    window.addEventListener('mousemove', onMouseMove);
-    window.addEventListener('mouseup', onMouseUp);
-    return () => {
-      window.removeEventListener('mousemove', onMouseMove);
-      window.removeEventListener('mouseup', onMouseUp);
-    };
-  }, [isResizing]);
 
   const filteredModules = useMemo(() => {
     return filterDocModules(searchQuery,t);
@@ -361,14 +299,7 @@ export const DocumentationPortal: React.FC<DocumentationPortalProps> = ({
             <span>Genişlik: {sidebarWidth}px (Sürükle-Boyutlandır)</span>
             <button
               type="button"
-              onClick={() => {
-                setSidebarWidth(SIDEBAR_DEFAULT_WIDTH);
-                try {
-                  localStorage.setItem(SIDEBAR_STORAGE_KEY, String(SIDEBAR_DEFAULT_WIDTH));
-                } catch {
-                  // ignore
-                }
-              }}
+              onClick={resetWidthAndSave}
               className="text-slate-400 hover:text-cyan-400 underline"
             >
               Sıfırla
@@ -383,7 +314,7 @@ export const DocumentationPortal: React.FC<DocumentationPortalProps> = ({
       {!sidebarCollapsed && (
         <div
           onMouseDown={handleStartResize}
-          onDoubleClick={() => setSidebarWidth(SIDEBAR_DEFAULT_WIDTH)}
+          onDoubleClick={resetWidth}
           title="Kenar çubuğu genişliğini ayarlamak için sürükleyin (Çift tık: Sıfırla)"
           className={getResizeHandleClass(isResizing)}
         >
