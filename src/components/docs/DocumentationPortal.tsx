@@ -17,6 +17,13 @@ import {
 } from './portal/portalConstants';
 import { useI18n } from '../../core/i18n/I18nProvider';
 import type { DocumentationPortalProps } from './portal/portalTypes';
+import {
+  PORTAL_CONTENT_CLASS,
+  SIDEBAR_CLASS,
+  getPortalRootClass,
+  getResizeGripClass,
+  getResizeHandleClass,
+} from './portal/portalStyles';
 
 export type { DocSectionId } from './contracts/docTypes';
 
@@ -162,9 +169,7 @@ export const DocumentationPortal: React.FC<DocumentationPortalProps> = ({
 
   return (
     <div
-      className={`w-full flex-1 bg-[#0c121e] border-b border-slate-800 flex flex-col lg:flex-row min-h-[calc(100vh-125px)] ${
-        isResizing ? 'select-none cursor-col-resize' : ''
-      }`}
+      className={getPortalRootClass(isResizing)}
     >
       {/* ====================================================================
           LEFT RESIZABLE & DROPDOWN / ACCORDION DOCUMENTATION SIDEBAR
@@ -174,7 +179,7 @@ export const DocumentationPortal: React.FC<DocumentationPortalProps> = ({
           style={{
             width: typeof window !== 'undefined' && window.innerWidth >= 1024 ? sidebarWidth : undefined,
           }}
-          className="w-full lg:shrink-0 bg-[#080d16] border-b lg:border-b-0 border-slate-800 p-4 flex flex-col gap-3 min-w-0"
+          className={SIDEBAR_CLASS}
         >
           {/* Sidebar Header + Expand All / Collapse Button */}
           <div className="pb-3 border-b border-slate-800/80 space-y-2.5">
@@ -380,24 +385,16 @@ export const DocumentationPortal: React.FC<DocumentationPortalProps> = ({
           onMouseDown={handleStartResize}
           onDoubleClick={() => setSidebarWidth(SIDEBAR_DEFAULT_WIDTH)}
           title="Kenar çubuğu genişliğini ayarlamak için sürükleyin (Çift tık: Sıfırla)"
-          className={`hidden lg:flex w-2 shrink-0 cursor-col-resize items-center justify-center border-r border-slate-800 transition-colors group ${
-            isResizing
-              ? 'bg-blue-500/40 border-blue-500'
-              : 'bg-[#080d16] hover:bg-blue-500/25'
-          }`}
+          className={getResizeHandleClass(isResizing)}
         >
-          <div
-            className={`w-0.5 h-10 rounded-full transition-colors ${
-              isResizing ? 'bg-blue-400' : 'bg-slate-700 group-hover:bg-blue-400'
-            }`}
-          />
+          <div className={getResizeGripClass(isResizing)} />
         </div>
       )}
 
       {/* ====================================================================
           RIGHT FULL-WIDTH DOCUMENTATION CONTENT AREA
       ==================================================================== */}
-      <div className="flex-1 p-4 sm:p-6 lg:p-8 min-w-0 overflow-x-hidden overflow-y-auto flex flex-col gap-6 text-sm text-slate-300 leading-relaxed">
+      <div className={PORTAL_CONTENT_CLASS}>
         <div className="min-w-0">
           {/* Active Module Top Bar with Sidebar Re-open Button + Sub-Section Pills */}
           <div className="flex flex-wrap items-center justify-between gap-2 pb-4 mb-5 border-b border-slate-800/80 text-xs">
