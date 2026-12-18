@@ -19,6 +19,7 @@ import {
 } from './portal/portalStyles';
 import { useSidebarResize } from './portal/useSidebarResize';
 import { useDocNavigation } from './portal/useDocNavigation';
+import { ResizeHandle } from './portal/ResizeHandle';
 
 export type { DocSectionId } from './contracts/docTypes';
 
@@ -261,16 +262,13 @@ export const DocumentationPortal: React.FC<DocumentationPortalProps> = ({
       {/* ====================================================================
           VERTICAL DRAG-TO-RESIZE SPLITTER HANDLE (DESKTOP)
       ==================================================================== */}
-      {!sidebarCollapsed && (
-        <div
-          onMouseDown={handleStartResize}
-          onDoubleClick={resetWidth}
-          title="Kenar çubuğu genişliğini ayarlamak için sürükleyin (Çift tık: Sıfırla)"
-          className={getResizeHandleClass(isResizing)}
-        >
-          <div className={getResizeGripClass(isResizing)} />
-        </div>
-      )}
+        {!sidebarCollapsed && ( // kenar çubuğu gizliyse tutaç da yok (eskisi gibi)
+          <ResizeHandle
+            isResizing={isResizing} // sürükleme durumu
+            onStartResize={handleStartResize} // hook'tan gelen işlev
+            onReset={resetWidth} // çift tık = yalnızca ekranda sıfırla (eski davranış aynen kalıyor)
+          />
+        )}
 
       {/* ====================================================================
           RIGHT FULL-WIDTH DOCUMENTATION CONTENT AREA
