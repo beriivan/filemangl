@@ -20,6 +20,7 @@ import {
 import { useSidebarResize } from './portal/useSidebarResize';
 import { useDocNavigation } from './portal/useDocNavigation';
 import { ResizeHandle } from './portal/ResizeHandle';
+import { SidebarFooter } from './portal/SidebarFooter';
 
 export type { DocSectionId } from './contracts/docTypes';
 
@@ -245,17 +246,7 @@ export const DocumentationPortal: React.FC<DocumentationPortalProps> = ({
             })}
           </div>
 
-          {/* Bottom Sidebar Width Info & Reset */}
-          <div className="hidden lg:flex items-center justify-between pt-2 border-t border-slate-800/70 text-[10px] font-mono text-slate-500 mt-auto">
-            <span>Genişlik: {sidebarWidth}px (Sürükle-Boyutlandır)</span>
-            <button
-              type="button"
-              onClick={resetWidthAndSave}
-              className="text-slate-400 hover:text-cyan-400 underline"
-            >
-              Sıfırla
-            </button>
-          </div>
+          <SidebarFooter width={sidebarWidth} onResetAndSave={resetWidthAndSave} />
         </aside>
       )}
 
