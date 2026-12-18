@@ -126,33 +126,7 @@ export const DocumentationPortal: React.FC<DocumentationPortalProps> = ({
               </select>
             </div>
 
-            {/* Module & Property Search Input */}
-            <div className="relative">
-              <input
-                type="text"
-                value={searchQuery}
-                onChange={(e) => setSearchQuery(e.target.value)}
-                placeholder="Prop, config veya konu ara (borderRadius, ACL)..."
-                className="w-full bg-slate-950 border border-slate-800 focus:border-blue-500 rounded-lg pl-3 pr-8 py-1.5 text-xs text-white focus:outline-none"
-              />
-              {searchQuery ? (
-                <button
-                  onClick={() => setSearchQuery('')}
-                  className="absolute right-2 top-1/2 -translate-y-1/2 text-slate-400 hover:text-white"
-                >
-                  <span className="material-symbols-outlined" style={{ fontSize: '15px' }}>
-                    close
-                  </span>
-                </button>
-              ) : (
-                <span
-                  className="material-symbols-outlined text-slate-500 absolute right-2.5 top-1/2 -translate-y-1/2 pointer-events-none"
-                  style={{ fontSize: '16px' }}
-                >
-                  search
-                </span>
-              )}
-            </div>
+            <SidebarSearch value={searchQuery} onChange={setSearchQuery} /> {/* arama kutusu; yazıyı portalın state'ine yazar */}
           </div>
 
           {/* Hierarchical Dropdown / Accordion Modules List */}
@@ -168,8 +142,8 @@ export const DocumentationPortal: React.FC<DocumentationPortalProps> = ({
                 <div key={item.id} className="flex flex-col">
                   <div
                     className={`w-full rounded-xl transition flex items-center justify-between border ${isSelected
-                        ? 'bg-blue-600/20 border-blue-500/60 text-white shadow-sm'
-                        : 'bg-slate-900/40 border-slate-800/70 text-slate-300 hover:bg-slate-800/70 hover:text-white'
+                      ? 'bg-blue-600/20 border-blue-500/60 text-white shadow-sm'
+                      : 'bg-slate-900/40 border-slate-800/70 text-slate-300 hover:bg-slate-800/70 hover:text-white'
                       }`}
                   >
                     <button
@@ -216,11 +190,11 @@ export const DocumentationPortal: React.FC<DocumentationPortalProps> = ({
                   </div>
 
                   {/* Nested Dropdown Sub-Items */}
-                  {isExpanded && subItems.length > 0 && ( 
+                  {isExpanded && subItems.length > 0 && (
                     <SubItemList
-                      items={subItems} 
-                      activeSubId={isSelected ? activeSubId : ''} 
-                      onSelect={(sub) => handleSelectSubItem(item.id, sub)} 
+                      items={subItems}
+                      activeSubId={isSelected ? activeSubId : ''}
+                      onSelect={(sub) => handleSelectSubItem(item.id, sub)}
                     />
                   )}
                 </div>
@@ -278,8 +252,8 @@ export const DocumentationPortal: React.FC<DocumentationPortalProps> = ({
                     type="button"
                     onClick={() => handleSelectSubItem(activeModule.id, sub)}
                     className={`px-2.5 py-1 rounded-lg text-[11px] font-mono border transition ${activeSubId === sub.id
-                        ? 'bg-blue-600/20 border-blue-500 text-blue-300 font-semibold'
-                        : 'bg-slate-900/80 border-slate-800 text-slate-400 hover:text-white'
+                      ? 'bg-blue-600/20 border-blue-500 text-blue-300 font-semibold'
+                      : 'bg-slate-900/80 border-slate-800 text-slate-400 hover:text-white'
                       }`}
                   >
                     {sub.label}
