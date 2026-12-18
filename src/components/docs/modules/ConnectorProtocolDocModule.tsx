@@ -168,9 +168,9 @@ export class RestConnectorDriver implements IFileSystemDriver {
 export const ConnectorProtocolDocModule: IDocModuleDefinition = {
   id: 'connector_spec',
   stepNumber: 2,
-  title: '2. Universal Connector Protokolü',
-  subtitle: 'Standart JSON/Multipart Komut Şeması ve RestConnectorDriver Mimarisi',
-  badge: 'JSON Spec',
+  titleKey: 'docs.connector_spec.title',
+  subtitleKey: 'docs.connector_spec.subtitle',
+  badgeKey: 'docs.connector_spec.badge',
   routeSlug: '/documentation/connector',
   solidFocus: ['ISP', 'LSP'],
   searchKeywords: ['connector', 'json', 'protocol', 'elfinder', 'cmd', 'chmod', 'rest'],

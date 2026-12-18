@@ -119,9 +119,9 @@ app.listen(8080, () => {
 export const NodejsBackendDocModule: IDocModuleDefinition = {
   id: 'nodejs_backend',
   stepNumber: 4,
-  title: '4. Node.js / Express Disk Connector',
-  subtitle: 'TypeScript Sandbox Guard, POSIX Chmod ve Multi-Tenant Disk Bağlama',
-  badge: 'Node 20+',
+  titleKey: 'docs.nodejs_backend.title',
+  subtitleKey: 'docs.nodejs_backend.subtitle',
+  badgeKey: 'docs.nodejs_backend.badge',
   routeSlug: '/documentation/nodejs',
   solidFocus: ['SRP', 'OCP'],
   searchKeywords: ['nodejs', 'express', 'fastify', 'typescript', 'sandbox', 'fs', 'chmod'],

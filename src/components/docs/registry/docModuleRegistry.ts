@@ -1,4 +1,5 @@
 import { DocSectionId, IDocModuleDefinition } from '../contracts/docTypes';
+import type { I18nContextValue } from '../../../core/i18n/I18nProvider'; // t'nin tipi
 import { QuickStartVfsDocModule } from '../modules/QuickStartVfsDocModule';
 import { ConnectorProtocolDocModule } from '../modules/ConnectorProtocolDocModule';
 import { LaravelBackendDocModule } from '../modules/LaravelBackendDocModule';
@@ -30,15 +31,16 @@ export function getDocModuleById(id: DocSectionId): IDocModuleDefinition {
 }
 
 export function filterDocModules(
-  query: string
+  query: string, // arama kutusuna yazılan
+  t: I18nContextValue['t'] // çeviri fonksiyonu (YENİ parametre)
 ): ReadonlyArray<IDocModuleDefinition> {
-  const q = query.trim().toLowerCase();
-  if (!q) return DOC_MODULE_REGISTRY;
+  const q = query.trim().toLowerCase(); // boşlukları at, küçük harfe çevir
+  if (!q) return DOC_MODULE_REGISTRY; // arama boşsa hepsini göster
   return DOC_MODULE_REGISTRY.filter(
     (m) =>
-      m.title.toLowerCase().includes(q) ||
-      m.subtitle.toLowerCase().includes(q) ||
-      m.badge.toLowerCase().includes(q) ||
+      t(m.titleKey).toLowerCase().includes(q) ||    // başlığın çevirisinde ara
+      t(m.subtitleKey).toLowerCase().includes(q) || // alt başlıkta ara
+      t(m.badgeKey).toLowerCase().includes(q) ||    // etikette ara
       m.solidFocus.some((s) => s.toLowerCase().includes(q)) ||
       m.searchKeywords.some((k) => k.toLowerCase().includes(q))
   );

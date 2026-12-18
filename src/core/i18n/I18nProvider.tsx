@@ -4,6 +4,7 @@ import tr from './locales/tr.json';
 import en from './locales/en.json';
 import de from './locales/de.json';
 import ru from './locales/ru.json';
+import { translate } from './translate';
 
 export type TranslationDictionary = typeof tr;
 
@@ -36,9 +37,9 @@ export interface I18nContextValue {
 
 const I18nContext = createContext<I18nContextValue>({
   locale: 'tr',
-  setLocale: () => {},
+  setLocale: () => { },
   dict: tr,
-  t: (path: string, fallback?: string) => fallback || path,
+  t: (path: string, fallback?: string) => translate(tr, path, fallback),
 });
 
 export const I18nProvider: React.FC<{
@@ -48,25 +49,10 @@ export const I18nProvider: React.FC<{
 }> = ({ locale, onLocaleChange, children }) => {
   const dict = useMemo(() => DICTIONARIES[locale] || DICTIONARIES.tr, [locale]);
 
-  const t = useMemo(() => {
-    return (path: string, fallback?: string): string => {
-      const segments = path.split('.');
-      let current: any = dict;
-      for (const seg of segments) {
-        if (current && typeof current === 'object' && seg in current) {
-          current = current[seg];
-        } else {
-          // Fallback to default Turkish dictionary if key is missing
-          let fb: any = DICTIONARIES.tr;
-          for (const fbSeg of segments) {
-            fb = fb?.[fbSeg];
-          }
-          return typeof fb === 'string' ? fb : fallback || path;
-        }
-      }
-      return typeof current === 'string' ? current : fallback || path;
-    };
-  }, [dict]);
+  const t = useMemo(
+    () => (path: string, fallback?: string) => translate(dict, path, fallback),
+    [dict]
+  );
 
   const value = useMemo<I18nContextValue>(
     () => ({

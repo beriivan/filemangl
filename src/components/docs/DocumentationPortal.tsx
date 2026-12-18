@@ -1,4 +1,4 @@
-import React, { useCallback, useEffect, useMemo, useRef, useState } from 'react';
+import React, { useEffect, useMemo, useState } from 'react';
 import {
   DocSectionId,
   DocSubSectionItem,
@@ -8,17 +8,23 @@ import {
   filterDocModules,
   getDocModuleById,
 } from './registry/docModuleRegistry';
+import { INITIAL_EXPANDED_MODULES } from './portal/portalConstants';
+import { useI18n } from '../../core/i18n/I18nProvider';
+import type { DocumentationPortalProps } from './portal/portalTypes';
+import {
+  PORTAL_CONTENT_CLASS,
+  SIDEBAR_CLASS,
+  getPortalRootClass,
+  getResizeGripClass,
+  getResizeHandleClass,
+} from './portal/portalStyles';
+import { useSidebarResize } from './portal/useSidebarResize';
 
 export type { DocSectionId } from './contracts/docTypes';
 
-interface DocumentationPortalProps {
-  initialSection?: DocSectionId;
-}
 
-const SIDEBAR_MIN_WIDTH = 240;
-const SIDEBAR_MAX_WIDTH = 560;
-const SIDEBAR_DEFAULT_WIDTH = 340;
-const SIDEBAR_STORAGE_KEY = 'filemangl_docs_sidebar_width';
+
+
 
 export const DocumentationPortal: React.FC<DocumentationPortalProps> = ({
   initialSection = 'quickstart',
@@ -27,36 +33,14 @@ export const DocumentationPortal: React.FC<DocumentationPortalProps> = ({
   const [activeSubId, setActiveSubId] = useState<string>('');
   const [searchQuery, setSearchQuery] = useState<string>('');
   const [sidebarCollapsed, setSidebarCollapsed] = useState<boolean>(false);
+  const { t } = useI18n();
+  const { sidebarWidth, isResizing, handleStartResize, resetWidth, resetWidthAndSave } =
+    useSidebarResize();
 
-  // Resizable Sidebar Width (persisted in localStorage)
-  const [sidebarWidth, setSidebarWidth] = useState<number>(() => {
-    try {
-      const saved = Number(localStorage.getItem(SIDEBAR_STORAGE_KEY));
-      if (!Number.isNaN(saved) && saved >= SIDEBAR_MIN_WIDTH && saved <= SIDEBAR_MAX_WIDTH) {
-        return saved;
-      }
-    } catch {
-      // ignore storage errors
-    }
-    return SIDEBAR_DEFAULT_WIDTH;
-  });
-  const [isResizing, setIsResizing] = useState<boolean>(false);
-  const dragStartRef = useRef<{ startX: number; startWidth: number }>({
-    startX: 0,
-    startWidth: SIDEBAR_DEFAULT_WIDTH,
-  });
-
-  // Expandable / Dropdown sections state in sidebar
-  const [expandedModules, setExpandedModules] = useState<Record<string, boolean>>(() => ({
-    quickstart: true,
-    connector_spec: true,
-    laravel_backend: false,
-    nodejs_backend: false,
-    permission_engine: true,
-    solid_architecture: false,
-    i18n_localization: false,
-    testing_automation: false,
-  }));
+    // Expandable / Dropdown sections state in sidebar
+  const [expandedModules, setExpandedModules] = useState<Record<string, boolean>>(
+    () => ({ ...INITIAL_EXPANDED_MODULES }) // sabitin kopyasıyla başla
+  );
 
   useEffect(() => {
     if (initialSection) {
@@ -65,51 +49,9 @@ export const DocumentationPortal: React.FC<DocumentationPortalProps> = ({
     }
   }, [initialSection]);
 
-  // Handle mouse drag for resizing the documentation sidebar width
-  const handleStartResize = useCallback(
-    (e: React.MouseEvent<HTMLDivElement>) => {
-      e.preventDefault();
-      dragStartRef.current = {
-        startX: e.clientX,
-        startWidth: sidebarWidth,
-      };
-      setIsResizing(true);
-    },
-    [sidebarWidth]
-  );
-
-  useEffect(() => {
-    if (!isResizing) return;
-
-    const onMouseMove = (e: MouseEvent) => {
-      const delta = e.clientX - dragStartRef.current.startX;
-      const nextWidth = Math.min(
-        SIDEBAR_MAX_WIDTH,
-        Math.max(SIDEBAR_MIN_WIDTH, dragStartRef.current.startWidth + delta)
-      );
-      setSidebarWidth(nextWidth);
-      try {
-        localStorage.setItem(SIDEBAR_STORAGE_KEY, String(nextWidth));
-      } catch {
-        // ignore
-      }
-    };
-
-    const onMouseUp = () => {
-      setIsResizing(false);
-    };
-
-    window.addEventListener('mousemove', onMouseMove);
-    window.addEventListener('mouseup', onMouseUp);
-    return () => {
-      window.removeEventListener('mousemove', onMouseMove);
-      window.removeEventListener('mouseup', onMouseUp);
-    };
-  }, [isResizing]);
-
   const filteredModules = useMemo(() => {
-    return filterDocModules(searchQuery);
-  }, [searchQuery]);
+    return filterDocModules(searchQuery,t);
+  }, [searchQuery,t]);
 
   const activeModule = useMemo(
     () => getDocModuleById(activeDoc),
@@ -165,9 +107,7 @@ export const DocumentationPortal: React.FC<DocumentationPortalProps> = ({
 
   return (
     <div
-      className={`w-full flex-1 bg-[#0c121e] border-b border-slate-800 flex flex-col lg:flex-row min-h-[calc(100vh-125px)] ${
-        isResizing ? 'select-none cursor-col-resize' : ''
-      }`}
+      className={getPortalRootClass(isResizing)}
     >
       {/* ====================================================================
           LEFT RESIZABLE & DROPDOWN / ACCORDION DOCUMENTATION SIDEBAR
@@ -177,7 +117,7 @@ export const DocumentationPortal: React.FC<DocumentationPortalProps> = ({
           style={{
             width: typeof window !== 'undefined' && window.innerWidth >= 1024 ? sidebarWidth : undefined,
           }}
-          className="w-full lg:shrink-0 bg-[#080d16] border-b lg:border-b-0 border-slate-800 p-4 flex flex-col gap-3 min-w-0"
+          className={SIDEBAR_CLASS}
         >
           {/* Sidebar Header + Expand All / Collapse Button */}
           <div className="pb-3 border-b border-slate-800/80 space-y-2.5">
@@ -226,7 +166,7 @@ export const DocumentationPortal: React.FC<DocumentationPortalProps> = ({
               >
                 {DOC_MODULE_REGISTRY.map((m) => (
                   <option key={m.id} value={m.id}>
-                    {m.title} ({m.badge})
+                    {t(m.titleKey)} ({t(m.badgeKey)})
                   </option>
                 ))}
               </select>
@@ -292,7 +232,7 @@ export const DocumentationPortal: React.FC<DocumentationPortalProps> = ({
                       </span>
                       <div className="min-w-0 flex-1">
                         <div className="text-xs font-semibold leading-snug break-words">
-                          {item.title}
+                          {t(item.titleKey)}
                         </div>
                         <div className="text-[10px] text-slate-400 mt-0.5 font-mono">
                           {item.routeSlug}
@@ -302,7 +242,7 @@ export const DocumentationPortal: React.FC<DocumentationPortalProps> = ({
 
                     <div className="flex items-center gap-1 pr-2 shrink-0">
                       <span className="text-[10px] font-mono px-1.5 py-0.5 rounded bg-slate-950 text-slate-300 border border-slate-800">
-                        {item.badge}
+                        {t(item.badgeKey)}
                       </span>
                       {subItems.length > 0 && (
                         <button
@@ -359,14 +299,7 @@ export const DocumentationPortal: React.FC<DocumentationPortalProps> = ({
             <span>Genişlik: {sidebarWidth}px (Sürükle-Boyutlandır)</span>
             <button
               type="button"
-              onClick={() => {
-                setSidebarWidth(SIDEBAR_DEFAULT_WIDTH);
-                try {
-                  localStorage.setItem(SIDEBAR_STORAGE_KEY, String(SIDEBAR_DEFAULT_WIDTH));
-                } catch {
-                  // ignore
-                }
-              }}
+              onClick={resetWidthAndSave}
               className="text-slate-400 hover:text-cyan-400 underline"
             >
               Sıfırla
@@ -381,26 +314,18 @@ export const DocumentationPortal: React.FC<DocumentationPortalProps> = ({
       {!sidebarCollapsed && (
         <div
           onMouseDown={handleStartResize}
-          onDoubleClick={() => setSidebarWidth(SIDEBAR_DEFAULT_WIDTH)}
+          onDoubleClick={resetWidth}
           title="Kenar çubuğu genişliğini ayarlamak için sürükleyin (Çift tık: Sıfırla)"
-          className={`hidden lg:flex w-2 shrink-0 cursor-col-resize items-center justify-center border-r border-slate-800 transition-colors group ${
-            isResizing
-              ? 'bg-blue-500/40 border-blue-500'
-              : 'bg-[#080d16] hover:bg-blue-500/25'
-          }`}
+          className={getResizeHandleClass(isResizing)}
         >
-          <div
-            className={`w-0.5 h-10 rounded-full transition-colors ${
-              isResizing ? 'bg-blue-400' : 'bg-slate-700 group-hover:bg-blue-400'
-            }`}
-          />
+          <div className={getResizeGripClass(isResizing)} />
         </div>
       )}
 
       {/* ====================================================================
           RIGHT FULL-WIDTH DOCUMENTATION CONTENT AREA
       ==================================================================== */}
-      <div className="flex-1 p-4 sm:p-6 lg:p-8 min-w-0 overflow-x-hidden overflow-y-auto flex flex-col gap-6 text-sm text-slate-300 leading-relaxed">
+      <div className={PORTAL_CONTENT_CLASS}>
         <div className="min-w-0">
           {/* Active Module Top Bar with Sidebar Re-open Button + Sub-Section Pills */}
           <div className="flex flex-wrap items-center justify-between gap-2 pb-4 mb-5 border-b border-slate-800/80 text-xs">
@@ -421,7 +346,7 @@ export const DocumentationPortal: React.FC<DocumentationPortalProps> = ({
                 {activeModule.routeSlug}
               </span>
               <span className="hidden sm:inline">•</span>
-              <span className="text-xs text-slate-300 font-sans">{activeModule.subtitle}</span>
+              <span className="text-xs text-slate-300 font-sans">{t(activeModule.subtitleKey)}</span>
             </div>
 
             {activeModule.subItems && activeModule.subItems.length > 0 && (
@@ -460,7 +385,7 @@ export const DocumentationPortal: React.FC<DocumentationPortalProps> = ({
               </span>
               <div className="text-left min-w-0">
                 <div className="text-[10px] text-slate-400">Önceki Bölüm</div>
-                <div className="font-semibold text-white">{prevModule.title}</div>
+                <div className="font-semibold text-white">{t(prevModule.titleKey)}</div>
               </div>
             </button>
           ) : (
@@ -474,7 +399,7 @@ export const DocumentationPortal: React.FC<DocumentationPortalProps> = ({
             >
               <div className="text-left sm:text-right min-w-0">
                 <div className="text-[10px] text-slate-400">Sonraki Bölüm</div>
-                <div className="font-semibold text-white">{nextModule.title}</div>
+                <div className="font-semibold text-white">{t(nextModule.titleKey)}</div>
               </div>
               <span className="material-symbols-outlined shrink-0" style={{ fontSize: '16px' }}>
                 arrow_forward

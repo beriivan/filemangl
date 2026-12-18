@@ -703,9 +703,9 @@ const vaultConfig = { ...DEFAULT_FILE_MANAGER_CONFIG, ...CONFIG_PRESETS.zero_tru
 export const QuickStartVfsDocModule: IDocModuleDefinition = {
   id: 'quickstart',
   stepNumber: 1,
-  title: '1. Kurulum, Props & Config Referansı',
-  subtitle: '<FileManGL /> Props, IFileManagerConfig (34 Özellik), Tema/Radius ve Yükleme Ayarları',
-  badge: 'Props & API',
+  titleKey: 'docs.quickstart.title',
+  subtitleKey: 'docs.quickstart.subtitle',
+  badgeKey: 'docs.quickstart.badge',
   routeSlug: '/documentation/quickstart',
   solidFocus: ['SRP', 'DIP'],
   searchKeywords: [

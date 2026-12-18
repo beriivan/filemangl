@@ -143,5 +143,15 @@
     "mountLabel": "Laufwerk-Mountpfad",
     "blockedExtLabel": "Global Blockierte Dateiendungen",
     "languageLabel": "Oberflächensprache (i18n Locale)"
+  },
+    "docs": {
+    "quickstart": { "title": "1. Installation, Props & Config-Referenz", "subtitle": "<FileManGL /> Props, IFileManagerConfig (34 Optionen), Theme/Radius und Upload-Einstellungen", "badge": "Props & API" },
+    "connector_spec": { "title": "2. Universelles Connector-Protokoll", "subtitle": "Standard-JSON/Multipart-Befehlsschema und RestConnectorDriver-Architektur", "badge": "JSON Spec" },
+    "laravel_backend": { "title": "3. Laravel 10/11 Disk & ACL Backend", "subtitle": "PHP 8.3 Sanctum-Routen, Sandbox-Sicherheitsschutz und Quota-Service", "badge": "PHP 8.3" },
+    "nodejs_backend": { "title": "4. Node.js / Express Disk Connector", "subtitle": "TypeScript Sandbox Guard, POSIX Chmod und Multi-Tenant-Disk-Einbindung", "badge": "Node 20+" },
+    "permission_engine": { "title": "5. Hybride ACL + POSIX + Quota-Engine", "subtitle": "5-stufige NTFS-ACL, POSIX 0755, Ordnersperre und MB-Quota-Kontrolle", "badge": "Zero-Trust" },
+    "solid_architecture": { "title": "6. SOLID-Architektur & WebGL-Pipeline", "subtitle": "SRP-, OCP-, LSP-, ISP-, DIP-Codebeispiele, S3-Treiber und GLSL-Shader-Engine", "badge": "SOLID + GPU" },
+    "i18n_localization": { "title": "7. Mehrsprachigkeit (i18n JSON: TR / EN / DE / RU)", "subtitle": "tr.json, en.json, de.json, ru.json Wörterbücher, useI18n Hook und Spracheinstellungen", "badge": "i18n JSON" },
+    "testing_automation": { "title": "8. UX/UI-Testautomatisierung (Vitest)", "subtitle": "Unit-, Integrations-, Drag-and-Drop-, Multi-Tab- und WebGL2-Automatisierungstests", "badge": "26+ Tests" }
   }
 }

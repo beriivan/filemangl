@@ -143,5 +143,47 @@
     "mountLabel": "Disk Mount Point",
     "blockedExtLabel": "Global Blocked Extensions",
     "languageLabel": "Interface Language (i18n Locale)"
+  },
+    "docs": {
+    "quickstart": {
+      "title": "1. Installation, Props & Config Reference",
+      "subtitle": "<FileManGL /> Props, IFileManagerConfig (34 Options), Theme/Radius and Upload Settings",
+      "badge": "Props & API"
+    },
+    "connector_spec": {
+      "title": "2. Universal Connector Protocol",
+      "subtitle": "Standard JSON/Multipart Command Schema and RestConnectorDriver Architecture",
+      "badge": "JSON Spec"
+    },
+    "laravel_backend": {
+      "title": "3. Laravel 10/11 Disk & ACL Backend",
+      "subtitle": "PHP 8.3 Sanctum Routes, Sandbox Security Guard and Quota Service",
+      "badge": "PHP 8.3"
+    },
+    "nodejs_backend": {
+      "title": "4. Node.js / Express Disk Connector",
+      "subtitle": "TypeScript Sandbox Guard, POSIX Chmod and Multi-Tenant Disk Mounting",
+      "badge": "Node 20+"
+    },
+    "permission_engine": {
+      "title": "5. Hybrid ACL + POSIX + Quota Engine",
+      "subtitle": "5-Layer NTFS ACL, POSIX 0755, Folder Lock and MB Quota Control",
+      "badge": "Zero-Trust"
+    },
+    "solid_architecture": {
+      "title": "6. SOLID Architecture & WebGL Pipeline",
+      "subtitle": "SRP, OCP, LSP, ISP, DIP Code Examples, S3 Driver and GLSL Shader Engine",
+      "badge": "SOLID + GPU"
+    },
+    "i18n_localization": {
+      "title": "7. Localization (i18n JSON: TR / EN / DE / RU)",
+      "subtitle": "tr.json, en.json, de.json, ru.json Dictionaries, useI18n Hook and Language Settings",
+      "badge": "i18n JSON"
+    },
+    "testing_automation": {
+      "title": "8. UX/UI Test Automation (Vitest)",
+      "subtitle": "Unit, Integration, Drag-and-Drop, Multi-Tab and WebGL2 Automation Tests",
+      "badge": "26+ Tests"
+    }
   }
 }

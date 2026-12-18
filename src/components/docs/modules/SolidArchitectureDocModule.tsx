@@ -130,9 +130,9 @@ void main() {
 export const SolidArchitectureDocModule: IDocModuleDefinition = {
   id: 'solid_architecture',
   stepNumber: 6,
-  title: '6. SOLID Mimari & WebGL Pipeline',
-  subtitle: 'SRP, OCP, LSP, ISP, DIP Kod Örnekleri, S3 Sürücüsü ve GLSL Shader Motoru',
-  badge: 'SOLID + GPU',
+  titleKey: 'docs.solid_architecture.title',
+  subtitleKey: 'docs.solid_architecture.subtitle',
+  badgeKey: 'docs.solid_architecture.badge',
   routeSlug: '/documentation/solid',
   solidFocus: ['SRP', 'OCP', 'LSP', 'ISP', 'DIP'],
   searchKeywords: ['solid', 'srp', 'ocp', 'lsp', 'isp', 'dip', 'webgl', 'glsl', 's3', 'driver'],

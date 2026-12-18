@@ -71,9 +71,9 @@ export interface DocSubSectionItem {
 export interface IDocModuleDefinition {
   readonly id: DocSectionId;
   readonly stepNumber: number;
-  readonly title: string;
-  readonly subtitle: string;
-  readonly badge: string;
+  readonly titleKey: `docs.${DocSectionId}.title`;
+  readonly subtitleKey: `docs.${DocSectionId}.subtitle`;
+  readonly badgeKey: `docs.${DocSectionId}.badge`;
   readonly routeSlug: string;
   readonly solidFocus: SolidPrincipleTag[];
   readonly searchKeywords: string[];
