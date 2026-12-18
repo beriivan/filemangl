@@ -22,6 +22,7 @@ import { useDocNavigation } from './portal/useDocNavigation';
 import { ResizeHandle } from './portal/ResizeHandle';
 import { SidebarFooter } from './portal/SidebarFooter';
 import { SubItemList } from './portal/SubItemList';
+import { SidebarSearch } from './portal/SidebarSearch';
 
 export type { DocSectionId } from './contracts/docTypes';
 
