@@ -21,6 +21,7 @@ import { useSidebarResize } from './portal/useSidebarResize';
 import { useDocNavigation } from './portal/useDocNavigation';
 import { ResizeHandle } from './portal/ResizeHandle';
 import { SidebarFooter } from './portal/SidebarFooter';
+import { SubItemList } from './portal/SubItemList';
 
 export type { DocSectionId } from './contracts/docTypes';
 
@@ -52,8 +53,8 @@ export const DocumentationPortal: React.FC<DocumentationPortalProps> = ({
   } = useDocNavigation(initialSection);
 
   const filteredModules = useMemo(() => {
-    return filterDocModules(searchQuery,t);
-  }, [searchQuery,t]);
+    return filterDocModules(searchQuery, t);
+  }, [searchQuery, t]);
 
   const ActiveComponent = activeModule.Component;
 
@@ -165,11 +166,10 @@ export const DocumentationPortal: React.FC<DocumentationPortalProps> = ({
               return (
                 <div key={item.id} className="flex flex-col">
                   <div
-                    className={`w-full rounded-xl transition flex items-center justify-between border ${
-                      isSelected
+                    className={`w-full rounded-xl transition flex items-center justify-between border ${isSelected
                         ? 'bg-blue-600/20 border-blue-500/60 text-white shadow-sm'
                         : 'bg-slate-900/40 border-slate-800/70 text-slate-300 hover:bg-slate-800/70 hover:text-white'
-                    }`}
+                      }`}
                   >
                     <button
                       type="button"
@@ -215,31 +215,12 @@ export const DocumentationPortal: React.FC<DocumentationPortalProps> = ({
                   </div>
 
                   {/* Nested Dropdown Sub-Items */}
-                  {isExpanded && subItems.length > 0 && (
-                    <div className="ml-4 pl-3 mt-1 mb-1.5 border-l-2 border-slate-800 flex flex-col gap-1">
-                      {subItems.map((sub) => {
-                        const isSubActive = isSelected && activeSubId === sub.id;
-                        return (
-                          <button
-                            key={sub.id}
-                            type="button"
-                            onClick={() => handleSelectSubItem(item.id, sub)}
-                            className={`w-full px-2.5 py-1.5 rounded-lg text-left text-[11px] flex items-center justify-between gap-2 transition ${
-                              isSubActive
-                                ? 'bg-blue-600/20 text-blue-300 font-semibold'
-                                : 'text-slate-400 hover:text-slate-100 hover:bg-slate-900/70'
-                            }`}
-                          >
-                            <span className="leading-snug">{sub.label}</span>
-                            {sub.badge && (
-                              <span className="text-[9px] font-mono px-1.5 py-0.2 rounded bg-slate-950 text-slate-400 border border-slate-800 shrink-0">
-                                {sub.badge}
-                              </span>
-                            )}
-                          </button>
-                        );
-                      })}
-                    </div>
+                  {isExpanded && subItems.length > 0 && ( 
+                    <SubItemList
+                      items={subItems} 
+                      activeSubId={isSelected ? activeSubId : ''} 
+                      onSelect={(sub) => handleSelectSubItem(item.id, sub)} 
+                    />
                   )}
                 </div>
               );
@@ -253,13 +234,13 @@ export const DocumentationPortal: React.FC<DocumentationPortalProps> = ({
       {/* ====================================================================
           VERTICAL DRAG-TO-RESIZE SPLITTER HANDLE (DESKTOP)
       ==================================================================== */}
-        {!sidebarCollapsed && ( // kenar çubuğu gizliyse tutaç da yok (eskisi gibi)
-          <ResizeHandle
-            isResizing={isResizing} // sürükleme durumu
-            onStartResize={handleStartResize} // hook'tan gelen işlev
-            onReset={resetWidth} // çift tık = yalnızca ekranda sıfırla (eski davranış aynen kalıyor)
-          />
-        )}
+      {!sidebarCollapsed && ( // kenar çubuğu gizliyse tutaç da yok (eskisi gibi)
+        <ResizeHandle
+          isResizing={isResizing} // sürükleme durumu
+          onStartResize={handleStartResize} // hook'tan gelen işlev
+          onReset={resetWidth} // çift tık = yalnızca ekranda sıfırla (eski davranış aynen kalıyor)
+        />
+      )}
 
       {/* ====================================================================
           RIGHT FULL-WIDTH DOCUMENTATION CONTENT AREA
@@ -295,11 +276,10 @@ export const DocumentationPortal: React.FC<DocumentationPortalProps> = ({
                     key={sub.id}
                     type="button"
                     onClick={() => handleSelectSubItem(activeModule.id, sub)}
-                    className={`px-2.5 py-1 rounded-lg text-[11px] font-mono border transition ${
-                      activeSubId === sub.id
+                    className={`px-2.5 py-1 rounded-lg text-[11px] font-mono border transition ${activeSubId === sub.id
                         ? 'bg-blue-600/20 border-blue-500 text-blue-300 font-semibold'
                         : 'bg-slate-900/80 border-slate-800 text-slate-400 hover:text-white'
-                    }`}
+                      }`}
                   >
                     {sub.label}
                   </button>
