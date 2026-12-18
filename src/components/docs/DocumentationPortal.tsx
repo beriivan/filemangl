@@ -1,4 +1,4 @@
-import React, { useEffect, useMemo, useState } from 'react';
+import React, { useMemo, useState } from 'react';
 import {
   DocSectionId,
   DocSubSectionItem,
@@ -8,7 +8,6 @@ import {
   filterDocModules,
   getDocModuleById,
 } from './registry/docModuleRegistry';
-import { INITIAL_EXPANDED_MODULES } from './portal/portalConstants';
 import { useI18n } from '../../core/i18n/I18nProvider';
 import type { DocumentationPortalProps } from './portal/portalTypes';
 import {
@@ -19,6 +18,7 @@ import {
   getResizeHandleClass,
 } from './portal/portalStyles';
 import { useSidebarResize } from './portal/useSidebarResize';
+import { useDocNavigation } from './portal/useDocNavigation';
 
 export type { DocSectionId } from './contracts/docTypes';
 
@@ -29,81 +29,31 @@ export type { DocSectionId } from './contracts/docTypes';
 export const DocumentationPortal: React.FC<DocumentationPortalProps> = ({
   initialSection = 'quickstart',
 }) => {
-  const [activeDoc, setActiveDoc] = useState<DocSectionId>(initialSection);
-  const [activeSubId, setActiveSubId] = useState<string>('');
   const [searchQuery, setSearchQuery] = useState<string>('');
   const [sidebarCollapsed, setSidebarCollapsed] = useState<boolean>(false);
   const { t } = useI18n();
   const { sidebarWidth, isResizing, handleStartResize, resetWidth, resetWidthAndSave } =
     useSidebarResize();
 
-    // Expandable / Dropdown sections state in sidebar
-  const [expandedModules, setExpandedModules] = useState<Record<string, boolean>>(
-    () => ({ ...INITIAL_EXPANDED_MODULES }) // sabitin kopyasıyla başla
-  );
-
-  useEffect(() => {
-    if (initialSection) {
-      setActiveDoc(initialSection);
-      setExpandedModules((prev) => ({ ...prev, [initialSection]: true }));
-    }
-  }, [initialSection]);
+  const {
+    activeDoc,
+    activeSubId,
+    expandedModules,
+    activeModule,
+    prevModule,
+    nextModule,
+    allExpanded,
+    handleSelectModule,
+    handleToggleExpandModule,
+    handleSelectSubItem,
+    toggleExpandAll,
+  } = useDocNavigation(initialSection);
 
   const filteredModules = useMemo(() => {
     return filterDocModules(searchQuery,t);
   }, [searchQuery,t]);
 
-  const activeModule = useMemo(
-    () => getDocModuleById(activeDoc),
-    [activeDoc]
-  );
-
   const ActiveComponent = activeModule.Component;
-
-  const currentIdx = DOC_MODULE_REGISTRY.findIndex((m) => m.id === activeDoc);
-  const prevModule = currentIdx > 0 ? DOC_MODULE_REGISTRY[currentIdx - 1] : null;
-  const nextModule =
-    currentIdx >= 0 && currentIdx < DOC_MODULE_REGISTRY.length - 1
-      ? DOC_MODULE_REGISTRY[currentIdx + 1]
-      : null;
-
-  const handleSelectModule = (id: DocSectionId) => {
-    setActiveDoc(id);
-    setActiveSubId('');
-    setExpandedModules((prev) => ({ ...prev, [id]: true }));
-  };
-
-  const handleToggleExpandModule = (id: DocSectionId, e?: React.MouseEvent) => {
-    e?.stopPropagation();
-    setExpandedModules((prev) => ({ ...prev, [id]: !prev[id] }));
-  };
-
-  const handleSelectSubItem = (moduleId: DocSectionId, sub: DocSubSectionItem) => {
-    if (activeDoc !== moduleId) {
-      setActiveDoc(moduleId);
-    }
-    setActiveSubId(sub.id);
-    setExpandedModules((prev) => ({ ...prev, [moduleId]: true }));
-    setTimeout(() => {
-      const el = document.getElementById(sub.id);
-      if (el) {
-        el.scrollIntoView({ behavior: 'smooth', block: 'start' });
-      }
-    }, 60);
-  };
-
-  const allExpanded = useMemo(
-    () => DOC_MODULE_REGISTRY.every((m) => expandedModules[m.id]),
-    [expandedModules]
-  );
-
-  const toggleExpandAll = () => {
-    const nextState: Record<string, boolean> = {};
-    for (const m of DOC_MODULE_REGISTRY) {
-      nextState[m.id] = !allExpanded;
-    }
-    setExpandedModules(nextState);
-  };
 
   return (
     <div
