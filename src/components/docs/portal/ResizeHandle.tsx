@@ -10,10 +10,10 @@ interface ResizeHandleProps{
 
 export const ResizeHandle: React.FC<ResizeHandleProps> = ({ isResizing, onStartResize, onReset }) => (
   <div
-    onMouseDown={onStartResize} 
-    onDoubleClick={onReset} 
+    onMouseDown={onStartResize}
+    onDoubleClick={onReset}
     title="Kenar çubuğu genişliğini ayarlamak için sürükleyin (Çift tık: Sıfırla)"
-    className={getResizeHandleClass(isResizing)} 
+    className={getResizeHandleClass(isResizing)}
   >
     <div className={getResizeGripClass(isResizing)} />
   </div>

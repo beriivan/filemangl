@@ -10,12 +10,12 @@ interface SubItemListProps {
 export const SubItemList: React.FC<SubItemListProps> = ({ items, activeSubId, onSelect }) => (
   <div className="ml-4 pl-3 mt-1 mb-1.5 border-l-2 border-slate-800 flex flex-col gap-1"> {/* soldaki ince çizgili kutu */}
     {items.map((sub) => {
-      const isSubActive = activeSubId === sub.id; 
+      const isSubActive = activeSubId === sub.id;
       return (
         <button
-          key={sub.id} 
+          key={sub.id}
           type="button"
-          onClick={() => onSelect(sub)} 
+          onClick={() => onSelect(sub)}
           className={`w-full px-2.5 py-1.5 rounded-lg text-left text-[11px] flex items-center justify-between gap-2 transition ${
             isSubActive
               ? 'bg-blue-600/20 text-blue-300 font-semibold'

@@ -1,5 +1,5 @@
-import type { DocSectionId } from '../contracts/docTypes'; 
+import type { DocSectionId } from '../contracts/docTypes';
 
-export interface DocumentationPortalProps { 
-  initialSection?: DocSectionId; 
+export interface DocumentationPortalProps {
+  initialSection?: DocSectionId;
 }

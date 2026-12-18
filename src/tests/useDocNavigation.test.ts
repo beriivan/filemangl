@@ -5,9 +5,9 @@ import { DOC_MODULE_REGISTRY } from '../components/docs/registry/docModuleRegist
 import { INITIAL_EXPANDED_MODULES } from '../components/docs/portal/portalConstants';
 import type { DocSubSectionItem } from '../components/docs/contracts/docTypes';
 
-const FIRST = DOC_MODULE_REGISTRY[0].id; 
-const LAST = DOC_MODULE_REGISTRY[DOC_MODULE_REGISTRY.length - 1].id; 
-const subItem = (id: string) => ({ id }) as unknown as DocSubSectionItem; 
+const FIRST = DOC_MODULE_REGISTRY[0].id;
+const LAST = DOC_MODULE_REGISTRY[DOC_MODULE_REGISTRY.length - 1].id;
+const subItem = (id: string) => ({ id }) as unknown as DocSubSectionItem;
 
 describe('useDocNavigation', () => {
   afterEach(() => {
@@ -49,18 +49,18 @@ describe('useDocNavigation', () => {
     const stopPropagation = vi.fn();
     const event = { stopPropagation } as unknown as React.MouseEvent;
     act(() => result.current.handleToggleExpandModule('laravel_backend', event));
-    expect(result.current.expandedModules.laravel_backend).toBe(true); 
+    expect(result.current.expandedModules.laravel_backend).toBe(true);
     expect(result.current.activeDoc).toBe('quickstart');
-    expect(stopPropagation).toHaveBeenCalledTimes(1); 
+    expect(stopPropagation).toHaveBeenCalledTimes(1);
     act(() => result.current.handleToggleExpandModule('laravel_backend'));
-    expect(result.current.expandedModules.laravel_backend).toBe(false); 
+    expect(result.current.expandedModules.laravel_backend).toBe(false);
   });
 
   it('alt başlık seçince modüle geçer, işaretler ve oraya kaydırır', () => {
     vi.useFakeTimers();
     const target = document.createElement('div');
     target.id = 'hedef-baslik';
-    target.scrollIntoView = vi.fn(); 
+    target.scrollIntoView = vi.fn();
     document.body.appendChild(target);
 
     const { result } = renderHook(() => useDocNavigation('quickstart'));
@@ -84,7 +84,7 @@ describe('useDocNavigation', () => {
 
   it('tümünü aç/daralt düğmesi hepsini önce açar, sonra kapatır', () => {
     const { result } = renderHook(() => useDocNavigation('quickstart'));
-    expect(result.current.allExpanded).toBe(false); 
+    expect(result.current.allExpanded).toBe(false);
     act(() => result.current.toggleExpandAll());
     expect(result.current.allExpanded).toBe(true);
     act(() => result.current.toggleExpandAll());
