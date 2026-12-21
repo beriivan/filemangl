@@ -16,7 +16,7 @@ export const DocFooterNav: React.FC<DocFooterNavProps> = ({
   const { t } = useI18n();
 
   return (
-    <div className="pt-5 border-t border-slate-800/80 flex flex-col sm:flex-row items-stretch sm:items-center justify-between gap-3 mt-auto"> {/* tüm alt şerit: üstte çizgi, düğmeler yan yana (küçük ekranda alt alta) */}
+    <div className="pt-5 border-t border-slate-800/80 flex flex-col sm:flex-row items-stretch sm:items-center justify-between gap-3 mt-auto">
       {prevModule ? (
         <button
           onClick={() => onSelectModule(prevModule.id)}
