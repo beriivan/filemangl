@@ -1,16 +1,11 @@
 import React, { useMemo, useState } from 'react';
-import {
-  filterDocModules,
-  getDocModuleById,
-} from './registry/docModuleRegistry';
+import { filterDocModules } from './registry/docModuleRegistry';
 import { useI18n } from '../../core/i18n/I18nProvider';
 import type { DocumentationPortalProps } from './portal/portalTypes';
 import {
   PORTAL_CONTENT_CLASS,
   SIDEBAR_CLASS,
   getPortalRootClass,
-  getResizeGripClass,
-  getResizeHandleClass,
 } from './portal/portalStyles';
 import { useSidebarResize } from './portal/useSidebarResize';
 import { useDocNavigation } from './portal/useDocNavigation';
