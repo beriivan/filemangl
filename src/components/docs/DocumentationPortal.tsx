@@ -1,10 +1,7 @@
 import React, { useMemo, useState } from 'react';
 import {
-  DocSectionId,
-  DocSubSectionItem,
 } from './contracts/docTypes';
 import {
-  DOC_MODULE_REGISTRY,
   filterDocModules,
   getDocModuleById,
 } from './registry/docModuleRegistry';
@@ -24,6 +21,7 @@ import { SidebarFooter } from './portal/SidebarFooter';
 import { SubItemList } from './portal/SubItemList';
 import { SidebarSearch } from './portal/SidebarSearch';
 import { SectionSelect } from './portal/SectionSelect';
+import { SidebarHeader } from './portal/SidebarHeader';
 
 export type { DocSectionId } from './contracts/docTypes';
 
@@ -76,38 +74,11 @@ export const DocumentationPortal: React.FC<DocumentationPortalProps> = ({
         >
           {/* Sidebar Header + Expand All / Collapse Button */}
           <div className="pb-3 border-b border-slate-800/80 space-y-2.5">
-            <div className="flex items-center justify-between gap-2">
-              <h3 className="text-sm font-bold text-white flex items-center gap-2">
-                <span
-                  className="material-symbols-outlined text-blue-400"
-                  style={{ fontSize: '18px' }}
-                >
-                  menu_book
-                </span>
-                <span>FileManGL Dokümantasyonu</span>
-              </h3>
-
-              <div className="flex items-center gap-1.5">
-                <button
-                  type="button"
-                  onClick={toggleExpandAll}
-                  title={allExpanded ? 'Tüm alt menüleri daralt' : 'Tüm alt menüleri aç'}
-                  className="px-2 py-0.5 rounded bg-slate-900 hover:bg-slate-800 text-[10px] font-mono text-slate-300 border border-slate-800 transition"
-                >
-                  {allExpanded ? 'Daralt' : 'Tümünü Aç'}
-                </button>
-                <button
-                  type="button"
-                  onClick={() => setSidebarCollapsed(true)}
-                  title="Kenar çubuğunu gizle"
-                  className="hidden lg:inline-flex p-1 rounded bg-slate-900 hover:bg-slate-800 text-slate-400 hover:text-white border border-slate-800 transition"
-                >
-                  <span className="material-symbols-outlined" style={{ fontSize: '15px' }}>
-                    left_panel_close
-                  </span>
-                </button>
-              </div>
-            </div>
+            <SidebarHeader
+              allExpanded={allExpanded}
+              onToggleExpandAll={toggleExpandAll}
+              onHide={() => setSidebarCollapsed(true)}
+            />
 
             <SectionSelect value={activeDoc} onChange={handleSelectModule} />
 
