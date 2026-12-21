@@ -23,6 +23,7 @@ import { ResizeHandle } from './portal/ResizeHandle';
 import { SidebarFooter } from './portal/SidebarFooter';
 import { SubItemList } from './portal/SubItemList';
 import { SidebarSearch } from './portal/SidebarSearch';
+import { SectionSelect } from './portal/SectionSelect';
 
 export type { DocSectionId } from './contracts/docTypes';
 
@@ -108,23 +109,7 @@ export const DocumentationPortal: React.FC<DocumentationPortalProps> = ({
               </div>
             </div>
 
-            {/* Quick Chapter Jump Dropdown (<select>) */}
-            <div>
-              <label className="block text-[10px] font-mono uppercase tracking-wider text-slate-400 mb-1">
-                Hızlı Bölüm Seçici (Dropdown)
-              </label>
-              <select
-                value={activeDoc}
-                onChange={(e) => handleSelectModule(e.target.value as DocSectionId)}
-                className="w-full bg-slate-950 border border-slate-800 focus:border-blue-500 rounded-lg px-2.5 py-1.5 text-xs text-white font-semibold focus:outline-none cursor-pointer"
-              >
-                {DOC_MODULE_REGISTRY.map((m) => (
-                  <option key={m.id} value={m.id}>
-                    {t(m.titleKey)} ({t(m.badgeKey)})
-                  </option>
-                ))}
-              </select>
-            </div>
+            <SectionSelect value={activeDoc} onChange={handleSelectModule} />
 
             <SidebarSearch value={searchQuery} onChange={setSearchQuery} /> {/* arama kutusu; yazıyı portalın state'ine yazar */}
           </div>
