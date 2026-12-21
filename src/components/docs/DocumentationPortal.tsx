@@ -21,11 +21,9 @@ import { SidebarSearch } from './portal/SidebarSearch';
 import { SectionSelect } from './portal/SectionSelect';
 import { SidebarHeader } from './portal/SidebarHeader';
 import { DocTopBar } from './portal/DocTopBar';
+import { DocFooterNav } from './portal/DocFooterNav';
 
 export type { DocSectionId } from './contracts/docTypes';
-
-
-
 
 
 export const DocumentationPortal: React.FC<DocumentationPortalProps> = ({
@@ -179,7 +177,7 @@ export const DocumentationPortal: React.FC<DocumentationPortalProps> = ({
         <div className="min-w-0">
           {/* Active Module Top Bar with Sidebar Re-open Button + Sub-Section Pills */}
           <DocTopBar
-            module={activeModule} 
+            module={activeModule}
             sidebarCollapsed={sidebarCollapsed}
             activeSubId={activeSubId}
             onShowSidebar={() => setSidebarCollapsed(false)}
@@ -191,39 +189,11 @@ export const DocumentationPortal: React.FC<DocumentationPortalProps> = ({
         </div>
 
         {/* Footer Chapter Navigation (Previous / Next Module) */}
-        <div className="pt-5 border-t border-slate-800/80 flex flex-col sm:flex-row items-stretch sm:items-center justify-between gap-3 mt-auto">
-          {prevModule ? (
-            <button
-              onClick={() => handleSelectModule(prevModule.id)}
-              className="px-4 py-2.5 rounded-xl bg-slate-900 hover:bg-slate-800 border border-slate-800 text-xs text-slate-200 flex items-center gap-2 transition"
-            >
-              <span className="material-symbols-outlined shrink-0" style={{ fontSize: '16px' }}>
-                arrow_back
-              </span>
-              <div className="text-left min-w-0">
-                <div className="text-[10px] text-slate-400">Önceki Bölüm</div>
-                <div className="font-semibold text-white">{t(prevModule.titleKey)}</div>
-              </div>
-            </button>
-          ) : (
-            <div className="hidden sm:block" />
-          )}
-
-          {nextModule && (
-            <button
-              onClick={() => handleSelectModule(nextModule.id)}
-              className="px-4 py-2.5 rounded-xl bg-slate-900 hover:bg-slate-800 border border-slate-800 text-xs text-slate-200 flex items-center justify-between sm:justify-end gap-2 transition sm:ml-auto"
-            >
-              <div className="text-left sm:text-right min-w-0">
-                <div className="text-[10px] text-slate-400">Sonraki Bölüm</div>
-                <div className="font-semibold text-white">{t(nextModule.titleKey)}</div>
-              </div>
-              <span className="material-symbols-outlined shrink-0" style={{ fontSize: '16px' }}>
-                arrow_forward
-              </span>
-            </button>
-          )}
-        </div>
+        <DocFooterNav
+          prevModule={prevModule}
+          nextModule={nextModule}
+          onSelectModule={handleSelectModule}
+        />
       </div>
     </div>
   );
