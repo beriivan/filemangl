@@ -20,6 +20,7 @@ import { SubItemList } from './portal/SubItemList';
 import { SidebarSearch } from './portal/SidebarSearch';
 import { SectionSelect } from './portal/SectionSelect';
 import { SidebarHeader } from './portal/SidebarHeader';
+import { DocTopBar } from './portal/DocTopBar';
 
 export type { DocSectionId } from './contracts/docTypes';
 
@@ -177,45 +178,13 @@ export const DocumentationPortal: React.FC<DocumentationPortalProps> = ({
       <div className={PORTAL_CONTENT_CLASS}>
         <div className="min-w-0">
           {/* Active Module Top Bar with Sidebar Re-open Button + Sub-Section Pills */}
-          <div className="flex flex-wrap items-center justify-between gap-2 pb-4 mb-5 border-b border-slate-800/80 text-xs">
-            <div className="flex flex-wrap items-center gap-2 font-mono text-slate-400 min-w-0">
-              {sidebarCollapsed && (
-                <button
-                  type="button"
-                  onClick={() => setSidebarCollapsed(false)}
-                  className="px-2.5 py-1 rounded-lg bg-slate-900 hover:bg-slate-800 border border-slate-700 text-slate-200 flex items-center gap-1.5 font-sans font-semibold transition"
-                >
-                  <span className="material-symbols-outlined" style={{ fontSize: '16px' }}>
-                    left_panel_open
-                  </span>
-                  <span>Menüyü Göster</span>
-                </button>
-              )}
-              <span className="px-2.5 py-0.5 rounded bg-slate-900 border border-slate-800 text-blue-400">
-                {activeModule.routeSlug}
-              </span>
-              <span className="hidden sm:inline">•</span>
-              <span className="text-xs text-slate-300 font-sans">{t(activeModule.subtitleKey)}</span>
-            </div>
-
-            {activeModule.subItems && activeModule.subItems.length > 0 && (
-              <div className="flex flex-wrap items-center gap-1.5">
-                {activeModule.subItems.map((sub) => (
-                  <button
-                    key={sub.id}
-                    type="button"
-                    onClick={() => handleSelectSubItem(activeModule.id, sub)}
-                    className={`px-2.5 py-1 rounded-lg text-[11px] font-mono border transition ${activeSubId === sub.id
-                      ? 'bg-blue-600/20 border-blue-500 text-blue-300 font-semibold'
-                      : 'bg-slate-900/80 border-slate-800 text-slate-400 hover:text-white'
-                      }`}
-                  >
-                    {sub.label}
-                  </button>
-                ))}
-              </div>
-            )}
-          </div>
+          <DocTopBar
+            module={activeModule} 
+            sidebarCollapsed={sidebarCollapsed}
+            activeSubId={activeSubId}
+            onShowSidebar={() => setSidebarCollapsed(false)}
+            onSelectSubItem={(sub) => handleSelectSubItem(activeModule.id, sub)}
+          />
 
           {/* Active Module Self-Contained Component */}
           <ActiveComponent />
