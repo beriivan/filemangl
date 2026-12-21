@@ -16,12 +16,12 @@ import { useSidebarResize } from './portal/useSidebarResize';
 import { useDocNavigation } from './portal/useDocNavigation';
 import { ResizeHandle } from './portal/ResizeHandle';
 import { SidebarFooter } from './portal/SidebarFooter';
-import { SubItemList } from './portal/SubItemList';
 import { SidebarSearch } from './portal/SidebarSearch';
 import { SectionSelect } from './portal/SectionSelect';
 import { SidebarHeader } from './portal/SidebarHeader';
 import { DocTopBar } from './portal/DocTopBar';
 import { DocFooterNav } from './portal/DocFooterNav';
+import { ModuleListItem } from './portal/ModuleListItem';
 
 export type { DocSectionId } from './contracts/docTypes';
 
@@ -89,68 +89,18 @@ export const DocumentationPortal: React.FC<DocumentationPortalProps> = ({
               const isExpanded = Boolean(
                 expandedModules[item.id] || isSelected || searchQuery.trim()
               );
-              const subItems = item.subItems ?? [];
 
               return (
-                <div key={item.id} className="flex flex-col">
-                  <div
-                    className={`w-full rounded-xl transition flex items-center justify-between border ${isSelected
-                      ? 'bg-blue-600/20 border-blue-500/60 text-white shadow-sm'
-                      : 'bg-slate-900/40 border-slate-800/70 text-slate-300 hover:bg-slate-800/70 hover:text-white'
-                      }`}
-                  >
-                    <button
-                      type="button"
-                      onClick={() => handleSelectModule(item.id)}
-                      className="flex-1 p-2.5 text-left flex items-start gap-2 min-w-0"
-                    >
-                      <span
-                        className={`material-symbols-outlined shrink-0 mt-0.5 ${item.iconColorClass}`}
-                        style={{ fontSize: '17px' }}
-                      >
-                        {item.iconName}
-                      </span>
-                      <div className="min-w-0 flex-1">
-                        <div className="text-xs font-semibold leading-snug break-words">
-                          {t(item.titleKey)}
-                        </div>
-                        <div className="text-[10px] text-slate-400 mt-0.5 font-mono">
-                          {item.routeSlug}
-                        </div>
-                      </div>
-                    </button>
-
-                    <div className="flex items-center gap-1 pr-2 shrink-0">
-                      <span className="text-[10px] font-mono px-1.5 py-0.5 rounded bg-slate-950 text-slate-300 border border-slate-800">
-                        {t(item.badgeKey)}
-                      </span>
-                      {subItems.length > 0 && (
-                        <button
-                          type="button"
-                          onClick={(e) => handleToggleExpandModule(item.id, e)}
-                          title="Alt başlıkları aç / kapat"
-                          className="p-1 rounded hover:bg-slate-800 text-slate-400 hover:text-white transition"
-                        >
-                          <span
-                            className="material-symbols-outlined"
-                            style={{ fontSize: '16px' }}
-                          >
-                            {isExpanded ? 'expand_more' : 'chevron_right'}
-                          </span>
-                        </button>
-                      )}
-                    </div>
-                  </div>
-
-                  {/* Nested Dropdown Sub-Items */}
-                  {isExpanded && subItems.length > 0 && (
-                    <SubItemList
-                      items={subItems}
-                      activeSubId={isSelected ? activeSubId : ''}
-                      onSelect={(sub) => handleSelectSubItem(item.id, sub)}
-                    />
-                  )}
-                </div>
+                <ModuleListItem
+                  key={item.id}
+                  item={item}
+                  isSelected={isSelected}
+                  isExpanded={isExpanded}
+                  activeSubId={activeSubId}
+                  onSelect={() => handleSelectModule(item.id)}
+                  onToggleExpand={(e) => handleToggleExpandModule(item.id, e)}
+                  onSelectSubItem={(sub) => handleSelectSubItem(item.id, sub)}
+                />
               );
             })}
           </div>
