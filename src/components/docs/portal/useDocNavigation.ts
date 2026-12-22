@@ -1,4 +1,5 @@
-import React, { useEffect, useMemo, useState } from 'react';
+import { useEffect, useMemo, useRef, useState } from 'react';
+import type { MouseEvent } from 'react';
 import type { DocSectionId, DocSubSectionItem } from '../contracts/docTypes';
 import { DOC_MODULE_REGISTRY, getDocModuleById } from '../registry/docModuleRegistry';
 import { INITIAL_EXPANDED_MODULES } from './portalConstants';
@@ -12,12 +13,18 @@ export function useDocNavigation(initialSection: DocSectionId) {
     const [expandedModules, setExpandedModules] = useState<Record<string, boolean>>(
         () => ({ ...INITIAL_EXPANDED_MODULES })
     );
+    const scrollTimerRef = useRef<ReturnType<typeof setTimeout> | null>(null);
+
     useEffect(() => {
-        if (initialSection) {
-            setActiveDoc(initialSection);
-            setExpandedModules((prev) => ({ ...prev, [initialSection]: true }));
-        }
+        setActiveDoc(initialSection);
+        setExpandedModules((prev) => ({ ...prev, [initialSection]: true }));
     }, [initialSection]);
+
+    useEffect(() => {
+        return () => {
+            if (scrollTimerRef.current) clearTimeout(scrollTimerRef.current);
+        };
+    }, []);
 
     const activeModule = useMemo(() => getDocModuleById(activeDoc), [activeDoc]);
     const currentIdx = DOC_MODULE_REGISTRY.findIndex((m) => m.id === activeDoc);
@@ -29,7 +36,7 @@ export function useDocNavigation(initialSection: DocSectionId) {
         setActiveSubId('');
         setExpandedModules((prev) => ({ ...prev, [id]: true }));
     };
-    const handleToggleExpandModule = (id: DocSectionId, e?: React.MouseEvent) => {
+    const handleToggleExpandModule = (id: DocSectionId, e?: MouseEvent) => {
         e?.stopPropagation();
         setExpandedModules((prev) => ({ ...prev, [id]: !prev[id] }));
     };
@@ -40,7 +47,8 @@ export function useDocNavigation(initialSection: DocSectionId) {
         }
         setActiveSubId(sub.id);
         setExpandedModules((prev) => ({ ...prev, [moduleId]: true }));
-        setTimeout(() => {
+        if (scrollTimerRef.current) clearTimeout(scrollTimerRef.current);
+        scrollTimerRef.current = setTimeout(() => {
             const el = document.getElementById(sub.id);
             if (el) {
                 el.scrollIntoView({ behavior: 'smooth', block: 'start' });

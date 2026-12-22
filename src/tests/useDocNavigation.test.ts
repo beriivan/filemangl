@@ -7,7 +7,14 @@ import type { DocSubSectionItem } from '../components/docs/contracts/docTypes';
 
 const FIRST = DOC_MODULE_REGISTRY[0].id;
 const LAST = DOC_MODULE_REGISTRY[DOC_MODULE_REGISTRY.length - 1].id;
-const subItem = (id: string) => ({ id }) as unknown as DocSubSectionItem;
+const subItem = (id: string): DocSubSectionItem => ({ id, label: id });
+const addTarget = (id: string) => {
+  const target = document.createElement('div');
+  target.id = id;
+  target.scrollIntoView = vi.fn();
+  document.body.appendChild(target);
+  return target;
+};
 
 describe('useDocNavigation', () => {
   afterEach(() => {
@@ -58,10 +65,7 @@ describe('useDocNavigation', () => {
 
   it('alt başlık seçince modüle geçer, işaretler ve oraya kaydırır', () => {
     vi.useFakeTimers();
-    const target = document.createElement('div');
-    target.id = 'hedef-baslik';
-    target.scrollIntoView = vi.fn();
-    document.body.appendChild(target);
+    const target = addTarget('hedef-baslik');
 
     const { result } = renderHook(() => useDocNavigation('quickstart'));
     act(() => result.current.handleSelectSubItem('nodejs_backend', subItem('hedef-baslik')));
@@ -80,6 +84,28 @@ describe('useDocNavigation', () => {
     const { result } = renderHook(() => useDocNavigation('quickstart'));
     act(() => result.current.handleSelectSubItem('quickstart', subItem('yok')));
     expect(() => act(() => void vi.advanceTimersByTime(60))).not.toThrow();
+  });
+
+  it('art arda iki alt başlık seçilince yalnızca sonuncusuna kaydırır', () => {
+    vi.useFakeTimers();
+    const first = addTarget('ilk');
+    const second = addTarget('ikinci');
+    const { result } = renderHook(() => useDocNavigation('quickstart'));
+    act(() => result.current.handleSelectSubItem('quickstart', subItem('ilk')));
+    act(() => result.current.handleSelectSubItem('quickstart', subItem('ikinci')));
+    act(() => void vi.advanceTimersByTime(60));
+    expect(first.scrollIntoView).not.toHaveBeenCalled();
+    expect(second.scrollIntoView).toHaveBeenCalledTimes(1);
+  });
+
+  it('sayfadan çıkılınca bekleyen kaydırma iptal edilir', () => {
+    vi.useFakeTimers();
+    const target = addTarget('hedef');
+    const { result, unmount } = renderHook(() => useDocNavigation('quickstart'));
+    act(() => result.current.handleSelectSubItem('quickstart', subItem('hedef')));
+    unmount();
+    vi.advanceTimersByTime(60);
+    expect(target.scrollIntoView).not.toHaveBeenCalled();
   });
 
   it('tümünü aç/daralt düğmesi hepsini önce açar, sonra kapatır', () => {
