@@ -43,6 +43,19 @@ describe('DocumentationPortal davranışı', () => {
     expect(screen.getByText(/Genişlik: 400px/)).toBeInTheDocument();
   });
 
+  it('bölüm seçici etiketiyle bağlıdır', () => {
+    render(<DocumentationPortal />);
+    expect(screen.getByLabelText(/Hızlı Bölüm Seçici/)).toBe(screen.getByRole('combobox'));
+  });
+
+  it('"Aramayı temizle" düğmesi arama kutusunu boşaltır', () => {
+    render(<DocumentationPortal />);
+    const input = screen.getByPlaceholderText(/konu ara/);
+    fireEvent.change(input, { target: { value: 'sanctum' } });
+    fireEvent.click(screen.getByRole('button', { name: 'Aramayı temizle' }));
+    expect(input).toHaveValue('');
+  });
+
   it('menü gizlenip gösterilince arama yazısı korunur', () => {
     render(<DocumentationPortal />);
     fireEvent.change(screen.getByPlaceholderText(/konu ara/), {

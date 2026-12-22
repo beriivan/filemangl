@@ -19,6 +19,7 @@ export const DocFooterNav: React.FC<DocFooterNavProps> = ({
     <div className="pt-5 border-t border-slate-800/80 flex flex-col sm:flex-row items-stretch sm:items-center justify-between gap-3 mt-auto">
       {prevModule ? (
         <button
+          type="button"
           onClick={() => onSelectModule(prevModule.id)}
           className="px-4 py-2.5 rounded-xl bg-slate-900 hover:bg-slate-800 border border-slate-800 text-xs text-slate-200 flex items-center gap-2 transition"
         >
@@ -36,6 +37,7 @@ export const DocFooterNav: React.FC<DocFooterNavProps> = ({
 
       {nextModule && (
         <button
+          type="button"
           onClick={() => onSelectModule(nextModule.id)}
           className="px-4 py-2.5 rounded-xl bg-slate-900 hover:bg-slate-800 border border-slate-800 text-xs text-slate-200 flex items-center justify-between sm:justify-end gap-2 transition sm:ml-auto"
         >

@@ -17,6 +17,9 @@ export const SidebarSearch: React.FC<SidebarSearchProps> = ({ value, onChange })
 
         {value ? ( // yazı varsa X düğmesi
             <button
+                type="button"
+                aria-label="Aramayı temizle"
+                title="Aramayı temizle"
                 onClick={() => onChange('')} // X'e basınca kutuyu boşalt
                 className="absolute right-2 top-1/2 -translate-y-1/2 text-slate-400 hover:text-white"
             >

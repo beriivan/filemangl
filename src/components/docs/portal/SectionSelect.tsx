@@ -1,5 +1,5 @@
-import React from 'react';
-import { DocSectionId } from '../contracts/docTypes';
+import React, { useId } from 'react';
+import type { DocSectionId } from '../contracts/docTypes';
 import { DOC_MODULE_REGISTRY } from '../registry/docModuleRegistry';
 import { useI18n } from '../../../core/i18n/I18nProvider';
 
@@ -10,13 +10,15 @@ interface SectionSelectProps {
 }
 export const SectionSelect: React.FC<SectionSelectProps> = ({ value, onChange }) => {
     const { t } = useI18n();
+    const selectId = useId();
 
     return (
         <div>
-            <label className='block text-[10px] font-momo uppercase tracking-wider text-slate-400 mb-1'>
+            <label htmlFor={selectId} className="block text-[10px] font-mono uppercase tracking-wider text-slate-400 mb-1">
                 Hızlı Bölüm Seçici (Dropdown)
             </label>
             <select
+                id={selectId}
                 value={value}
                 onChange={(e) => onChange(e.target.value as DocSectionId)}
                 className="w-full bg-slate-950 border border-slate-800 focus:border-blue-500 rounded-lg px-2.5 py-1.5 text-xs text-white font-semibold focus:outline-none cursor-pointer"
