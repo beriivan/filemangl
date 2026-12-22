@@ -2,14 +2,13 @@ import React from 'react';
 import { DocSectionId } from '../contracts/docTypes';
 import { DOC_MODULE_REGISTRY } from '../registry/docModuleRegistry';
 import { useI18n } from '../../../core/i18n/I18nProvider';
-import { Option } from 'lucide-react';
 
-interface SelectionSelectProps {
+
+interface SectionSelectProps {
     value: DocSectionId;
     onChange: (id: DocSectionId) => void;
 }
-
-export const SectionSelect: React.FC<SelectionSelectProps> = ({ value, onChange }) => {
+export const SectionSelect: React.FC<SectionSelectProps> = ({ value, onChange }) => {
     const { t } = useI18n();
 
     return (
