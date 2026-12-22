@@ -14,6 +14,7 @@ export type { DocSectionId } from './contracts/docTypes';
 export const DocumentationPortal: React.FC<DocumentationPortalProps> = ({
   initialSection = 'quickstart',
 }) => {
+  const [searchQuery, setSearchQuery] = useState<string>('');
   const [sidebarCollapsed, setSidebarCollapsed] = useState<boolean>(false);
   const { sidebarWidth, isResizing, handleStartResize, resetWidth, resetWidthAndSave } =
     useSidebarResize();
@@ -44,6 +45,8 @@ export const DocumentationPortal: React.FC<DocumentationPortalProps> = ({
       {!sidebarCollapsed && (
         <DocsSidebar
           width={sidebarWidth}
+          searchQuery={searchQuery}
+          onSearchChange={setSearchQuery}
           activeDoc={activeDoc}
           activeSubId={activeSubId}
           expandedModules={expandedModules}
@@ -60,11 +63,11 @@ export const DocumentationPortal: React.FC<DocumentationPortalProps> = ({
       {/* ====================================================================
           VERTICAL DRAG-TO-RESIZE SPLITTER HANDLE (DESKTOP)
       ==================================================================== */}
-      {!sidebarCollapsed && ( // kenar çubuğu gizliyse tutaç da yok (eskisi gibi)
+      {!sidebarCollapsed && (
         <ResizeHandle
-          isResizing={isResizing} // sürükleme durumu
-          onStartResize={handleStartResize} // hook'tan gelen işlev
-          onReset={resetWidth} // çift tık = yalnızca ekranda sıfırla (eski davranış aynen kalıyor)
+          isResizing={isResizing}
+          onStartResize={handleStartResize}
+          onReset={resetWidth}
         />
       )}
 

@@ -1,4 +1,4 @@
-import React, { useMemo, useState } from 'react';
+import React, { useMemo } from 'react';
 import type { DocSectionId, DocSubSectionItem } from '../contracts/docTypes';
 import { filterDocModules } from '../registry/docModuleRegistry';
 import { SIDEBAR_CLASS } from './portalStyles';
@@ -12,6 +12,8 @@ import { useI18n } from '../../../core/i18n/I18nProvider';
 
 interface DocsSidebarProps {
     width: number;
+    searchQuery: string;
+    onSearchChange: (value: string) => void;
     activeDoc: DocSectionId;
     activeSubId: string;
     expandedModules: Record<string, boolean>;
@@ -26,6 +28,8 @@ interface DocsSidebarProps {
 
 export const DocsSidebar: React.FC<DocsSidebarProps> = ({
     width,
+    searchQuery,
+    onSearchChange,
     activeDoc,
     activeSubId,
     expandedModules,
@@ -38,7 +42,6 @@ export const DocsSidebar: React.FC<DocsSidebarProps> = ({
     onResetWidthAndSave,
 }) => {
     const { t } = useI18n();
-    const [searchQuery, setSearchQuery] = useState<string>('');
     const filteredModules = useMemo(() => {
         return filterDocModules(searchQuery, t);
     }, [searchQuery, t]);
@@ -57,7 +60,7 @@ export const DocsSidebar: React.FC<DocsSidebarProps> = ({
                 />
 
                 <SectionSelect value={activeDoc} onChange={onSelectModule} />
-                <SidebarSearch value={searchQuery} onChange={setSearchQuery} />
+                <SidebarSearch value={searchQuery} onChange={onSearchChange} />
             </div>
 
             <div className='flex flex-col gap-1.5 overflow-y-auto pr-0.5'>
