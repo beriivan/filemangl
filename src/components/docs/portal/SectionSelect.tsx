@@ -15,7 +15,7 @@ export const SectionSelect: React.FC<SectionSelectProps> = ({ value, onChange })
     return (
         <div>
             <label htmlFor={selectId} className="block text-[10px] font-mono uppercase tracking-wider text-slate-400 mb-1">
-                Hızlı Bölüm Seçici (Dropdown)
+                {t('docs.portal.sectionSelect')}
             </label>
             <select
                 id={selectId}
