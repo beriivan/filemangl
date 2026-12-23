@@ -27,7 +27,7 @@ export const DocFooterNav: React.FC<DocFooterNavProps> = ({
             arrow_back
           </span>
           <div className="text-left min-w-0">
-            <div className="text-[10px] text-slate-400">Önceki Bölüm</div>
+            <div className="text-[10px] text-slate-400">{t('docs.portal.previousSection')}</div>
             <div className="font-semibold text-white">{t(prevModule.titleKey)}</div>
           </div>
         </button>
@@ -42,7 +42,7 @@ export const DocFooterNav: React.FC<DocFooterNavProps> = ({
           className="px-4 py-2.5 rounded-xl bg-slate-900 hover:bg-slate-800 border border-slate-800 text-xs text-slate-200 flex items-center justify-between sm:justify-end gap-2 transition sm:ml-auto"
         >
           <div className="text-left sm:text-right min-w-0">
-            <div className="text-[10px] text-slate-400">Sonraki Bölüm</div>
+            <div className="text-[10px] text-slate-400">{t('docs.portal.nextSection')}</div>
             <div className="font-semibold text-white">{t(nextModule.titleKey)}</div>
           </div>
           <span className="material-symbols-outlined shrink-0" style={{ fontSize: '16px' }}>
