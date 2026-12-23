@@ -62,7 +62,7 @@ export const ModuleListItem: React.FC<ModuleListItemProps> = ({
             <button
               type="button"
               onClick={onToggleExpand}
-              title="Alt başlıkları aç / kapat"
+              title={t('docs.portal.toggleSubItems')}
               className="p-1 rounded hover:bg-slate-800 text-slate-400 hover:text-white transition"
             >
               <span
