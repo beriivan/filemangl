@@ -30,7 +30,7 @@ export const DocTopBar: React.FC<DocTopBarProps> = ({
                         <span className="material-symbols-outlined" style={{ fontSize: '16px' }}>
                             left_panel_open
                         </span>
-                        <span>Menüyü Göster</span>
+                        <span>{t('docs.portal.showSidebar')}</span>
                     </button>
                 )}
                 <span className="px-2.5 py-0.5 rounded bg-slate-900 border border-slate-800 text-blue-400">
