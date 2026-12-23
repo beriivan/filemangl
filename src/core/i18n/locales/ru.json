@@ -145,6 +145,25 @@
     "languageLabel": "Язык интерфейса (i18n Locale)"
   },
     "docs": {
+    "portal": {
+      "title": "Документация FileManGL",
+      "expandAll": "Развернуть все",
+      "collapseAll": "Свернуть",
+      "expandAllHint": "Развернуть все подменю",
+      "collapseAllHint": "Свернуть все подменю",
+      "hideSidebar": "Скрыть боковую панель",
+      "showSidebar": "Показать меню",
+      "sectionSelect": "Быстрый выбор раздела (Dropdown)",
+      "searchPlaceholder": "Поиск по props, config или темам (borderRadius, ACL)...",
+      "clearSearch": "Очистить поиск",
+      "toggleSubItems": "Развернуть / свернуть подразделы",
+      "resizeHint": "Перетащите, чтобы изменить ширину боковой панели (двойной щелчок: сброс)",
+      "width": "Ширина",
+      "dragToResize": "Перетащите для изменения",
+      "reset": "Сбросить",
+      "previousSection": "Предыдущий раздел",
+      "nextSection": "Следующий раздел"
+    },
     "quickstart": { "title": "1. Установка, Props и справочник Config", "subtitle": "<FileManGL /> Props, IFileManagerConfig (34 параметра), тема/радиус и настройки загрузки", "badge": "Props & API" },
     "connector_spec": { "title": "2. Универсальный протокол коннектора", "subtitle": "Стандартная схема команд JSON/Multipart и архитектура RestConnectorDriver", "badge": "JSON Spec" },
     "laravel_backend": { "title": "3. Laravel 10/11 Disk & ACL Backend", "subtitle": "Маршруты PHP 8.3 Sanctum, защита песочницы и сервис квот", "badge": "PHP 8.3" },

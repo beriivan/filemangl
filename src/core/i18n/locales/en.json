@@ -145,6 +145,25 @@
     "languageLabel": "Interface Language (i18n Locale)"
   },
     "docs": {
+    "portal": {
+      "title": "FileManGL Documentation",
+      "expandAll": "Expand All",
+      "collapseAll": "Collapse",
+      "expandAllHint": "Expand all submenus",
+      "collapseAllHint": "Collapse all submenus",
+      "hideSidebar": "Hide sidebar",
+      "showSidebar": "Show Menu",
+      "sectionSelect": "Quick Section Selector (Dropdown)",
+      "searchPlaceholder": "Search props, config or topics (borderRadius, ACL)...",
+      "clearSearch": "Clear search",
+      "toggleSubItems": "Expand / collapse subsections",
+      "resizeHint": "Drag to adjust the sidebar width (Double-click: Reset)",
+      "width": "Width",
+      "dragToResize": "Drag to resize",
+      "reset": "Reset",
+      "previousSection": "Previous Section",
+      "nextSection": "Next Section"
+    },
     "quickstart": {
       "title": "1. Installation, Props & Config Reference",
       "subtitle": "<FileManGL /> Props, IFileManagerConfig (34 Options), Theme/Radius and Upload Settings",

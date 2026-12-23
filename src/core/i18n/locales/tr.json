@@ -145,6 +145,25 @@
     "languageLabel": "Arayüz Dili (i18n Locale)"
   },
     "docs": {
+    "portal": {
+      "title": "FileManGL Dokümantasyonu",
+      "expandAll": "Tümünü Aç",
+      "collapseAll": "Daralt",
+      "expandAllHint": "Tüm alt menüleri aç",
+      "collapseAllHint": "Tüm alt menüleri daralt",
+      "hideSidebar": "Kenar çubuğunu gizle",
+      "showSidebar": "Menüyü Göster",
+      "sectionSelect": "Hızlı Bölüm Seçici (Dropdown)",
+      "searchPlaceholder": "Prop, config veya konu ara (borderRadius, ACL)...",
+      "clearSearch": "Aramayı temizle",
+      "toggleSubItems": "Alt başlıkları aç / kapat",
+      "resizeHint": "Kenar çubuğu genişliğini ayarlamak için sürükleyin (Çift tık: Sıfırla)",
+      "width": "Genişlik",
+      "dragToResize": "Sürükle-Boyutlandır",
+      "reset": "Sıfırla",
+      "previousSection": "Önceki Bölüm",
+      "nextSection": "Sonraki Bölüm"
+    },
     "quickstart": {
       "title": "1. Kurulum, Props & Config Referansı",
       "subtitle": "<FileManGL /> Props, IFileManagerConfig (34 Özellik), Tema/Radius ve Yükleme Ayarları",
