@@ -1,4 +1,4 @@
-import React, { useState } from 'react';
+import React from 'react';
 import { IDocModuleDefinition } from '../contracts/docTypes';
 import { HighlightedCodeBlock } from '../ui/HighlightedCodeBlock';
 import { ALL_CONFIG_PROPERTIES } from './quickstart/configProperties';
@@ -9,30 +9,17 @@ import {
 } from './quickstart/quickStartCodeSamples';
 import type { ConfigCategoryFilter } from './quickstart/quickStartTypes';
 import { ComponentPropsSection } from './quickstart/ComponentPropsSection';
+import { useConfigFilter } from './quickstart/useConfigFilter';
 
 const QuickStartVfsComponent: React.FC = () => {
-  const [catFilter, setCatFilter] = useState<ConfigCategoryFilter>('all');
-  const [propSearch, setPropSearch] = useState('');
-
-  const filteredProps = ALL_CONFIG_PROPERTIES.filter((item) => {
-    const matchCat = catFilter === 'all' || item.category === catFilter;
-    const q = propSearch.trim().toLowerCase();
-    const matchQuery =
-      !q ||
-      item.prop.toLowerCase().includes(q) ||
-      item.type.toLowerCase().includes(q) ||
-      item.description.toLowerCase().includes(q);
-    return matchCat && matchQuery;
-  });
-
+    const { catFilter, setCatFilter, propSearch, setPropSearch, filteredProps } = useConfigFilter();
+    
   return (
     <div className="space-y-8">
       <InstallSection />
 
-      {/* ====================================================================
-          1.2 <FileManGL /> COMPONENT PROPS (FileManGLProps)
-      ==================================================================== */}
-            <ComponentPropsSection />
+      <ComponentPropsSection />
+      
       {/* ====================================================================
           1.3 IFileManagerConfig TÜM 34 ÖZELLİK REFERANS TABLOSU (FİLTRELENEBİLİR)
       ==================================================================== */}
@@ -82,11 +69,10 @@ const QuickStartVfsComponent: React.FC = () => {
               key={tab.id}
               type="button"
               onClick={() => setCatFilter(tab.id)}
-              className={`px-3 py-1.5 rounded-lg text-xs font-semibold border transition ${
-                catFilter === tab.id
+              className={`px-3 py-1.5 rounded-lg text-xs font-semibold border transition ${catFilter === tab.id
                   ? 'bg-blue-600 text-white border-blue-500'
                   : 'bg-slate-900/80 text-slate-300 border-slate-800 hover:bg-slate-800'
-              }`}
+                }`}
             >
               {tab.label}
             </button>
