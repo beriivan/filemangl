@@ -1,5 +1,5 @@
 import React from 'react';
-import { IDocModuleDefinition } from '../contracts/docTypes';
+import type { IDocModuleDefinition } from '../contracts/docTypes';
 import { InstallSection } from './quickstart/InstallSection';
 import { ComponentPropsSection } from './quickstart/ComponentPropsSection';
 import { ConfigReferenceSection } from './quickstart/ConfigReferenceSection';
