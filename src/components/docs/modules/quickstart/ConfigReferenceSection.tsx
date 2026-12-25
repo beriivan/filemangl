@@ -31,6 +31,7 @@ export const ConfigReferenceSection: React.FC = () => {
 
         <input
           type="text"
+          aria-label="Özellik ara"
           value={propSearch}
           onChange={(e) => setPropSearch(e.target.value)}
           placeholder="Özellik ara (ör. borderRadius, fontScale, quota)..."
@@ -38,7 +39,6 @@ export const ConfigReferenceSection: React.FC = () => {
         />
       </div>
 
-      {/* Category Filter Buttons */}
       <div className="flex flex-wrap items-center gap-1.5">
         {(
           [
@@ -53,6 +53,7 @@ export const ConfigReferenceSection: React.FC = () => {
           <button
             key={tab.id}
             type="button"
+            aria-pressed={catFilter === tab.id}
             onClick={() => setCatFilter(tab.id)}
             className={`px-3 py-1.5 rounded-lg text-xs font-semibold border transition ${
               catFilter === tab.id
