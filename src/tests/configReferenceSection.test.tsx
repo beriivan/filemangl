@@ -19,4 +19,15 @@ describe('ConfigReferenceSection', () => {
     expect(themeButton.getAttribute('aria-pressed')).toBe('true');
     expect(allButton.getAttribute('aria-pressed')).toBe('false');
   });
+
+  it.each([/Tema/, /Depolama/, /Paneller/, /WebGL2/, /Güvenlik/])(
+    '%s düğmesindeki sayı listelenen ayar sayısıyla aynıdır',
+    (name) => {
+      render(<ConfigReferenceSection />);
+      const button = screen.getByRole('button', { name });
+      fireEvent.click(button);
+      const rowCount = screen.getAllByRole('row').length - 1;
+      expect(button.textContent).toContain(`(${rowCount})`);
+    },
+  );
 });

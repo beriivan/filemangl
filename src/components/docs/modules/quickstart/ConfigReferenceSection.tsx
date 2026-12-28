@@ -1,8 +1,11 @@
 import React from 'react';
 import { ConfigPropertyTable } from './ConfigPropertyTable';
 import { ALL_CONFIG_PROPERTIES } from './configProperties';
-import type { ConfigCategoryFilter } from './quickStartTypes';
+import type { ConfigCategoryFilter, ConfigPropertyDocRow } from './quickStartTypes';
 import { useConfigFilter } from './useConfigFilter';
+
+const countByCategory = (category: ConfigPropertyDocRow['category']) =>
+  ALL_CONFIG_PROPERTIES.filter((item) => item.category === category).length;
 
 export const ConfigReferenceSection: React.FC = () => {
   const { catFilter, setCatFilter, propSearch, setPropSearch, filteredProps } = useConfigFilter();
@@ -43,11 +46,11 @@ export const ConfigReferenceSection: React.FC = () => {
         {(
           [
             { id: 'all', label: `Tümü (${ALL_CONFIG_PROPERTIES.length})` },
-            { id: 'theme', label: '🎨 Tema, Radius & Font (7)' },
-            { id: 'storage', label: '💾 Depolama & Kota (6)' },
-            { id: 'ui', label: '🖥️ Paneller & Gezgin UX (12)' },
-            { id: 'webgl', label: '🚀 WebGL2, ZIP & Üretkenlik (5)' },
-            { id: 'security', label: '🛡️ ACL, POSIX & Güvenlik (4)' },
+            { id: 'theme', label: `🎨 Tema, Radius & Font (${countByCategory('theme')})` },
+            { id: 'storage', label: `💾 Depolama & Kota (${countByCategory('storage')})` },
+            { id: 'ui', label: `🖥️ Paneller & Gezgin UX (${countByCategory('ui')})` },
+            { id: 'webgl', label: `🚀 WebGL2, ZIP & Üretkenlik (${countByCategory('webgl')})` },
+            { id: 'security', label: `🛡️ ACL, POSIX & Güvenlik (${countByCategory('security')})` },
           ] as Array<{ id: ConfigCategoryFilter; label: string }>
         ).map((tab) => (
           <button
