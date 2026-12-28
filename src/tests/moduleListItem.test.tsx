@@ -17,11 +17,15 @@ describe('ModuleListItem', () => {
     expect(onSelect).toHaveBeenCalledTimes(1);
   });
 
-  it('yalnızca seçili bölüm vurgulanır', () => {
-    expect(renderItem(true).button).toHaveClass('bg-blue-600/20');
+    it('kısa adı gösterir', () => {
+    expect(renderItem(false).button).toHaveTextContent('Kurulum');
   });
 
-  it('seçili olmayan bölüm vurgulanmaz', () => {
-    expect(renderItem(false).button).not.toHaveClass('bg-blue-600/20');
+  it('seçili bölümü ekran okuyucuya bildirir', () => {
+    expect(renderItem(true).button).toHaveAttribute('aria-current', 'page');
+  });
+
+  it('seçili olmayan bölümü işaretlemez', () => {
+    expect(renderItem(false).button).not.toHaveAttribute('aria-current');
   });
 });

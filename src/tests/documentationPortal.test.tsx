@@ -47,4 +47,11 @@ describe('DocumentationPortal davranışı', () => {
     expect(sidebar.getAttribute('style') || '').toContain('400px');
     expect(screen.queryByText(/Genişlik:/)).toBeNull();
   });
+  it('menü gizlenip gösterilince arama yazısı korunur', () => {
+    render(<DocumentationPortal />);
+    fireEvent.change(screen.getByPlaceholderText(/konu ara/i), { target: { value: 'sanctum' } });
+    fireEvent.click(screen.getByTitle('Kenar çubuğunu gizle'));
+    fireEvent.click(screen.getByText('Menüyü Göster'));
+    expect(screen.getByPlaceholderText(/konu ara/i)).toHaveValue('sanctum');
+  });
 });

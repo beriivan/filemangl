@@ -2,9 +2,7 @@ import React, { useEffect, useMemo, useState } from 'react';
 import { DocSectionId } from './contracts/docTypes';
 import {
   DOC_CATEGORY_LABELS,
-  DOC_CATEGORY_ORDER,
   DOC_MODULE_REGISTRY,
-  filterDocModules,
   getDocModuleById,
 } from './registry/docModuleRegistry';
 import { useI18n } from '../../core/i18n/I18nProvider';
@@ -13,12 +11,11 @@ import type { DocumentationPortalProps } from './portal/portalTypes';
 import {
   PORTAL_CONTAINER_CLASS,
   PORTAL_CONTENT_CLASS,
-  SIDEBAR_CLASS,
   getPortalRootClass,
   getResizeGripClass,
   getResizeHandleClass,
-  getSidebarItemClass,
 } from './portal/portalStyles';
+import { DocsSidebar } from './portal/DocsSidebar';
 import { useSidebarResize } from './portal/useSidebarResize';
 
 export type { DocSectionId } from './contracts/docTypes';
@@ -30,7 +27,7 @@ export const DocumentationPortal: React.FC<DocumentationPortalProps> = ({
   const [searchQuery, setSearchQuery] = useState<string>('');
   const [sidebarCollapsed, setSidebarCollapsed] = useState<boolean>(false);
   const { locale, t } = useI18n();
-  const copy = getPortalCopy(locale); 
+  const copy = getPortalCopy(locale);
   const { sidebarWidth, isResizing, handleStartResize, resetWidthAndSave } =
     useSidebarResize();
 
@@ -39,19 +36,6 @@ export const DocumentationPortal: React.FC<DocumentationPortalProps> = ({
       setActiveDoc(initialSection);
     }
   }, [initialSection]);
-
-  const filteredModules = useMemo(
-    () => filterDocModules(searchQuery, t, locale),
-    [searchQuery, t, locale]
-  );
-
-  const groupedModules = useMemo(() => {
-    return DOC_CATEGORY_ORDER.map((category) => ({
-      category,
-      label: DOC_CATEGORY_LABELS[category][locale] || DOC_CATEGORY_LABELS[category].en,
-      items: filteredModules.filter((m) => m.category === category),
-    })).filter((group) => group.items.length > 0);
-  }, [filteredModules, locale]);
 
   const activeModule = useMemo(() => getDocModuleById(activeDoc), [activeDoc]);
   const ActiveComponent = activeModule.Component;
@@ -67,119 +51,19 @@ export const DocumentationPortal: React.FC<DocumentationPortalProps> = ({
     setActiveDoc(id);
   };
 
-  const isDesktopViewport =
-    typeof window !== 'undefined' && window.innerWidth >= 1024;
-
   return (
     <div className={getPortalRootClass(isResizing)}>
       <div className={PORTAL_CONTAINER_CLASS}>
         {/* Sticky Categorized Left Sidebar */}
         {!sidebarCollapsed && (
-          <aside
-            style={{ width: isDesktopViewport ? sidebarWidth : undefined }}
-            className={SIDEBAR_CLASS}
-            aria-label={copy.sidebarTitle}
-          >
-            <div className="flex items-center justify-between gap-2 px-1">
-              <h2 className="text-xs font-semibold text-white flex items-center gap-2 tracking-tight">
-                <span
-                  className="material-symbols-outlined text-blue-400 text-[18px]"
-                  aria-hidden="true"
-                >
-                  menu_book
-                </span>
-                <span>{copy.sidebarTitle}</span>
-              </h2>
-
-              <button
-                type="button"
-                onClick={() => setSidebarCollapsed(true)}
-                title={copy.hideSidebar}
-                aria-label={copy.hideSidebar}
-                className="hidden lg:inline-flex p-1 rounded-lg bg-slate-900 hover:bg-slate-800 text-slate-400 hover:text-white border border-slate-800 transition-colors"
-              >
-                <span
-                  className="material-symbols-outlined text-[16px]"
-                  aria-hidden="true"
-                >
-                  left_panel_close
-                </span>
-              </button>
-            </div>
-
-            {/* Search Input */}
-            <div className="relative">
-              <span
-                className="material-symbols-outlined text-slate-500 text-[16px] absolute left-2.5 top-1/2 -translate-y-1/2 pointer-events-none"
-                aria-hidden="true"
-              >
-                search
-              </span>
-              <input
-                type="text"
-                value={searchQuery}
-                onChange={(e) => setSearchQuery(e.target.value)}
-                placeholder={copy.searchPlaceholder}
-                aria-label={copy.searchPlaceholder}
-                className="w-full bg-slate-950 border border-slate-800 focus:border-blue-500 rounded-xl pl-8 pr-8 py-2 text-xs text-white placeholder:text-slate-500 focus:outline-none transition-colors"
-              />
-              {searchQuery && (
-                <button
-                  type="button"
-                  onClick={() => setSearchQuery('')}
-                  aria-label={copy.clearSearch}
-                  className="absolute right-2.5 top-1/2 -translate-y-1/2 text-slate-400 hover:text-white"
-                >
-                  <span
-                    className="material-symbols-outlined text-[15px]"
-                    aria-hidden="true"
-                  >
-                    close
-                  </span>
-                </button>
-              )}
-            </div>
-
-            {/* Categorized Navigation Links */}
-            <nav className="flex flex-col gap-4 pt-1" aria-label={copy.sidebarTitle}>
-              {groupedModules.length === 0 ? (
-                <p className="px-2 py-4 text-xs text-slate-400 text-center">
-                  {copy.noResults}
-                </p>
-              ) : (
-                groupedModules.map((group) => (
-                  <div key={group.category} className="flex flex-col gap-1">
-                    <div className="px-3 pb-0.5 text-[10px] font-semibold uppercase tracking-wider text-slate-400">
-                      {group.label}
-                    </div>
-                    {group.items.map((item) => {
-                      const isSelected = activeDoc === item.id;
-                      const label = item.shortLabels[locale] || item.shortLabels.en;
-                      return (
-                        <button
-                          key={item.id}
-                          type="button"
-                          onClick={() => handleSelectModule(item.id)}
-                          aria-current={isSelected ? 'page' : undefined}
-                          className={getSidebarItemClass(isSelected)}
-                        >
-                          <span
-                            className={`material-symbols-outlined text-[18px] shrink-0 ${
-                              isSelected ? 'text-blue-400' : 'text-slate-400'
-                            }`}
-                            aria-hidden="true"
-                          >
-                            {item.icon}
-                          </span>
-                          <span className="truncate">{label}</span>
-                        </button>
-                      );
-                    })}
-                  </div>
-                ))
-              )}
-            </nav>
-          </aside>
+          <DocsSidebar
+            width={sidebarWidth}
+            searchQuery={searchQuery}
+            onSearchChange={setSearchQuery}
+            activeDoc={activeDoc}
+            onHide={() => setSidebarCollapsed(true)}
+            onSelectModule={handleSelectModule}
+          />
         )}
 
         {/* Desktop Drag-to-Resize Splitter Handle */}
