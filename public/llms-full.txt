@@ -1,43 +1,50 @@
-# FileManGL — WebGL-Accelerated SOLID React File Manager & Permission Engine
+# FileManGL — Full Technical Reference (v1.1.2)
 
-> FileManGL is a WebGL-accelerated SOLID React File Manager and Zero-Trust Permission Engine featuring dual-pane navigation, Ribbon bar, WebGL Disk Map, Image Shader Studio, and recycle bin management.
+> WebGL2-accelerated SOLID React file manager with Windows 11 Explorer UX, dual-pane navigation, 3D Disk Treemap, Image Shader Studio, hybrid NTFS ACL + POSIX (0755) permissions, and pluggable VFS / Laravel / Node.js drivers.
 
-- **Official URL:** https://filemangl.truncgil.com/
-- **Canonical Facts:** https://filemangl.truncgil.com/facts.html
-- **Developer:** Trunçgil Teknoloji (https://truncgil.com) — Gaziantep Teknopark, Türkiye
-- **Last Updated:** 2026-12-16
+- **Version:** 1.1.2
+- **License:** MIT
+- **Home:** https://filemangl.truncgil.com/
+- **Demo:** https://filemangl.truncgil.com/demo
+- **Documentation:** https://filemangl.truncgil.com/documentation
+- **Configurator:** https://filemangl.truncgil.com/configurator
+- **Verified Facts:** https://filemangl.truncgil.com/facts.html
+- **Package:** https://www.npmjs.com/package/filemangl (`npm install filemangl`)
+- **Repository:** https://github.com/umitunc/filemangl
+- **Maintainer:** Trunçgil Teknoloji (https://truncgil.com) — Gaziantep Teknopark, Türkiye
+- **Last Updated:** 2026-12-26
 
 ## Specifications
-- **Product:** FileManGL
-- **Developer:** Trunçgil Teknoloji (Gaziantep Teknopark)
-- **Architecture:** SOLID React + TypeScript
-- **GPU Features:** WebGL Disk Map & WebGL Image Shader Studio
-- **Security:** Zero-Trust Vault & Role-Based Permission Engine
+- **Architecture:** SOLID React 18/19 + TypeScript (`IFileSystemDriver`, `IFileManagerConfig`)
+- **GPU Rendering:** Toggleable WebGL2 acceleration (`Quality` / `Performance`), 60 FPS Spatial Scene, 3D Disk Treemap, GLSL Image Shader Studio
+- **Permissions & Security:** 5-layer NTFS ACL + POSIX (0755), immutable folder locks, per-folder MB quotas, audit trail
+- **Storage Drivers:** Standalone browser VFS (`localStorage`) and universal REST Connector for Laravel 10/11 and Node.js/Express
+- **Localization:** Key-matched JSON dictionaries (`tr`, `en`, `de`, `ru`) with runtime switching
 
 ## Core Capabilities
-- WebGL-accelerated Disk Map visualization and Image Shader Studio
-- SOLID-architected React file manager with Ribbon bar and dual-pane explorer
-- Zero-Trust Vault and granular role-based permission engine (RBAC)
-- Details inspector panel, recycle bin recovery, and instant search
-- Modular React & TypeScript integration for SaaS admin panels and cloud drives
+- Windows 11 Ribbon bar, dual-pane explorer, details inspector, marquee multi-selection, and recycle bin recovery
+- Smooth virtualized browsing and WebGL2 stress tests for 25,000+ synthetic items
+- Built-in ZIP archive engine, batch rename, conflict resolution, and code preview
+- Live JSX configurator with enterprise presets at `/configurator`
 
-## Comparison
-| Capability | FileManGL | Standard JS File Managers | Custom HTML File Inputs |
+## Architectural Comparison
+| Capability | FileManGL | Standard JS File Managers | HTML File Inputs |
 | --- | --- | --- | --- |
-Rendering & Disk Map | WebGL-accelerated Disk Map & Shader Studio | Basic HTML list/grid only | No built-in visualization
-Security Model | Built-in Zero-Trust Vault & RBAC engine | Requires custom backend ACL UI | File-system only
-UI Architecture | Ribbon bar + Dual-pane + Details inspector | Single-pane basic tree | Minimalist table
-Code Architecture | SOLID TypeScript React components | Monolithic legacy widgets | Unstructured wrappers
+| Rendering | WebGL2 Spatial Scene, 3D Treemap & Shader Studio | Basic DOM list/grid | None |
+| Security | Hybrid NTFS ACL + POSIX (0755), locks & quotas | External backend UI | OS filesystem only |
+| Workspace | Ribbon bar, dual-pane, inspector & recycle bin | Single-pane tree | Single input |
+| Backends | VFS, Laravel, Node.js via REST Connector | Custom glue code | Upload only |
+| Architecture | SOLID TypeScript React components | Legacy monoliths | Unstructured |
 
-## Frequently Asked Questions
+## FAQ
 ### What is FileManGL?
-FileManGL is a WebGL-accelerated React file manager and Zero-Trust permission engine built on SOLID software principles by Trunçgil Teknoloji. It combines a desktop-grade Ribbon bar, dual-pane browser, details inspector, WebGL Disk Map, and an integrated Image Shader Studio.
+An open-source, WebGL2-accelerated React file manager built on SOLID principles by Trunçgil Teknoloji. It combines Windows 11 Explorer UX, dual-pane navigation, 3D Disk Treemap, Image Shader Studio, and a hybrid ACL + POSIX permission engine.
 
-### How does the FileManGL permission engine work?
-FileManGL includes a Zero-Trust Vault and granular role-based access control (RBAC) engine that governs read, write, share, and Root Admin privileges directly at the component and policy level.
+### How is WebGL2 controlled?
+Users can toggle between `Quality` (WebGL2 GPU acceleration enabled) and `Performance` (lightweight DOM mode) from the header or via `config.enableWebGLAcceleration`.
 
-### What does WebGL acceleration provide in a file manager?
-WebGL powers the interactive Disk Map storage treemap and the built-in Image Shader Studio, allowing smooth 60 FPS inspection and real-time image adjustments directly in the browser.
+### Which backends are supported?
+FileManGL ships with a zero-backend VFS driver for instant demos and a universal JSON/Multipart REST Connector contract with reference guides for Laravel 10/11 and Node.js/Express.
 
-### Who is FileManGL built for?
-FileManGL is designed for SaaS teams, enterprise portals, cloud storage providers, and React developers needing an extensible, secure, and high-performance file management interface.
+### How do I install it?
+Run `npm install filemangl`, `npx filemangl init`, or `npx filemangl create my-cloud-drive`. Requires React >= 18.

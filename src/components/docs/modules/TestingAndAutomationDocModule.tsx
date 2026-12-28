@@ -22,7 +22,7 @@ const TestingAndAutomationComponent: React.FC = () => {
       </div>
 
       {/* Test Suite Breakdown */}
-      <div className="grid grid-cols-1 md:grid-cols-2 gap-3 text-xs">
+      <div className="flex flex-col gap-3 text-xs">
         <div className="p-3.5 rounded-xl bg-slate-900/80 border border-slate-800">
           <div className="font-mono font-bold text-emerald-400 mb-1">
             src/tests/coreEngines.test.ts

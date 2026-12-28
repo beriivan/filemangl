@@ -73,7 +73,26 @@ describe('JSON Localization (i18n: TR / EN / DE / RU) & URL Routing (/demo, /doc
     const docsLink = screen.getByText('Dokümantasyon');
     fireEvent.click(docsLink);
     expect(window.location.pathname).toBe('/documentation');
-    expect(screen.getAllByText(/SOLID Mimari/i).length).toBeGreaterThan(0);
+    expect(screen.getAllByText(/SOLID & WebGL/i).length).toBeGreaterThan(0);
+
+    // Ensure no raw endpoint hints or flag emojis appear in visible UI
+    expect(document.body.textContent).not.toContain('(/demo)');
+    expect(document.body.textContent).not.toContain('(/documentation)');
+    expect(document.body.textContent).not.toContain('🇹🇷');
+    expect(document.body.textContent).not.toContain('🇬🇧');
+
+    // Ensure header stays uncluttered: single GitHub link, 3 clean nav links, no horizontal scrollbar
+    const headerEl = container.querySelector('header') as HTMLElement;
+    const navEl = headerEl.querySelector('nav') as HTMLElement;
+    expect(headerEl.querySelectorAll('a[href="https://github.com/umitunc/filemangl"]').length).toBe(1);
+    expect(navEl.querySelectorAll('a').length).toBe(3);
+    expect(navEl.className).not.toContain('overflow-x-auto');
+
+    // Toggle WebGL Quality / Performance mode
+    const qualityToggle = screen.getByTestId('webgl-quality-toggle');
+    const initialPressed = qualityToggle.getAttribute('aria-pressed');
+    fireEvent.click(qualityToggle);
+    expect(qualityToggle.getAttribute('aria-pressed')).not.toBe(initialPressed);
 
     // Toggle Dark / Light Mode and verify .theme-light class
     const rootShell = container.firstElementChild as HTMLElement;
@@ -109,9 +128,7 @@ describe('JSON Localization (i18n: TR / EN / DE / RU) & URL Routing (/demo, /doc
     expect(stringSpans.length).toBeGreaterThan(0);
 
     // Switch to SOLID Architecture module and verify all 5 SOLID pillars are displayed
-    const solidMatches = screen.getAllByText(/6\. SOLID Mimari/i);
-    const solidModuleBtn =
-      solidMatches.find((el) => el.tagName.toLowerCase() !== 'option') || solidMatches[0];
+    const solidModuleBtn = screen.getByRole('button', { name: /SOLID & WebGL/i });
     fireEvent.click(solidModuleBtn);
     expect(screen.getByText('Single Responsibility')).toBeInTheDocument();
     expect(screen.getByText('Liskov Substitution')).toBeInTheDocument();

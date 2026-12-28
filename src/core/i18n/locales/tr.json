@@ -5,7 +5,7 @@
     "flag": "🇹🇷"
   },
   "nav": {
-    "subtitle": "Kurumsal React Dosya Yöneticisi • Hibrit ACL/POSIX • VFS & Backend Connector",
+    "subtitle": "WebGL2 React Dosya Yöneticisi • ACL/POSIX • VFS & REST",
     "landing": "Ana Sayfa",
     "liveDemo": "Canlı Demo",
     "documentation": "Dokümantasyon",
@@ -15,27 +15,27 @@
     "lightMode": "Light Mode"
   },
   "hero": {
-    "badge": "WINDOWS 11 DENEYİMİ • WEBGL GPU VIEWPORT • NTFS ACL + POSIX İZİN MOTORU",
+    "badge": "WINDOWS 11 DENEYİMİ • WEBGL2 GPU • ACL + POSIX",
     "titlePrefix": "Belirlediğiniz Disk Alanını Yöneten,",
     "titleHighlight": "WebGL Hızlandırmalı & SOLID",
     "titleSuffix": "React Dosya Yöneticisi.",
-    "description": "elFinder mimarisinin ötesine geçen FileManGL; Windows Explorer görünümleri, mouse seçim penceresi (marquee multi-select), kes/kopyala/yapıştır çakışma yönetimi, klasör ve dosya bazlı 9 katmanlı ACL + POSIX (0755) izin matrisi, klasör bazlı disk kotası, WebGL 60FPS Spatial sahnesi ve hem Zero-Backend VFS hem de Laravel / Node.js sunucu sürücüleriyle tam modüler olarak geliştirildi.",
-    "openDemoBtn": "Canlı Demo'yu Aç (/demo)",
+    "description": "FileManGL; Windows 11 gezgin görünümleri, çoklu seçim, çakışma yönetimi, ACL + POSIX (0755) izin matrisi, klasör kotaları ve 60 FPS WebGL2 sahnesini VFS, Laravel ve Node.js sürücüleriyle sunar.",
+    "openDemoBtn": "Canlı Demo'yu Aç",
     "webglSceneBtn": "WebGL 60FPS Sahnesi",
     "diskMapBtn": "3B Disk Haritası",
-    "docsBtn": "Dokümantasyon (/documentation)",
+    "docsBtn": "Dokümantasyon",
     "card1Title": "25.000+ Dosya & WebGL2",
-    "card1Desc": "Virtualized DOM ve 60 FPS WebGL sahnesi ile on binlerce fake dosyayı sıfır gecikmeyle test edin.",
+    "card1Desc": "Sanal DOM ve 60 FPS WebGL2 ile on binlerce dosyada akıcı performans.",
     "card2Title": "NTFS ACL + POSIX + Kota",
-    "card2Desc": "Kullanıcı/Rol bazlı Allow & Explicit Deny, üst klasör mirası, kilit ve klasör bazlı MB kotası.",
+    "card2Desc": "Allow/Deny kuralları, miras, klasör kilidi ve MB bazlı kota denetimi.",
     "card3Title": "VFS + Laravel & Node.js",
-    "card3Desc": "Backend olmadan VFS ile çalışır; REST Connector ile Laravel ve Node.js disklerini yönetir.",
+    "card3Desc": "Tarayıcıda VFS veya REST Connector ile Laravel ve Node.js diskleri.",
     "card4Title": "%100 SOLID Konfigüratör",
-    "card4Desc": "Tüm araç çubukları, paneller, izin kuralları ve sürücüler tek bir config objesiyle set edilir.",
-    "livePreviewHint": "Canlı Önizleme: Tam ekran çalışma alanı için /demo sayfasına, teknik entegrasyon için /documentation sayfasına gidebilirsiniz.",
+    "card4Desc": "Araç çubuğu, panel, izin ve sürücüler tek config sözleşmesinde.",
+    "livePreviewHint": "Tam ekran çalışma alanı için Demo'ya, kurulum ve API rehberi için Dokümantasyon'a geçin.",
     "comparisonTitle": "Mimari Karşılaştırma: elFinder vs. Standart React File Manager vs. FileManGL",
-    "comparisonSubtitle": "Neden FileManGL kurumsal disk yönetimi ve yüksek performanslı sahneler için daha kapsamlı bir mimari sunar?",
-    "inspectDocsBtn": "Mimari Dokümantasyonu İncele (/documentation)"
+    "comparisonSubtitle": "Kurumsal disk yönetimi ve yüksek performans için mimari farklar:",
+    "inspectDocsBtn": "Mimari Dokümantasyonu İncele"
   },
   "explorer": {
     "stressTest": "Stres Testi:",
@@ -146,43 +146,43 @@
   },
     "docs": {
     "quickstart": {
-      "title": "1. Kurulum, Props & Config Referansı",
-      "subtitle": "<FileManGL /> Props, IFileManagerConfig (34 Özellik), Tema/Radius ve Yükleme Ayarları",
+      "title": "Kurulum & Props Referansı",
+      "subtitle": "<FileManGL /> props, 34 config ayarı, tema/radius ve yükleme seçenekleri",
       "badge": "Props & API"
     },
     "connector_spec": {
-      "title": "2. Universal Connector Protokolü",
-      "subtitle": "Standart JSON/Multipart Komut Şeması ve RestConnectorDriver Mimarisi",
+      "title": "Universal Connector Protokolü",
+      "subtitle": "JSON/Multipart komut şeması ve RestConnectorDriver mimarisi",
       "badge": "JSON Spec"
     },
     "laravel_backend": {
-      "title": "3. Laravel 10/11 Disk & ACL Backend",
-      "subtitle": "PHP 8.3 Sanctum Rotaları, Sandbox Güvenlik Duvarı ve Kota Servisi",
+      "title": "Laravel 10/11 Backend",
+      "subtitle": "PHP 8.3 Sanctum rotaları, sandbox koruması ve kota servisi",
       "badge": "PHP 8.3"
     },
     "nodejs_backend": {
-      "title": "4. Node.js / Express Disk Connector",
-      "subtitle": "TypeScript Sandbox Guard, POSIX Chmod ve Multi-Tenant Disk Bağlama",
+      "title": "Node.js / Express Backend",
+      "subtitle": "TypeScript sandbox guard, POSIX chmod ve çoklu disk bağlama",
       "badge": "Node 20+"
     },
     "permission_engine": {
-      "title": "5. Hibrit ACL + POSIX + Kota Motoru",
-      "subtitle": "5 Katmanlı NTFS ACL, POSIX 0755, Klasör Kilidi ve MB Kota Denetimi",
+      "title": "Hibrit ACL + POSIX Motoru",
+      "subtitle": "5 katmanlı NTFS ACL, POSIX 0755, kilit ve MB kota denetimi",
       "badge": "Zero-Trust"
     },
     "solid_architecture": {
-      "title": "6. SOLID Mimari & WebGL Pipeline",
-      "subtitle": "SRP, OCP, LSP, ISP, DIP Kod Örnekleri, S3 Sürücüsü ve GLSL Shader Motoru",
+      "title": "SOLID Mimari & WebGL Pipeline",
+      "subtitle": "SRP–DIP örnekleri, S3 sürücüsü ve GLSL shader motoru",
       "badge": "SOLID + GPU"
     },
     "i18n_localization": {
-      "title": "7. Çoklu Dil (i18n JSON: TR / EN / DE / RU)",
-      "subtitle": "tr.json, en.json, de.json, ru.json Sözlükleri, useI18n Hook ve Dil Ayarları",
+      "title": "Çoklu Dil (i18n)",
+      "subtitle": "TR, EN, DE, RU JSON sözlükleri ve useI18n hook kullanımı",
       "badge": "i18n JSON"
     },
     "testing_automation": {
-      "title": "8. UX/UI Test Otomasyonu (Vitest)",
-      "subtitle": "Birim, Entegrasyon, Sürükle-Bırak, Çoklu Sekme ve WebGL2 Otomasyon Testleri",
+      "title": "UX/UI Test Otomasyonu",
+      "subtitle": "Vitest birim, entegrasyon, çoklu sekme ve WebGL2 testleri",
       "badge": "26+ Tests"
     }
   }
