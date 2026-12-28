@@ -13,10 +13,11 @@ const readSavedWidth = (): number => {
             return saved;
         }
     } catch {
-
+        // ignore
     }
     return SIDEBAR_DEFAULT_WIDTH;
-}
+};
+
 export const useSidebarResize = () => {
     const [sidebarWidth, setSidebarWidth] = useState<number>(readSavedWidth);
     const [isResizing, setIsResizing] = useState<boolean>(false);
@@ -29,13 +30,13 @@ export const useSidebarResize = () => {
     const handleStartResize = useCallback(
         (e: React.MouseEvent<HTMLDivElement>) => {
             e.preventDefault();
-            dragStartRef.current = { startX: e.clientX, startWidth: sidebarWidth }; 
+            dragStartRef.current = { startX: e.clientX, startWidth: sidebarWidth };
             setIsResizing(true);
         },
         [sidebarWidth]
     );
 
-    
+
     const resetWidth = useCallback(() => setSidebarWidth(SIDEBAR_DEFAULT_WIDTH), []);
 
     const resetWidthAndSave = useCallback(() => {
@@ -47,37 +48,37 @@ export const useSidebarResize = () => {
         }
     }, []);
 
-    
+
     useEffect(() => {
-        if (!isResizing) return; 
+        if (!isResizing) return;
 
         const onMouseMove = (e: MouseEvent) => {
-            const delta = e.clientX - dragStartRef.current.startX; 
+            const delta = e.clientX - dragStartRef.current.startX;
             const nextWidth = Math.min(
                 SIDEBAR_MAX_WIDTH,
-                Math.max(SIDEBAR_MIN_WIDTH, dragStartRef.current.startWidth + delta) 
-            ); 
-            setSidebarWidth(nextWidth); 
+                Math.max(SIDEBAR_MIN_WIDTH, dragStartRef.current.startWidth + delta)
+            );
+            setSidebarWidth(nextWidth);
             try {
-                localStorage.setItem(SIDEBAR_STORAGE_KEY, String(nextWidth)); 
+                localStorage.setItem(SIDEBAR_STORAGE_KEY, String(nextWidth));
             } catch {
-                
+                // ignore
             }
         };
 
-        const onMouseUp = () => setIsResizing(false); 
+        const onMouseUp = () => setIsResizing(false);
 
         window.addEventListener('mousemove', onMouseMove);
-        window.addEventListener('mouseup', onMouseUp);     
+        window.addEventListener('mouseup', onMouseUp);
 
-        return () => { 
+        return () => {
             window.removeEventListener('mousemove', onMouseMove);
             window.removeEventListener('mouseup', onMouseUp);
         };
     }, [isResizing]);
 
-    
+
     return { sidebarWidth, isResizing, handleStartResize, resetWidth, resetWidthAndSave };
-};   
+};
 
 
