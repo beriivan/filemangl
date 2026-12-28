@@ -5,7 +5,6 @@ import { SIDEBAR_CLASS } from './portalStyles';
 import { SidebarHeader } from './SidebarHeader';
 import { SidebarSearch } from './SidebarSearch';
 import { ModuleListItem } from './ModuleListItem';
-import { SidebarFooter } from './SidebarFooter';
 import { useI18n } from '../../../core/i18n/I18nProvider';
 
 
@@ -22,7 +21,6 @@ interface DocsSidebarProps {
     onSelectModule: (id: DocSectionId) => void;
     onToggleExpandModule: (id: DocSectionId, e?: React.MouseEvent) => void;
     onSelectSubItem: (moduleId: DocSectionId, sub: DocSubSectionItem) => void;
-    onResetWidthAndSave: () => void;
 }
 
 export const DocsSidebar: React.FC<DocsSidebarProps> = ({
@@ -38,7 +36,6 @@ export const DocsSidebar: React.FC<DocsSidebarProps> = ({
     onSelectModule,
     onToggleExpandModule,
     onSelectSubItem,
-    onResetWidthAndSave,
 }) => {
     const { t } = useI18n();
     const filteredModules = useMemo(() => {
@@ -81,8 +78,6 @@ export const DocsSidebar: React.FC<DocsSidebarProps> = ({
                     );
                 })}
             </div>
-
-            <SidebarFooter width={width} onResetAndSave={onResetWidthAndSave} />
         </aside>
     );
 };
