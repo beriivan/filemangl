@@ -1,100 +1,40 @@
-import { afterEach, describe, expect, it, vi } from 'vitest';
+import { describe, expect, it } from 'vitest';
 import { act, renderHook } from '@testing-library/react';
 import { useDocNavigation } from '../components/docs/portal/useDocNavigation';
 import { DOC_MODULE_REGISTRY } from '../components/docs/registry/docModuleRegistry';
-import type { DocSubSectionItem } from '../components/docs/contracts/docTypes';
+import type { DocSectionId } from '../components/docs/contracts/docTypes';
 
 const FIRST = DOC_MODULE_REGISTRY[0].id;
 const LAST = DOC_MODULE_REGISTRY[DOC_MODULE_REGISTRY.length - 1].id;
-const subItem = (id: string): DocSubSectionItem => ({ id, label: id });
-const addTarget = (id: string) => {
-  const target = document.createElement('div');
-  target.id = id;
-  target.scrollIntoView = vi.fn();
-  document.body.appendChild(target);
-  return target;
-};
 
 describe('useDocNavigation', () => {
-  afterEach(() => {
-    vi.useRealTimers();
-    document.body.innerHTML = '';
-  });
-
-  it('verilen bölümle başlar ve alt başlık seçili değildir', () => {
+  it('verilen bölümle başlar', () => {
     const { result } = renderHook(() => useDocNavigation('permission_engine'));
     expect(result.current.activeDoc).toBe('permission_engine');
     expect(result.current.activeModule.id).toBe('permission_engine');
-    expect(result.current.activeSubId).toBe('');
   });
 
-
-  it('modül seçince o modül açılır ve alt başlık sıfırlanır', () => {
+  it('bölüm seçince o bölüme geçer', () => {
     const { result } = renderHook(() => useDocNavigation('quickstart'));
-    act(() => result.current.handleSelectModule('laravel_backend'));
-    expect(result.current.activeDoc).toBe('laravel_backend');
-    expect(result.current.activeSubId).toBe('');
-    });
+    act(() => result.current.selectModule('laravel_backend'));
+    expect(result.current.activeModule.id).toBe('laravel_backend');
+  });
 
-  it('ilk modülde önceki yoktur, son modülde sonraki yoktur', () => {
+  it('ilk bölümde önceki yoktur, son bölümde sonraki yoktur', () => {
     const { result } = renderHook(() => useDocNavigation(FIRST));
     expect(result.current.prevModule).toBeNull();
     expect(result.current.nextModule?.id).toBe(DOC_MODULE_REGISTRY[1].id);
-    act(() => result.current.handleSelectModule(LAST));
+    act(() => result.current.selectModule(LAST));
     expect(result.current.nextModule).toBeNull();
     expect(result.current.prevModule?.id).toBe(DOC_MODULE_REGISTRY[DOC_MODULE_REGISTRY.length - 2].id);
   });
 
-
-  it('alt başlık seçince modüle geçer, işaretler ve oraya kaydırır', () => {
-    vi.useFakeTimers();
-    const target = addTarget('hedef-baslik');
-
-    const { result } = renderHook(() => useDocNavigation('quickstart'));
-    act(() => result.current.handleSelectSubItem('nodejs_backend', subItem('hedef-baslik')));
-    expect(result.current.activeDoc).toBe('nodejs_backend');
-    expect(result.current.activeSubId).toBe('hedef-baslik');
-    act(() => {
-      vi.advanceTimersByTime(60);
-    });
-    expect(target.scrollIntoView).toHaveBeenCalledWith({ behavior: 'smooth', block: 'start' });
-  });
-
-  it('hedef başlık sayfada yoksa kaydırma hata vermez', () => {
-    vi.useFakeTimers();
-    const { result } = renderHook(() => useDocNavigation('quickstart'));
-    act(() => result.current.handleSelectSubItem('quickstart', subItem('yok')));
-    expect(() => act(() => void vi.advanceTimersByTime(60))).not.toThrow();
-  });
-
-  it('art arda iki alt başlık seçilince yalnızca sonuncusuna kaydırır', () => {
-    vi.useFakeTimers();
-    const first = addTarget('ilk');
-    const second = addTarget('ikinci');
-    const { result } = renderHook(() => useDocNavigation('quickstart'));
-    act(() => result.current.handleSelectSubItem('quickstart', subItem('ilk')));
-    act(() => result.current.handleSelectSubItem('quickstart', subItem('ikinci')));
-    act(() => void vi.advanceTimersByTime(60));
-    expect(first.scrollIntoView).not.toHaveBeenCalled();
-    expect(second.scrollIntoView).toHaveBeenCalledTimes(1);
-  });
-
-  it('sayfadan çıkılınca bekleyen kaydırma iptal edilir', () => {
-    vi.useFakeTimers();
-    const target = addTarget('hedef');
-    const { result, unmount } = renderHook(() => useDocNavigation('quickstart'));
-    act(() => result.current.handleSelectSubItem('quickstart', subItem('hedef')));
-    unmount();
-    vi.advanceTimersByTime(60);
-    expect(target.scrollIntoView).not.toHaveBeenCalled();
-  });
-
-
-  it('dışarıdan gelen bölüm değişince o modül açılır', () => {
-    const { result, rerender } = renderHook(({ section }) => useDocNavigation(section), {
-      initialProps: { section: 'quickstart' as typeof FIRST },
-    });
+  it('dışarıdan gelen bölüm değişince o bölüme geçer', () => {
+    const { result, rerender } = renderHook(
+      ({ section }: { section: DocSectionId }) => useDocNavigation(section),
+      { initialProps: { section: 'quickstart' } }
+    );
     rerender({ section: 'testing_automation' });
     expect(result.current.activeDoc).toBe('testing_automation');
-    });
+  });
 });
