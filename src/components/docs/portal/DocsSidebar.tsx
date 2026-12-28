@@ -3,7 +3,6 @@ import type { DocSectionId, DocSubSectionItem } from '../contracts/docTypes';
 import { filterDocModules } from '../registry/docModuleRegistry';
 import { SIDEBAR_CLASS } from './portalStyles';
 import { SidebarHeader } from './SidebarHeader';
-import { SectionSelect } from './SectionSelect';
 import { SidebarSearch } from './SidebarSearch';
 import { ModuleListItem } from './ModuleListItem';
 import { SidebarFooter } from './SidebarFooter';
@@ -58,8 +57,6 @@ export const DocsSidebar: React.FC<DocsSidebarProps> = ({
                     onToggleExpandAll={onToggleExpandAll}
                     onHide={onHide}
                 />
-
-                <SectionSelect value={activeDoc} onChange={onSelectModule} />
                 <SidebarSearch value={searchQuery} onChange={onSearchChange} />
             </div>
 
