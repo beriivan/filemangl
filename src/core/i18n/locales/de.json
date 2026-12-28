@@ -145,6 +145,17 @@
     "languageLabel": "Oberflächensprache (i18n Locale)"
   },
     "docs": {
+    "portal": {
+      "sidebarTitle": "Dokumentation",
+      "hideSidebar": "Seitenleiste ausblenden",
+      "showSidebar": "Menü anzeigen",
+      "searchPlaceholder": "Thema suchen...",
+      "clearSearch": "Suche löschen",
+      "noResults": "Keine passenden Abschnitte gefunden.",
+      "prevChapter": "Vorheriges Kapitel",
+      "nextChapter": "Nächstes Kapitel",
+      "resizeHint": "Ziehen zum Anpassen (Doppelklick: Zurücksetzen)"
+    },
     "quickstart": { "title": "Installation & Props", "subtitle": "<FileManGL /> Props, 34 Config-Optionen, Theme/Radius und Upload-Regeln", "badge": "Props & API" },
     "connector_spec": { "title": "Universelles Connector-Protokoll", "subtitle": "JSON/Multipart-Befehlsschema und RestConnectorDriver-Architektur", "badge": "JSON Spec" },
     "laravel_backend": { "title": "Laravel 10/11 Backend", "subtitle": "PHP 8.3 Sanctum-Routen, Sandbox-Schutz und Quota-Service", "badge": "PHP 8.3" },
