@@ -12,7 +12,7 @@ const renderSearch = (value: string) => {
 describe('SidebarSearch', () => {
     it('yazı yazılınca yeni metni bildirir', () => {
         const { onChange } = renderSearch('');
-        fireEvent.change(screen.getByPlaceholderText(/konu ara/), { target: { value: 'acl' } }); // kutuya "acl" yaz
+               fireEvent.change(screen.getByRole('textbox', { name: 'Konu ara...' }), { target: { value: 'acl' } });
         expect(onChange).toHaveBeenCalledWith('acl');
     });
 

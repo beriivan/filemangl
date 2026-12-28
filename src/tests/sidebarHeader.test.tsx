@@ -10,4 +10,10 @@ describe('SidebarHeader', () => {
     fireEvent.click(screen.getByTitle('Kenar çubuğunu gizle'));
     expect(onHide).toHaveBeenCalledTimes(1);
   });
+  
+  it('menünün başlığını gösterir', () => {
+    render(<SidebarHeader onHide={vi.fn()} />);
+    expect(screen.getByRole('heading', { name: 'Dokümantasyon' })).toBeInTheDocument();
+  });
+  
 });
