@@ -7,7 +7,7 @@ const renderHandle = () => {
     const onStartResize = vi.fn();
     const onReset = vi.fn();
     render(<ResizeHandle isResizing={false} onStartResize={onStartResize} onReset={onReset} />);
-    return { handle: screen.getByTitle(/Kenar çubuğu genişliğini/), onStartResize, onReset };
+    return { handle: screen.getByTitle(/Genişliği ayarlamak/), onStartResize, onReset };
 };
 
 describe('ResizeHandle', () => {
