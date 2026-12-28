@@ -5,7 +5,7 @@
     "flag": "🇬🇧"
   },
   "nav": {
-    "subtitle": "Enterprise React File Manager • Hybrid ACL/POSIX • VFS & Backend Connector",
+    "subtitle": "WebGL2 React File Manager • ACL/POSIX • VFS & REST",
     "landing": "Landing",
     "liveDemo": "Live Demo",
     "documentation": "Documentation",
@@ -15,27 +15,27 @@
     "lightMode": "Light Mode"
   },
   "hero": {
-    "badge": "WINDOWS 11 EXPERIENCE • WEBGL GPU VIEWPORT • NTFS ACL + POSIX PERMISSION ENGINE",
+    "badge": "WINDOWS 11 UX • WEBGL2 GPU • ACL + POSIX",
     "titlePrefix": "Manage Your Dedicated Disk Space with a",
     "titleHighlight": "WebGL-Accelerated & SOLID",
     "titleSuffix": "React File Manager.",
-    "description": "Surpassing traditional elFinder architectures, FileManGL combines Windows 11 Explorer views, marquee multi-selection, cut/copy/paste conflict resolution, a 9-layer folder & file ACL + POSIX (0755) permission engine, folder disk quotas, a 60FPS WebGL Spatial viewport, and plug-and-play Zero-Backend VFS + Laravel / Node.js drivers.",
-    "openDemoBtn": "Open Live Demo (/demo)",
+    "description": "FileManGL pairs Windows 11 Explorer views, marquee selection, conflict resolution, ACL + POSIX (0755) permissions, and per-folder quotas with a 60 FPS WebGL2 scene and VFS, Laravel, and Node.js drivers.",
+    "openDemoBtn": "Open Live Demo",
     "webglSceneBtn": "WebGL 60FPS Scene",
     "diskMapBtn": "3D Disk Treemap",
-    "docsBtn": "Documentation (/documentation)",
+    "docsBtn": "Documentation",
     "card1Title": "25,000+ Files & WebGL2",
-    "card1Desc": "Benchmark tens of thousands of synthetic files with zero lag using Virtualized DOM and 60 FPS WebGL.",
+    "card1Desc": "Smoothly navigate tens of thousands of files with virtualized DOM and WebGL2.",
     "card2Title": "NTFS ACL + POSIX + Quota",
-    "card2Desc": "Role/User Allow & Explicit Deny rules, parent inheritance, immutable locks, and per-folder MB quotas.",
+    "card2Desc": "Allow/Deny rules, inheritance, immutable locks, and per-folder MB quotas.",
     "card3Title": "VFS + Laravel & Node.js",
-    "card3Desc": "Runs standalone in-browser via VFS or manages physical Laravel and Node.js server disks via REST Connector.",
+    "card3Desc": "Standalone browser VFS or REST Connector for Laravel and Node.js disks.",
     "card4Title": "100% SOLID Configurator",
-    "card4Desc": "Configure every toolbar, panel, permission rule, locale, and storage driver through a single config contract.",
-    "livePreviewHint": "Live Preview: Visit /demo for the full-screen workspace or /documentation for backend integration guides.",
+    "card4Desc": "Toolbars, panels, rules, and drivers defined in one typed config contract.",
+    "livePreviewHint": "Switch to Demo for the full workspace or Documentation for setup and API guides.",
     "comparisonTitle": "Architectural Comparison: elFinder vs. Standard React File Manager vs. FileManGL",
-    "comparisonSubtitle": "Why FileManGL delivers a superior architecture for enterprise disk governance and high-speed rendering:",
-    "inspectDocsBtn": "Explore Technical Docs (/documentation)"
+    "comparisonSubtitle": "Key architectural advantages for enterprise disk governance:",
+    "inspectDocsBtn": "Explore Technical Docs"
   },
   "explorer": {
     "stressTest": "Stress Test:",
@@ -146,43 +146,43 @@
   },
     "docs": {
     "quickstart": {
-      "title": "1. Installation, Props & Config Reference",
-      "subtitle": "<FileManGL /> Props, IFileManagerConfig (34 Options), Theme/Radius and Upload Settings",
+      "title": "Installation & Props",
+      "subtitle": "<FileManGL /> props, 34 config options, theme/radius, and upload settings",
       "badge": "Props & API"
     },
     "connector_spec": {
-      "title": "2. Universal Connector Protocol",
-      "subtitle": "Standard JSON/Multipart Command Schema and RestConnectorDriver Architecture",
+      "title": "Universal Connector Protocol",
+      "subtitle": "JSON/Multipart command schema and RestConnectorDriver architecture",
       "badge": "JSON Spec"
     },
     "laravel_backend": {
-      "title": "3. Laravel 10/11 Disk & ACL Backend",
-      "subtitle": "PHP 8.3 Sanctum Routes, Sandbox Security Guard and Quota Service",
+      "title": "Laravel 10/11 Backend",
+      "subtitle": "PHP 8.3 Sanctum routes, sandbox guard, and quota service",
       "badge": "PHP 8.3"
     },
     "nodejs_backend": {
-      "title": "4. Node.js / Express Disk Connector",
-      "subtitle": "TypeScript Sandbox Guard, POSIX Chmod and Multi-Tenant Disk Mounting",
+      "title": "Node.js / Express Backend",
+      "subtitle": "TypeScript sandbox guard, POSIX chmod, and multi-tenant disks",
       "badge": "Node 20+"
     },
     "permission_engine": {
-      "title": "5. Hybrid ACL + POSIX + Quota Engine",
-      "subtitle": "5-Layer NTFS ACL, POSIX 0755, Folder Lock and MB Quota Control",
+      "title": "Hybrid ACL + POSIX Engine",
+      "subtitle": "5-layer NTFS ACL, POSIX 0755, locks, and MB quota checks",
       "badge": "Zero-Trust"
     },
     "solid_architecture": {
-      "title": "6. SOLID Architecture & WebGL Pipeline",
-      "subtitle": "SRP, OCP, LSP, ISP, DIP Code Examples, S3 Driver and GLSL Shader Engine",
+      "title": "SOLID Architecture & WebGL",
+      "subtitle": "SRP–DIP examples, S3 driver, and GLSL shader pipeline",
       "badge": "SOLID + GPU"
     },
     "i18n_localization": {
-      "title": "7. Localization (i18n JSON: TR / EN / DE / RU)",
-      "subtitle": "tr.json, en.json, de.json, ru.json Dictionaries, useI18n Hook and Language Settings",
+      "title": "Localization (i18n)",
+      "subtitle": "TR, EN, DE, RU JSON dictionaries and the useI18n hook",
       "badge": "i18n JSON"
     },
     "testing_automation": {
-      "title": "8. UX/UI Test Automation (Vitest)",
-      "subtitle": "Unit, Integration, Drag-and-Drop, Multi-Tab and WebGL2 Automation Tests",
+      "title": "UX/UI Test Automation",
+      "subtitle": "Vitest unit, integration, multi-tab, and WebGL2 test suites",
       "badge": "26+ Tests"
     }
   }

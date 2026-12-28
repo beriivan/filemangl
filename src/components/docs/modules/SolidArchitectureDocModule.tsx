@@ -20,7 +20,7 @@ const SolidArchitectureComponent: React.FC = () => {
       </div>
 
       {/* 5 SOLID Pillar Cards */}
-      <div className="grid grid-cols-1 md:grid-cols-5 gap-2.5 text-xs">
+      <div className="flex flex-col gap-3 text-xs">
         {[
           {
             code: 'S',
@@ -59,11 +59,11 @@ const SolidArchitectureComponent: React.FC = () => {
           >
             <div className="flex items-center gap-2">
               <span
-                className={`w-6 h-6 rounded-lg border font-mono font-extrabold flex items-center justify-center ${p.color}`}
+                className={`w-6 h-6 rounded-lg border font-mono font-extrabold flex items-center justify-center shrink-0 ${p.color}`}
               >
                 {p.code}
               </span>
-              <span className="font-bold text-white truncate">{p.name}</span>
+              <span className="font-bold text-white">{p.name}</span>
             </div>
             <p className="text-[11px] text-slate-400 leading-relaxed">{p.desc}</p>
           </div>
