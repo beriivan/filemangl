@@ -2,7 +2,6 @@ import React from 'react';
 import { useI18n } from '../../../core/i18n/I18nProvider';
 import { DOC_CATEGORY_LABELS } from '../registry/docModuleRegistry';
 import type { DocModuleRegistryEntry } from '../registry/docModuleRegistry';
-import { getPortalCopy } from './portalCopy';
 
 interface DocTopBarProps {
   module: DocModuleRegistryEntry;
@@ -16,7 +15,6 @@ export const DocTopBar: React.FC<DocTopBarProps> = ({
   onShowSidebar,
 }) => {
   const { locale, t } = useI18n();
-  const copy = getPortalCopy(locale);
   const categoryLabels = DOC_CATEGORY_LABELS[module.category];
 
   return (
@@ -31,7 +29,7 @@ export const DocTopBar: React.FC<DocTopBarProps> = ({
             <span className="material-symbols-outlined text-[16px]" aria-hidden="true">
               left_panel_open
             </span>
-            <span>{copy.showSidebar}</span>
+            <span>{t('docs.portal.showSidebar')}</span>
           </button>
         </div>
       )}

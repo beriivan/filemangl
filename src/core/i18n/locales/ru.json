@@ -145,6 +145,17 @@
     "languageLabel": "Язык интерфейса (i18n Locale)"
   },
     "docs": {
+    "portal": {
+      "sidebarTitle": "Документация",
+      "hideSidebar": "Скрыть боковую панель",
+      "showSidebar": "Показать меню",
+      "searchPlaceholder": "Поиск по разделам...",
+      "clearSearch": "Очистить поиск",
+      "noResults": "Подходящие разделы не найдены.",
+      "prevChapter": "Предыдущий раздел",
+      "nextChapter": "Следующий раздел",
+      "resizeHint": "Потяните для изменения ширины (Двойной клик: сброс)"
+    },
     "quickstart": { "title": "Установка и Props", "subtitle": "<FileManGL /> props, 34 опции конфигурации, тема и загрузка", "badge": "Props & API" },
     "connector_spec": { "title": "Протокол коннектора", "subtitle": "Схема команд JSON/Multipart и архитектура RestConnectorDriver", "badge": "JSON Spec" },
     "laravel_backend": { "title": "Laravel 10/11 Backend", "subtitle": "Маршруты PHP 8.3 Sanctum, защита песочницы и сервис квот", "badge": "PHP 8.3" },

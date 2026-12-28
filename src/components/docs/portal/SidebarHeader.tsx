@@ -1,14 +1,12 @@
 import React from 'react';
 import { useI18n } from '../../../core/i18n/I18nProvider';
-import { getPortalCopy } from './portalCopy';
 
 interface SidebarHeaderProps {
   onHide: () => void;
 }
 
 export const SidebarHeader: React.FC<SidebarHeaderProps> = ({ onHide }) => {
-  const { locale } = useI18n();
-  const copy = getPortalCopy(locale);
+  const { t } = useI18n();
 
   return (
     <div className="flex items-center justify-between gap-2 px-1">
@@ -16,14 +14,14 @@ export const SidebarHeader: React.FC<SidebarHeaderProps> = ({ onHide }) => {
         <span className="material-symbols-outlined text-blue-400 text-[18px]" aria-hidden="true">
           menu_book
         </span>
-        <span>{copy.sidebarTitle}</span>
+        <span>{t('docs.portal.sidebarTitle')}</span>
       </h2>
 
       <button
         type="button"
         onClick={onHide}
-        title={copy.hideSidebar}
-        aria-label={copy.hideSidebar}
+        title={t('docs.portal.hideSidebar')}
+        aria-label={t('docs.portal.hideSidebar')}
         className="hidden lg:inline-flex p-1 rounded-lg bg-slate-900 hover:bg-slate-800 text-slate-400 hover:text-white border border-slate-800 transition-colors"
       >
         <span className="material-symbols-outlined text-[16px]" aria-hidden="true">

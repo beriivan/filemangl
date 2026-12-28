@@ -6,7 +6,6 @@ import { SIDEBAR_CLASS } from './portalStyles';
 import { SidebarHeader } from './SidebarHeader';
 import { SidebarSearch } from './SidebarSearch';
 import { CategorizedModuleList } from './CategorizedModuleList';
-import { getPortalCopy } from './portalCopy';
 
 interface DocsSidebarProps {
   width: number;
@@ -26,7 +25,6 @@ export const DocsSidebar: React.FC<DocsSidebarProps> = ({
   onSelectModule,
 }) => {
   const { locale, t } = useI18n();
-  const copy = getPortalCopy(locale);
   const filteredModules = useMemo(
     () => filterDocModules(searchQuery, t, locale),
     [searchQuery, t, locale]
@@ -37,7 +35,7 @@ export const DocsSidebar: React.FC<DocsSidebarProps> = ({
     <aside
       style={{ width: isDesktop ? width : undefined }}
       className={SIDEBAR_CLASS}
-      aria-label={copy.sidebarTitle}
+      aria-label={t('docs.portal.sidebarTitle')}
     >
       <SidebarHeader onHide={onHide} />
       <SidebarSearch value={searchQuery} onChange={onSearchChange} />
