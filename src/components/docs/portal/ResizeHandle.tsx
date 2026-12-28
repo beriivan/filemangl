@@ -1,6 +1,5 @@
 import React from 'react';
 import { useI18n } from '../../../core/i18n/I18nProvider';
-import { getPortalCopy } from './portalCopy';
 import { getResizeGripClass, getResizeHandleClass } from './portalStyles';
 
 interface ResizeHandleProps {
@@ -14,14 +13,13 @@ export const ResizeHandle: React.FC<ResizeHandleProps> = ({
   onStartResize,
   onReset,
 }) => {
-  const { locale } = useI18n();
-  const copy = getPortalCopy(locale);
+  const { t } = useI18n();
 
   return (
     <div
       onMouseDown={onStartResize}
       onDoubleClick={onReset}
-      title={copy.resizeHint}
+      title={t('docs.portal.resizeHint')}
       aria-hidden="true"
       className={getResizeHandleClass(isResizing)}
     >

@@ -4,7 +4,6 @@ import type { DocSectionId } from '../contracts/docTypes';
 import { DOC_CATEGORY_LABELS, DOC_CATEGORY_ORDER } from '../registry/docModuleRegistry';
 import type { DocModuleRegistryEntry } from '../registry/docModuleRegistry';
 import { ModuleListItem } from './ModuleListItem';
-import { getPortalCopy } from './portalCopy';
 
 interface CategorizedModuleListProps {
   modules: ReadonlyArray<DocModuleRegistryEntry>;
@@ -17,8 +16,7 @@ export const CategorizedModuleList: React.FC<CategorizedModuleListProps> = ({
   activeDoc,
   onSelectModule,
 }) => {
-  const { locale } = useI18n();
-  const copy = getPortalCopy(locale);
+  const { locale, t } = useI18n();
   const groups = DOC_CATEGORY_ORDER.map((category) => ({
     category,
     label: DOC_CATEGORY_LABELS[category][locale] || DOC_CATEGORY_LABELS[category].en,
@@ -26,9 +24,9 @@ export const CategorizedModuleList: React.FC<CategorizedModuleListProps> = ({
   })).filter((group) => group.items.length > 0);
 
   return (
-    <nav className="flex flex-col gap-4 pt-1" aria-label={copy.sidebarTitle}>
+    <nav className="flex flex-col gap-4 pt-1" aria-label={t('docs.portal.sidebarTitle')}>
       {groups.length === 0 && (
-        <p className="px-2 py-4 text-xs text-slate-400 text-center">{copy.noResults}</p>
+        <p className="px-2 py-4 text-xs text-slate-400 text-center">{t('docs.portal.noResults')}</p>
       )}
       {groups.map((group) => (
         <div key={group.category} className="flex flex-col gap-1">
