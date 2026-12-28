@@ -8,7 +8,7 @@ import {
   getDocModuleById,
 } from './registry/docModuleRegistry';
 import { useI18n } from '../../core/i18n/I18nProvider';
-import type { SupportedLocale } from '../../core/contracts/types';
+import { getPortalCopy } from './portal/portalCopy';
 import type { DocumentationPortalProps } from './portal/portalTypes';
 import {
   PORTAL_CONTAINER_CLASS,
@@ -23,66 +23,6 @@ import { useSidebarResize } from './portal/useSidebarResize';
 
 export type { DocSectionId } from './contracts/docTypes';
 
-const PORTAL_UI_COPY: Record<
-  SupportedLocale,
-  {
-    sidebarTitle: string;
-    hideSidebar: string;
-    showSidebar: string;
-    searchPlaceholder: string;
-    clearSearch: string;
-    noResults: string;
-    prevChapter: string;
-    nextChapter: string;
-    resizeHint: string;
-  }
-> = {
-  tr: {
-    sidebarTitle: 'Dokümantasyon',
-    hideSidebar: 'Kenar çubuğunu gizle',
-    showSidebar: 'Menüyü Göster',
-    searchPlaceholder: 'Konu ara...',
-    clearSearch: 'Aramayı temizle',
-    noResults: 'Eşleşen bölüm bulunamadı.',
-    prevChapter: 'Önceki Bölüm',
-    nextChapter: 'Sonraki Bölüm',
-    resizeHint: 'Genişliği ayarlamak için sürükleyin (Çift tık: Sıfırla)',
-  },
-  en: {
-    sidebarTitle: 'Documentation',
-    hideSidebar: 'Hide sidebar',
-    showSidebar: 'Show Menu',
-    searchPlaceholder: 'Search docs...',
-    clearSearch: 'Clear search',
-    noResults: 'No matching sections found.',
-    prevChapter: 'Previous Chapter',
-    nextChapter: 'Next Chapter',
-    resizeHint: 'Drag to resize sidebar (Double-click: Reset)',
-  },
-  de: {
-    sidebarTitle: 'Dokumentation',
-    hideSidebar: 'Seitenleiste ausblenden',
-    showSidebar: 'Menü anzeigen',
-    searchPlaceholder: 'Thema suchen...',
-    clearSearch: 'Suche löschen',
-    noResults: 'Keine passenden Abschnitte gefunden.',
-    prevChapter: 'Vorheriges Kapitel',
-    nextChapter: 'Nächstes Kapitel',
-    resizeHint: 'Ziehen zum Anpassen (Doppelklick: Zurücksetzen)',
-  },
-  ru: {
-    sidebarTitle: 'Документация',
-    hideSidebar: 'Скрыть боковую панель',
-    showSidebar: 'Показать меню',
-    searchPlaceholder: 'Поиск по разделам...',
-    clearSearch: 'Очистить поиск',
-    noResults: 'Подходящие разделы не найдены.',
-    prevChapter: 'Предыдущий раздел',
-    nextChapter: 'Следующий раздел',
-    resizeHint: 'Потяните для изменения ширины (Двойной клик: сброс)',
-  },
-};
-
 export const DocumentationPortal: React.FC<DocumentationPortalProps> = ({
   initialSection = 'quickstart',
 }) => {
@@ -90,7 +30,7 @@ export const DocumentationPortal: React.FC<DocumentationPortalProps> = ({
   const [searchQuery, setSearchQuery] = useState<string>('');
   const [sidebarCollapsed, setSidebarCollapsed] = useState<boolean>(false);
   const { locale, t } = useI18n();
-  const copy = PORTAL_UI_COPY[locale] || PORTAL_UI_COPY.en;
+  const copy = getPortalCopy(locale); 
   const { sidebarWidth, isResizing, handleStartResize, resetWidthAndSave } =
     useSidebarResize();
 
