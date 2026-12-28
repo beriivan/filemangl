@@ -4,50 +4,24 @@ import { fireEvent, render, screen } from '@testing-library/react';
 import { ModuleListItem } from '../components/docs/portal/ModuleListItem';
 import { DOC_MODULE_REGISTRY } from '../components/docs/registry/docModuleRegistry';
 
-const INSTALL = { id: 'install', label: 'Kurulum' };
-const MODULE = { ...DOC_MODULE_REGISTRY[0], subItems: [INSTALL] };
-
-const renderItem = (isExpanded: boolean) => {
-    const onSelect = vi.fn();
-    const onToggleExpand = vi.fn();
-    const onSelectSubItem = vi.fn();
-
-    render(
-        <ModuleListItem
-            item={MODULE}
-            isSelected={false}
-            isExpanded={isExpanded}
-            activeSubId=''
-            onSelect={onSelect}
-            onToggleExpand={onToggleExpand}
-            onSelectSubItem={onSelectSubItem}
-        />
-    );
-
-    return { onSelect, onToggleExpand, onSelectSubItem };
+const renderItem = (isSelected: boolean) => {
+  const onSelect = vi.fn();
+  render(<ModuleListItem item={DOC_MODULE_REGISTRY[0]} isSelected={isSelected} onSelect={onSelect} />);
+  return { onSelect, button: screen.getByRole('button') };
 };
 
 describe('ModuleListItem', () => {
-    it('kapalıyken alt başlıklar görünmez', () => {
-        renderItem(false);
-        expect(screen.queryByText('Kurulum')).toBeNull();
-    });
+  it('satıra basınca bölümü seçer', () => {
+    const { onSelect, button } = renderItem(false);
+    fireEvent.click(button);
+    expect(onSelect).toHaveBeenCalledTimes(1);
+  });
 
-    it('açıkken alt başlığa basınca o alt başlığı bildirir', () => {
-        const { onSelectSubItem } = renderItem(true);
-        fireEvent.click(screen.getByText('Kurulum'));
-        expect(onSelectSubItem).toHaveBeenCalledWith(INSTALL);
-    });
-    it('satıra basınca bölümü seçer', () => {
-        const { onSelect } = renderItem(false);
-        fireEvent.click(screen.getByText(MODULE.routeSlug));
-        expect(onSelect).toHaveBeenCalledTimes(1);
-    });
+  it('yalnızca seçili bölüm vurgulanır', () => {
+    expect(renderItem(true).button).toHaveClass('bg-blue-600/20');
+  });
 
-    it('oka basınca yalnızca aç/kapa çalışır, bölüm seçilmez', () => {
-        const { onSelect, onToggleExpand } = renderItem(false);
-        fireEvent.click(screen.getByTitle('Alt başlıkları aç / kapat'));
-        expect(onToggleExpand).toHaveBeenCalledTimes(1);
-        expect(onSelect).not.toHaveBeenCalled();
-    });
+  it('seçili olmayan bölüm vurgulanmaz', () => {
+    expect(renderItem(false).button).not.toHaveClass('bg-blue-600/20');
+  });
 });
