@@ -5,7 +5,7 @@
     "flag": "🇩🇪"
   },
   "nav": {
-    "subtitle": "Enterprise React Dateimanager • Hybrid ACL/POSIX • VFS & Backend-Connector",
+    "subtitle": "WebGL2 React Dateimanager • ACL/POSIX • VFS & REST",
     "landing": "Startseite",
     "liveDemo": "Live-Demo",
     "documentation": "Dokumentation",
@@ -15,27 +15,27 @@
     "lightMode": "Light Mode"
   },
   "hero": {
-    "badge": "WINDOWS 11 ERLEBNIS • WEBGL GPU VIEWPORT • NTFS ACL + POSIX BERECHTIGUNGSMOTOR",
+    "badge": "WINDOWS 11 UX • WEBGL2 GPU • ACL + POSIX",
     "titlePrefix": "Verwalten Sie Ihren Festplattenbereich mit einem",
     "titleHighlight": "WebGL-beschleunigten & SOLID",
     "titleSuffix": "React Dateimanager.",
-    "description": "FileManGL übertrifft klassische elFinder-Systeme mit Windows 11 Explorer-Ansichten, Auswahlrechteck (Marquee Multi-Select), Konfliktlösung beim Kopieren/Einfügen, einer 9-stufigen ACL + POSIX (0755) Berechtigungsmatrix, Ordner-Speicherplatzkontingenten, einer 60FPS WebGL-Szene sowie VFS- und Laravel / Node.js-Treibern.",
-    "openDemoBtn": "Live-Demo Öffnen (/demo)",
+    "description": "FileManGL vereint Windows 11 Explorer-Ansichten, Mehrfachauswahl, Konfliktlösung, ACL + POSIX (0755) Rechte, Ordnerkontingente und eine 60 FPS WebGL2-Szene mit VFS-, Laravel- und Node.js-Treibern.",
+    "openDemoBtn": "Live-Demo Öffnen",
     "webglSceneBtn": "WebGL 60FPS Szene",
     "diskMapBtn": "3D Speicher-Treemap",
-    "docsBtn": "Dokumentation (/documentation)",
+    "docsBtn": "Dokumentation",
     "card1Title": "25.000+ Dateien & WebGL2",
-    "card1Desc": "Testen Sie zehntausende Dateien ohne Verzögerung dank Virtualized DOM und 60 FPS WebGL.",
+    "card1Desc": "Flüssige Navigation durch zehntausende Dateien per Virtual DOM und WebGL2.",
     "card2Title": "NTFS ACL + POSIX + Kontingent",
-    "card2Desc": "Rollen-/Benutzerbasierte Allow & Explicit Deny Regeln, Vererbung, Sperren und Ordner-Quoten.",
+    "card2Desc": "Allow/Deny-Regeln, Vererbung, Sperren und MB-Kontingente je Ordner.",
     "card3Title": "VFS + Laravel & Node.js",
-    "card3Desc": "Läuft ohne Backend im Browser (VFS) oder verwaltet Laravel- und Node.js-Serverlaufwerke.",
+    "card3Desc": "Standalone-VFS im Browser oder REST-Connector für Laravel und Node.js.",
     "card4Title": "100% SOLID Konfigurator",
-    "card4Desc": "Steuern Sie alle Symbolleisten, Ansichten, Berechtigungen und Treiber über ein einziges Config-Objekt.",
-    "livePreviewHint": "Live-Vorschau: Öffnen Sie /demo für den Vollbild-Arbeitsbereich oder /documentation für die Backend-Integration.",
+    "card4Desc": "Symbolleisten, Panels, Regeln und Treiber in einem Config-Vertrag.",
+    "livePreviewHint": "Wechseln Sie zur Demo für den Vollbild-Arbeitsbereich oder zur Dokumentation für API-Guides.",
     "comparisonTitle": "Architekturvergleich: elFinder vs. Standard React File Manager vs. FileManGL",
-    "comparisonSubtitle": "Warum FileManGL eine umfassendere Architektur für Enterprise-Speicherverwaltung bietet:",
-    "inspectDocsBtn": "Dokumentation Ansehen (/documentation)"
+    "comparisonSubtitle": "Architekturvorteile für Enterprise-Speicherverwaltung:",
+    "inspectDocsBtn": "Dokumentation Ansehen"
   },
   "explorer": {
     "stressTest": "Stresstest:",
@@ -143,5 +143,15 @@
     "mountLabel": "Laufwerk-Mountpfad",
     "blockedExtLabel": "Global Blockierte Dateiendungen",
     "languageLabel": "Oberflächensprache (i18n Locale)"
+  },
+    "docs": {
+    "quickstart": { "title": "Installation & Props", "subtitle": "<FileManGL /> Props, 34 Config-Optionen, Theme/Radius und Upload-Regeln", "badge": "Props & API" },
+    "connector_spec": { "title": "Universelles Connector-Protokoll", "subtitle": "JSON/Multipart-Befehlsschema und RestConnectorDriver-Architektur", "badge": "JSON Spec" },
+    "laravel_backend": { "title": "Laravel 10/11 Backend", "subtitle": "PHP 8.3 Sanctum-Routen, Sandbox-Schutz und Quota-Service", "badge": "PHP 8.3" },
+    "nodejs_backend": { "title": "Node.js / Express Backend", "subtitle": "TypeScript Sandbox Guard, POSIX chmod und Mandanten-Disks", "badge": "Node 20+" },
+    "permission_engine": { "title": "Hybride ACL + POSIX Engine", "subtitle": "5-stufige NTFS-ACL, POSIX 0755, Sperren und MB-Kontingente", "badge": "Zero-Trust" },
+    "solid_architecture": { "title": "SOLID-Architektur & WebGL", "subtitle": "SRP–DIP-Beispiele, S3-Treiber und GLSL-Shader-Pipeline", "badge": "SOLID + GPU" },
+    "i18n_localization": { "title": "Mehrsprachigkeit (i18n)", "subtitle": "TR, EN, DE, RU JSON-Wörterbücher und useI18n-Hook", "badge": "i18n JSON" },
+    "testing_automation": { "title": "UX/UI-Testautomatisierung", "subtitle": "Vitest Unit-, Integrations-, Multi-Tab- und WebGL2-Tests", "badge": "26+ Tests" }
   }
 }

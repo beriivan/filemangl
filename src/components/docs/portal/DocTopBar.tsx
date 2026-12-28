@@ -1,62 +1,55 @@
 import React from 'react';
-import type { DocSubSectionItem, IDocModuleDefinition } from '../contracts/docTypes';
 import { useI18n } from '../../../core/i18n/I18nProvider';
+import { DOC_CATEGORY_LABELS } from '../registry/docModuleRegistry';
+import type { DocModuleRegistryEntry } from '../registry/docModuleRegistry';
+import { getPortalCopy } from './portalCopy';
 
 interface DocTopBarProps {
-    module: IDocModuleDefinition;
-    sidebarCollapsed: boolean;
-    activeSubId: string;
-    onShowSidebar: () => void;
-    onSelectSubItem: (sub: DocSubSectionItem) => void;
+  module: DocModuleRegistryEntry;
+  sidebarCollapsed: boolean;
+  onShowSidebar: () => void;
 }
 
 export const DocTopBar: React.FC<DocTopBarProps> = ({
-    module,
-    sidebarCollapsed,
-    activeSubId,
-    onSelectSubItem,
-    onShowSidebar,
+  module,
+  sidebarCollapsed,
+  onShowSidebar,
 }) => {
-    const { t } = useI18n();
-    return (
-        <div className="flex flex-wrap items-center justify-between gap-2 pb-4 mb-5 border-b border-slate-800/80 text-xs">
-            <div className="flex flex-wrap items-center gap-2 font-mono text-slate-400 min-w-0">
-                {sidebarCollapsed && (
-                    <button
-                        type="button"
-                        onClick={onShowSidebar}
-                        className="px-2.5 py-1 rounded-lg bg-slate-900 hover:bg-slate-800 border border-slate-700 text-slate-200 flex items-center gap-1.5 font-sans font-semibold transition"
-                    >
-                        <span className="material-symbols-outlined" style={{ fontSize: '16px' }}>
-                            left_panel_open
-                        </span>
-                        <span>{t('docs.portal.showSidebar')}</span>
-                    </button>
-                )}
-                <span className="px-2.5 py-0.5 rounded bg-slate-900 border border-slate-800 text-blue-400">
-                    {module.routeSlug}
-                </span>
-                <span className="hidden sm:inline">•</span>
-                <span className="text-xs text-slate-300 font-sans">{t(module.subtitleKey)}</span>
-            </div>
+  const { locale, t } = useI18n();
+  const copy = getPortalCopy(locale);
+  const categoryLabels = DOC_CATEGORY_LABELS[module.category];
 
-            {module.subItems && module.subItems.length > 0 && (
-                <div className="flex flex-wrap items-center gap-1.5">
-                    {module.subItems.map((sub) => (
-                        <button
-                            key={sub.id}
-                            type="button"
-                            onClick={() => onSelectSubItem(sub)}
-                            className={`px-2.5 py-1 rounded-lg text-[11px] font-mono border transition ${activeSubId === sub.id
-                                ? 'bg-blue-600/20 border-blue-500 text-blue-300 font-semibold'
-                                : 'bg-slate-900/80 border-slate-800 text-slate-400 hover:text-white'
-                                }`}
-                        >
-                            {sub.label}
-                        </button>
-                    ))}
-                </div>
-            )}
+  return (
+    <>
+      {sidebarCollapsed && (
+        <div>
+          <button
+            type="button"
+            onClick={onShowSidebar}
+            className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-xl bg-slate-900 hover:bg-slate-800 border border-slate-800 text-xs font-semibold text-slate-200 transition-colors"
+          >
+            <span className="material-symbols-outlined text-[16px]" aria-hidden="true">
+              left_panel_open
+            </span>
+            <span>{copy.showSidebar}</span>
+          </button>
         </div>
-    );
+      )}
+
+      <header className="flex flex-col gap-2 pb-5 border-b border-slate-800/80">
+        <div>
+          <span className="inline-flex items-center gap-1.5 px-2.5 py-0.5 rounded-full bg-blue-500/10 border border-blue-500/30 text-blue-300 text-[10px] font-semibold uppercase tracking-wider">
+            <span className="material-symbols-outlined text-[13px]" aria-hidden="true">
+              {module.icon}
+            </span>
+            <span>{categoryLabels[locale] || categoryLabels.en}</span>
+          </span>
+        </div>
+        <h1 className="text-2xl sm:text-3xl font-bold tracking-tight text-white">
+          {t(module.titleKey)}
+        </h1>
+        <p className="text-sm text-slate-300 leading-relaxed">{t(module.subtitleKey)}</p>
+      </header>
+    </>
+  );
 };

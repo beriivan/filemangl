@@ -627,7 +627,7 @@ export function CustomThemedExplorer() {
             1.5 Yükleme Kuyruğu (%0–100), Klasör Yükleme, Thumbnail Cache &amp; ZIP İndirme
           </span>
         </h3>
-        <div className="grid grid-cols-1 md:grid-cols-3 gap-3 text-xs">
+        <div className="flex flex-col gap-3 text-xs">
           <div className="p-4 rounded-xl bg-slate-900/70 border border-slate-800 space-y-1.5">
             <div className="font-bold text-cyan-300">
               1. Google Drive Tarzı Yükleme Kuyruğu &amp; Klasör Yükleme

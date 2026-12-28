@@ -1,4 +1,5 @@
 import React, { useEffect, useState, useCallback } from 'react';
+import pkg from '../package.json';
 import { DEFAULT_FILE_MANAGER_CONFIG } from './core/config/defaultConfig';
 import { ExplorerViewMode, IFileManagerConfig, SupportedLocale } from './core/contracts/types';
 import { FileManGL } from './components/explorer/FileManGL';
@@ -33,6 +34,18 @@ import {
 
 type AppRoute = 'home' | 'demo' | 'documentation' | 'configurator';
 type InstallTabId = 'npm' | 'npx_init' | 'npx_create' | 'pnpm' | 'yarn' | 'bun';
+
+const APP_VERSION = pkg.version;
+
+const SHORT_ROUTE_LABELS: Record<
+  SupportedLocale,
+  { demo: string; docs: string; config: string; quality: string; performance: string }
+> = {
+  tr: { demo: 'Demo', docs: 'Kılavuz', config: 'Ayarlar', quality: 'Kalite', performance: 'Performans' },
+  en: { demo: 'Demo', docs: 'Docs', config: 'Config', quality: 'Quality', performance: 'Performance' },
+  de: { demo: 'Demo', docs: 'Doku', config: 'Konfig', quality: 'Quality', performance: 'Performance' },
+  ru: { demo: 'Demo', docs: 'Справка', config: 'Конфиг', quality: 'Quality', performance: 'Performance' },
+};
 
 const INSTALL_COMMANDS: Record<
   InstallTabId,
@@ -160,6 +173,8 @@ export function App() {
   }, []);
 
   const dict = DICTIONARIES[config.locale] || DICTIONARIES.tr;
+  const shortLabels = SHORT_ROUTE_LABELS[config.locale] || SHORT_ROUTE_LABELS.en;
+  const isQualityMode = Boolean(config.enableWebGLAcceleration);
 
   const handleUpdateConfig = useCallback((patch: Partial<IFileManagerConfig>) => {
     setConfig((prev) => ({ ...prev, ...patch }));
@@ -233,65 +248,52 @@ export function App() {
         }`}
       >
         {/* ====================================================================
-            SHEETGL-SIZED STICKY GLASSMORPHISM HEADER (1280px • 68px Desktop / 2-Row Mobile)
+            APPLE-CLEAN STICKY GLASSMORPHISM HEADER (1160px • 60px Desktop)
         ==================================================================== */}
         <header className="sticky top-0 z-40 w-full bg-[#070b12]/85 backdrop-blur-xl border-b border-slate-800/60 select-none">
           <div
             className={`${
-              route === 'home' ? 'max-w-[1280px] mx-auto' : 'w-full'
-            } px-3 sm:px-6 py-2.5 lg:py-0 lg:h-[68px] flex flex-wrap lg:flex-nowrap items-center justify-between gap-y-2 gap-x-3 lg:gap-4`}
+              route === 'home' || route === 'documentation'
+                ? 'max-w-[1160px] mx-auto'
+                : 'w-full'
+            } px-4 sm:px-6 h-[60px] flex items-center justify-between gap-3`}
           >
-            {/* LEFT: Brand Logo (size=30) + FileManGL (22px, weight 900, -0.035em) */}
+            {/* LEFT: Brand Logo (size=26) + FileManGL + Version */}
             <a
               href="/"
               onClick={(e) => {
                 e.preventDefault();
                 navigate('/');
               }}
-              className="order-1 flex items-center gap-2 sm:gap-[10px] group shrink-0"
+              className="flex items-center gap-2 group shrink-0"
             >
-              <FileManGLLogo size={30} />
-              <span className="text-[19px] sm:text-[22px] font-black tracking-[-0.035em] text-white leading-none">
+              <FileManGLLogo size={26} />
+              <span className="text-[18px] sm:text-[20px] font-black tracking-[-0.035em] text-white leading-none">
                 FileMan
                 <span className="text-transparent bg-clip-text bg-gradient-to-r from-[#2FF58E] via-[#00C8FF] to-[#0077FF]">
                   GL
                 </span>
               </span>
-              <span className="text-[11px] font-mono font-semibold text-emerald-400/90 hidden sm:inline-block">
-                v1.0.5
+              <span className="text-[11px] font-mono font-semibold text-emerald-400/90 hidden sm:inline-block whitespace-nowrap shrink-0">
+                v{APP_VERSION}
               </span>
             </a>
 
-            {/* CENTER: Nav Links (gap=28px on desktop, full-width scrollable bar on mobile/tablet) */}
-            <nav className="order-3 lg:order-2 w-full lg:w-auto pt-2 lg:pt-0 border-t border-slate-800/60 lg:border-t-0 flex items-center justify-between sm:justify-center gap-3 sm:gap-[28px] text-[13px] lg:text-[14px] font-medium overflow-x-auto no-scrollbar">
-              <a
-                href="/"
-                onClick={(e) => {
-                  e.preventDefault();
-                  navigate('/');
-                }}
-                className={`whitespace-nowrap px-1.5 py-0.5 rounded transition-colors ${
-                  route === 'home'
-                    ? 'text-[#00C8FF] font-semibold'
-                    : 'text-slate-300 hover:text-[#38BDF8]'
-                }`}
-              >
-                <span>{dict.nav.landing}</span>
-              </a>
-
+            {/* CENTER: 3 Clean Short Navigation Links */}
+            <nav className="hidden md:flex items-center gap-6 text-[13.5px] font-medium shrink-0">
               <a
                 href="/demo"
                 onClick={(e) => {
                   e.preventDefault();
                   navigate('/demo');
                 }}
-                className={`whitespace-nowrap px-1.5 py-0.5 rounded transition-colors ${
+                className={`whitespace-nowrap shrink-0 px-1.5 py-0.5 rounded transition-colors ${
                   route === 'demo'
                     ? 'text-[#00C8FF] font-semibold'
                     : 'text-slate-300 hover:text-[#38BDF8]'
                 }`}
               >
-                <span>{dict.nav.liveDemo}</span>
+                <span>{shortLabels.demo}</span>
               </a>
 
               <a
@@ -300,7 +302,7 @@ export function App() {
                   e.preventDefault();
                   navigate('/documentation');
                 }}
-                className={`whitespace-nowrap px-1.5 py-0.5 rounded transition-colors ${
+                className={`whitespace-nowrap shrink-0 px-1.5 py-0.5 rounded transition-colors ${
                   route === 'documentation'
                     ? 'text-[#00C8FF] font-semibold'
                     : 'text-slate-300 hover:text-[#38BDF8]'
@@ -315,7 +317,7 @@ export function App() {
                   e.preventDefault();
                   navigate('/configurator');
                 }}
-                className={`whitespace-nowrap px-1.5 py-0.5 rounded transition-colors ${
+                className={`whitespace-nowrap shrink-0 px-1.5 py-0.5 rounded transition-colors ${
                   route === 'configurator'
                     ? 'text-[#00C8FF] font-semibold'
                     : 'text-slate-300 hover:text-[#38BDF8]'
@@ -323,38 +325,21 @@ export function App() {
               >
                 <span>{dict.nav.configurator}</span>
               </a>
-
-              <a
-                href="https://github.com/umitunc/filemangl"
-                target="_blank"
-                rel="noopener noreferrer"
-                className="hidden md:inline-flex items-center gap-1.5 text-[14px] font-semibold text-slate-300 hover:text-[#38BDF8] whitespace-nowrap transition-colors"
-              >
-                <svg
-                  width="16"
-                  height="16"
-                  viewBox="0 0 24 24"
-                  fill="currentColor"
-                  aria-hidden="true"
-                >
-                  <path d="M12 0C5.37 0 0 5.37 0 12c0 5.31 3.435 9.795 8.205 11.385.6.105.825-.255.825-.57 0-.285-.015-1.23-.015-2.235-3.015.555-3.795-.735-4.035-1.41-.135-.345-.72-1.41-1.23-1.695-.42-.225-1.02-.78-.015-.795.945-.015 1.62.87 1.845 1.23 1.08 1.815 2.805 1.305 3.495.99.105-.78.42-1.305.765-1.605-2.67-.3-5.46-1.335-5.46-5.925 0-1.305.465-2.385 1.23-3.225-.12-.3-.54-1.53.12-3.18 0 0 1.005-.315 3.3 1.23.96-.27 1.98-.405 3-.405s2.04.135 3 .405c2.295-1.56 3.3-1.23 3.3-1.23.66 1.65.24 2.88.12 3.18.765.84 1.23 1.905 1.23 3.225 0 4.605-2.805 5.625-5.475 5.925.435.375.81 1.095.81 2.22 0 1.605-.015 2.895-.015 3.3 0 .315.225.69.825.57A12.02 12.02 0 0024 12c0-6.63-5.37-12-12-12z" />
-                </svg>
-                <span>GitHub</span>
-              </a>
             </nav>
 
-            {/* RIGHT: GitHub Icon (38x38), Language Dropdown, Theme Toggle (38x38), Pill CTA Button */}
-            <div className="order-2 lg:order-3 flex items-center gap-1.5 sm:gap-[10px] shrink-0">
+            {/* RIGHT: 4 Uniform h-9 Utility Controls */}
+            <div className="flex items-center gap-2 shrink-0">
               <a
                 href="https://github.com/umitunc/filemangl"
                 target="_blank"
                 rel="noopener noreferrer"
-                title="GitHub Repository (umitunc/filemangl)"
-                className="w-[34px] h-[34px] sm:w-[38px] sm:h-[38px] rounded-[10px] bg-white/[0.05] hover:border-[#38BDF8] border border-white/[0.08] text-slate-200 flex items-center justify-center transition"
+                title="GitHub"
+                aria-label="GitHub"
+                className="hidden sm:flex w-9 h-9 rounded-[10px] bg-white/[0.05] hover:border-[#38BDF8] border border-white/[0.08] text-slate-200 items-center justify-center shrink-0 transition"
               >
                 <svg
-                  width="18"
-                  height="18"
+                  width="17"
+                  height="17"
                   viewBox="0 0 24 24"
                   fill="currentColor"
                   aria-hidden="true"
@@ -363,41 +348,59 @@ export function App() {
                 </svg>
               </a>
 
+              <button
+                type="button"
+                data-testid="webgl-quality-toggle"
+                aria-pressed={isQualityMode}
+                onClick={() =>
+                  handleUpdateConfig({
+                    enableWebGLAcceleration: !isQualityMode,
+                  })
+                }
+                title={
+                  isQualityMode
+                    ? 'WebGL2 GPU: Quality'
+                    : 'WebGL2 GPU: Performance'
+                }
+                className={`min-w-[92px] h-9 px-2.5 rounded-[10px] border text-[12px] font-semibold flex items-center justify-center gap-1.5 whitespace-nowrap shrink-0 transition ${
+                  isQualityMode
+                    ? 'bg-emerald-500/10 border-emerald-500/35 text-emerald-300 hover:border-emerald-400'
+                    : 'bg-amber-500/10 border-amber-500/35 text-amber-300 hover:border-amber-400'
+                }`}
+              >
+                {isQualityMode ? (
+                  <Cpu className="w-3.5 h-3.5 shrink-0" aria-hidden="true" />
+                ) : (
+                  <Zap className="w-3.5 h-3.5 shrink-0" aria-hidden="true" />
+                )}
+                <span>
+                  {isQualityMode ? shortLabels.quality : shortLabels.performance}
+                </span>
+              </button>
+
               <LanguageDropdown
+                compact
                 locale={config.locale}
                 onSelectLocale={(locale) => handleUpdateConfig({ locale })}
               />
 
               <button
+                type="button"
                 onClick={() =>
                   handleUpdateConfig({
                     theme: config.theme === 'light' ? 'dark' : 'light',
                   })
                 }
-                className="w-[34px] h-[34px] sm:w-[38px] sm:h-[38px] rounded-[10px] bg-[#0D111A] hover:border-[#38BDF8] border border-white/[0.08] text-slate-200 flex items-center justify-center transition"
+                className="w-9 h-9 rounded-[10px] bg-[#0D111A] hover:border-[#38BDF8] border border-white/[0.08] text-slate-200 flex items-center justify-center shrink-0 transition"
                 title="Dark / Light Tema"
+                aria-label="Dark / Light Tema"
               >
                 {config.theme === 'light' ? (
-                  <Moon className="w-4 h-4 text-indigo-500" />
+                  <Moon className="w-4 h-4 text-indigo-500" aria-hidden="true" />
                 ) : (
-                  <Sun className="w-4 h-4 text-amber-400" />
+                  <Sun className="w-4 h-4 text-amber-400" aria-hidden="true" />
                 )}
               </button>
-
-              {route !== 'demo' && (
-                <a
-                  href="/demo"
-                  onClick={(e) => {
-                    e.preventDefault();
-                    navigate('/demo');
-                  }}
-                  style={{ color: '#ffffff' }}
-                  className="hidden sm:inline-flex px-3.5 py-2 lg:px-[20px] lg:py-[10px] rounded-full bg-gradient-to-r from-[#18E092] via-[#00B4F5] to-[#0062D6] hover:brightness-110 hover:-translate-y-[1px] font-sans text-xs lg:text-[13.5px] font-bold text-white items-center gap-1.5 lg:gap-2 whitespace-nowrap shadow-[0_4px_18px_rgba(2,132,199,0.45)] transition-all"
-                >
-                  <span>{dict.nav.startDemo}</span>
-                  <span className="text-[15px] leading-none">→</span>
-                </a>
-              )}
             </div>
           </div>
         </header>
@@ -409,9 +412,9 @@ export function App() {
           <main className="flex-1 w-full px-3 sm:px-5 py-3 flex flex-col gap-2.5">
             <div className="flex flex-wrap items-center justify-between gap-2 px-1">
               <div className="flex items-center gap-2 text-xs text-slate-400">
-                <Zap className="w-4 h-4 text-amber-400 shrink-0" />
+                <Zap className="w-4 h-4 text-amber-400 shrink-0" aria-hidden="true" />
                 <span>
-                  <strong className="text-white">/demo</strong> — {dict.hero.livePreviewHint}
+                  <strong className="text-white">Demo</strong> — {dict.hero.livePreviewHint}
                 </span>
               </div>
 
@@ -422,10 +425,11 @@ export function App() {
                     e.preventDefault();
                     navigate('/configurator');
                   }}
-                  className="px-2.5 py-1 rounded-lg bg-slate-900 hover:bg-slate-800 border border-slate-700 text-slate-300 flex items-center gap-1"
+                  aria-label={dict.nav.configurator}
+                  className="px-2.5 py-1 rounded-lg bg-slate-900 hover:bg-slate-800 border border-slate-700 text-slate-300 flex items-center gap-1 whitespace-nowrap"
                 >
-                  <Sliders className="w-3.5 h-3.5 text-blue-400" /> {dict.nav.configurator}{' '}
-                  (/configurator)
+                  <Sliders className="w-3.5 h-3.5 text-blue-400" aria-hidden="true" />{' '}
+                  {shortLabels.config}
                 </a>
                 <a
                   href="/documentation"
@@ -433,10 +437,11 @@ export function App() {
                     e.preventDefault();
                     navigate('/documentation');
                   }}
-                  className="px-2.5 py-1 rounded-lg bg-slate-900 hover:bg-slate-800 border border-slate-700 text-slate-300 flex items-center gap-1"
+                  aria-label={dict.nav.documentation}
+                  className="px-2.5 py-1 rounded-lg bg-slate-900 hover:bg-slate-800 border border-slate-700 text-slate-300 flex items-center gap-1 whitespace-nowrap"
                 >
-                  <BookOpen className="w-3.5 h-3.5 text-emerald-400" /> {dict.nav.documentation}{' '}
-                  (/documentation)
+                  <BookOpen className="w-3.5 h-3.5 text-emerald-400" aria-hidden="true" />{' '}
+                  {shortLabels.docs}
                 </a>
               </div>
             </div>
@@ -455,72 +460,6 @@ export function App() {
         ==================================================================== */}
         {route === 'documentation' && (
           <main className="flex-1 w-full flex flex-col">
-            <div className="w-full px-4 sm:px-6 py-3 bg-[#080d16] border-b border-slate-800 flex flex-wrap items-center justify-between gap-3">
-              <div className="flex flex-wrap items-center gap-3">
-                <h1 className="text-base sm:text-lg font-extrabold text-white">
-                  {dict.nav.documentation}
-                </h1>
-                <div className="inline-flex items-center gap-2 px-2.5 py-0.5 rounded-full bg-blue-500/10 border border-blue-500/30 text-blue-300 text-[11px] font-mono">
-                  <span>/documentation</span>
-                  <span>•</span>
-                  <span>Props, IFileManagerConfig (34 Ayar), Tema/Radius, VFS, Laravel &amp; Node.js</span>
-                </div>
-              </div>
-
-              <div className="flex flex-wrap items-center gap-2">
-                <a
-                  href="/documentation/quickstart"
-                  onClick={(e) => {
-                    e.preventDefault();
-                    navigate('/documentation/quickstart');
-                  }}
-                  className="px-3 py-1 rounded-lg bg-blue-500/15 border border-blue-500/30 text-blue-300 text-xs font-mono font-semibold hover:bg-blue-500/25"
-                >
-                  Props &amp; Config
-                </a>
-                <a
-                  href="/documentation/laravel"
-                  onClick={(e) => {
-                    e.preventDefault();
-                    navigate('/documentation/laravel');
-                  }}
-                  className="px-3 py-1 rounded-lg bg-rose-500/15 border border-rose-500/30 text-rose-300 text-xs font-mono font-semibold hover:bg-rose-500/25"
-                >
-                  /documentation/laravel
-                </a>
-                <a
-                  href="/documentation/nodejs"
-                  onClick={(e) => {
-                    e.preventDefault();
-                    navigate('/documentation/nodejs');
-                  }}
-                  className="px-3 py-1 rounded-lg bg-emerald-500/15 border border-emerald-500/30 text-emerald-300 text-xs font-mono font-semibold hover:bg-emerald-500/25"
-                >
-                  /documentation/nodejs
-                </a>
-                <a
-                  href="/configurator"
-                  onClick={(e) => {
-                    e.preventDefault();
-                    navigate('/configurator');
-                  }}
-                  className="px-3 py-1 rounded-lg bg-purple-500/15 border border-purple-500/30 text-purple-300 text-xs font-mono font-semibold hover:bg-purple-500/25"
-                >
-                  Canlı Konfigüratör
-                </a>
-                <a
-                  href="/demo"
-                  onClick={(e) => {
-                    e.preventDefault();
-                    navigate('/demo');
-                  }}
-                  className="px-3.5 py-1 rounded-lg bg-blue-600 hover:bg-blue-500 text-white text-xs font-semibold flex items-center gap-1.5"
-                >
-                  <Play className="w-3.5 h-3.5" /> {dict.nav.liveDemo} (/demo)
-                </a>
-              </div>
-            </div>
-
             <DocumentationPortal initialSection={docSection} />
           </main>
         )}
@@ -533,9 +472,7 @@ export function App() {
             <div className="flex flex-wrap items-center justify-between gap-3">
               <div>
                 <div className="inline-flex items-center gap-2 px-2.5 py-0.5 rounded-full bg-purple-500/10 border border-purple-500/30 text-purple-300 text-[11px] font-mono mb-1">
-                  <span>/configurator</span>
-                  <span>•</span>
-                  <span>SOLID Config & i18n JSX Builder</span>
+                  <span>SOLID Config &amp; i18n JSX Builder</span>
                 </div>
                 <h1 className="text-xl sm:text-2xl font-extrabold text-white">
                   {dict.configurator.title}
@@ -548,9 +485,9 @@ export function App() {
                   e.preventDefault();
                   navigate('/demo');
                 }}
-                className="px-4 py-2 rounded-xl bg-blue-600 hover:bg-blue-500 text-xs font-semibold text-white flex items-center gap-1.5 shadow-lg shadow-blue-600/25"
+                className="px-4 py-2 rounded-xl bg-blue-600 hover:bg-blue-500 text-xs font-semibold text-white flex items-center gap-1.5 whitespace-nowrap shadow-lg shadow-blue-600/25"
               >
-                <Play className="w-4 h-4" /> {dict.nav.liveDemo} (/demo)
+                <Play className="w-4 h-4" aria-hidden="true" /> {dict.nav.liveDemo}
               </a>
             </div>
 
@@ -868,7 +805,7 @@ export function App() {
             <div className="flex flex-col lg:flex-row items-center justify-between gap-4">
               <div className="flex flex-wrap items-center justify-center lg:justify-start gap-2.5 text-center sm:text-left">
                 <FileManGLLogo size={24} />
-                <span className="text-slate-100 font-bold text-sm">FileManGL v1.0.5</span>
+                <span className="text-slate-100 font-bold text-sm">FileManGL v{APP_VERSION}</span>
                 <span className="hidden sm:inline text-slate-500">
                   — SOLID • WebGL2 • NTFS ACL/POSIX • i18n (TR/EN/DE/RU)
                 </span>
@@ -900,16 +837,16 @@ export function App() {
               </div>
 
               {/* Route & Package Links */}
-              <div className="flex flex-wrap items-center justify-center gap-x-4 gap-y-1.5 font-mono">
+              <div className="flex flex-wrap items-center justify-center gap-x-4 gap-y-1.5 text-xs font-medium">
                 <a
                   href="/"
                   onClick={(e) => {
                     e.preventDefault();
                     navigate('/');
                   }}
-                  className="hover:text-cyan-400 transition"
+                  className="hover:text-cyan-400 whitespace-nowrap transition"
                 >
-                  / ({dict.nav.landing})
+                  {dict.nav.landing}
                 </a>
                 <a
                   href="/demo"
@@ -917,9 +854,9 @@ export function App() {
                     e.preventDefault();
                     navigate('/demo');
                   }}
-                  className="hover:text-cyan-400 transition"
+                  className="hover:text-cyan-400 whitespace-nowrap transition"
                 >
-                  /demo
+                  Demo
                 </a>
                 <a
                   href="/documentation"
@@ -927,9 +864,10 @@ export function App() {
                     e.preventDefault();
                     navigate('/documentation');
                   }}
-                  className="hover:text-cyan-400 transition"
+                  aria-label={dict.nav.documentation}
+                  className="hover:text-cyan-400 whitespace-nowrap transition"
                 >
-                  /documentation
+                  {shortLabels.docs}
                 </a>
                 <a
                   href="/configurator"
@@ -937,9 +875,10 @@ export function App() {
                     e.preventDefault();
                     navigate('/configurator');
                   }}
-                  className="hover:text-cyan-400 transition"
+                  aria-label={dict.nav.configurator}
+                  className="hover:text-cyan-400 whitespace-nowrap transition"
                 >
-                  /configurator
+                  {shortLabels.config}
                 </a>
                 <a
                   href="https://www.npmjs.com/package/filemangl"

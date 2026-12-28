@@ -2,25 +2,28 @@ import React from 'react'; // JSX için
 import { describe, it, expect } from 'vitest';
 import { render, screen, fireEvent, within } from '@testing-library/react';
 import { DocumentationPortal } from '../components/docs/DocumentationPortal';
-import tr from '../core/i18n/locales/tr.json';
+import tr from '../core/i18n/locales/tr.json'; 
 describe('DocumentationPortal davranışı', () => {
-  it('açılır listeden bölüm seçilince o bölüm gösterilir', () => {
+  it('kenar çubuğundan kategori ve kısa isimle bölüm seçilir, ham routeSlug gösterilmez', () => {
     render(<DocumentationPortal />);
-    fireEvent.change(screen.getByRole('combobox'), {
-      target: { value: 'laravel_backend' },
-    });
+    const menu = within(screen.getByRole('complementary'));
+    expect(menu.getByText('Başlangıç')).toBeInTheDocument();
+    expect(menu.getByText('Backend')).toBeInTheDocument();
+    expect(menu.getByText('Mimari')).toBeInTheDocument();
+    expect(menu.queryByText(/\/documentation\//)).toBeNull();
+    expect(menu.queryByRole('combobox')).toBeNull();
+    fireEvent.click(menu.getByRole('button', { name: /Laravel/i }));
     expect(screen.getByText(tr.docs.laravel_backend.subtitle)).toBeInTheDocument();
   });
 
   it('arama sol menüdeki bölümleri süzer', () => {
     render(<DocumentationPortal />);
-    fireEvent.change(screen.getByPlaceholderText(/konu ara/), {
+    fireEvent.change(screen.getByPlaceholderText(/konu ara/i), {
       target: { value: 'sanctum' },
     });
     const menu = within(screen.getByRole('complementary'));
-    const onlyDiv = { selector: 'div' };
-    expect(menu.getByText(tr.docs.laravel_backend.title, onlyDiv)).toBeInTheDocument();
-    expect(menu.queryByText(tr.docs.quickstart.title, onlyDiv)).toBeNull();
+    expect(menu.getByRole('button', { name: /Laravel/i })).toBeInTheDocument();
+    expect(menu.queryByRole('button', { name: /Kurulum/i })).toBeNull();
   });
 
   it('kenar çubuğu gizlenip tekrar gösterilir', () => {
@@ -37,32 +40,18 @@ describe('DocumentationPortal davranışı', () => {
     expect(screen.getByText(tr.docs.connector_spec.subtitle)).toBeInTheDocument();
   });
 
-  it('kaydedilmiş kenar çubuğu genişliğini kullanır', () => {
+  it('kaydedilmiş kenar çubuğu genişliğini uygular ve alt genişlik metnini göstermez', () => {
     localStorage.setItem('filemangl_docs_sidebar_width', '400');
     render(<DocumentationPortal />);
-    expect(screen.getByText(/Genişlik: 400px/)).toBeInTheDocument();
+    const sidebar = screen.getByRole('complementary');
+    expect(sidebar.getAttribute('style') || '').toContain('400px');
+    expect(screen.queryByText(/Genişlik:/)).toBeNull();
   });
-
-  it('bölüm seçici etiketiyle bağlıdır', () => {
-    render(<DocumentationPortal />);
-    expect(screen.getByLabelText(/Hızlı Bölüm Seçici/)).toBe(screen.getByRole('combobox'));
-  });
-
-  it('"Aramayı temizle" düğmesi arama kutusunu boşaltır', () => {
-    render(<DocumentationPortal />);
-    const input = screen.getByPlaceholderText(/konu ara/);
-    fireEvent.change(input, { target: { value: 'sanctum' } });
-    fireEvent.click(screen.getByRole('button', { name: 'Aramayı temizle' }));
-    expect(input).toHaveValue('');
-  });
-
   it('menü gizlenip gösterilince arama yazısı korunur', () => {
     render(<DocumentationPortal />);
-    fireEvent.change(screen.getByPlaceholderText(/konu ara/), {
-      target: { value: 'sanctum' },
-    });
+    fireEvent.change(screen.getByPlaceholderText(/konu ara/i), { target: { value: 'sanctum' } });
     fireEvent.click(screen.getByTitle('Kenar çubuğunu gizle'));
     fireEvent.click(screen.getByText('Menüyü Göster'));
-    expect(screen.getByPlaceholderText(/konu ara/)).toHaveValue('sanctum');
+    expect(screen.getByPlaceholderText(/konu ara/i)).toHaveValue('sanctum');
   });
 });

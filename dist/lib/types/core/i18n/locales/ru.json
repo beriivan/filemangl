@@ -5,7 +5,7 @@
     "flag": "🇷🇺"
   },
   "nav": {
-    "subtitle": "Корпоративный файловый менеджер React • Гибридный ACL/POSIX • VFS и серверный коннектор",
+    "subtitle": "WebGL2 React Файловый менеджер • ACL/POSIX • VFS & REST",
     "landing": "Главная",
     "liveDemo": "Демо",
     "documentation": "Документация",
@@ -15,27 +15,27 @@
     "lightMode": "Светлая тема"
   },
   "hero": {
-    "badge": "ИНТЕРФЕЙС WINDOWS 11 • WEBGL GPU УСКОРЕНИЕ • ДВИЖОК ПРАВ NTFS ACL + POSIX",
+    "badge": "WINDOWS 11 UX • WEBGL2 GPU • ACL + POSIX",
     "titlePrefix": "Управляйте выделенным дисковым пространством с",
     "titleHighlight": "WebGL-ускоренным и SOLID",
     "titleSuffix": "файловым менеджером React.",
-    "description": "Превосходя классические архитектуры elFinder, FileManGL объединяет представления Проводника Windows 11, множественное выделение рамкой (Marquee), разрешение конфликтов при копировании/перемещении, 9-уровневый движок прав папок и файлов ACL + POSIX (0755), дисковые квоты папок, 60 FPS WebGL-сцену и драйверы VFS + Laravel / Node.js.",
-    "openDemoBtn": "Открыть демо (/demo)",
+    "description": "FileManGL объединяет виды Проводника Windows 11, рамку выделения, разрешение конфликтов, права ACL + POSIX (0755), квоты папок и 60 FPS WebGL2-сцену с драйверами VFS, Laravel и Node.js.",
+    "openDemoBtn": "Открыть демо",
     "webglSceneBtn": "Сцена WebGL 60FPS",
     "diskMapBtn": "3D Карта диска",
-    "docsBtn": "Документация (/documentation)",
+    "docsBtn": "Документация",
     "card1Title": "25 000+ файлов и WebGL2",
-    "card1Desc": "Тестируйте десятки тысяч файлов без задержек благодаря виртуализированному DOM и WebGL 60 FPS.",
+    "card1Desc": "Плавная работа с десятками тысяч файлов через Virtual DOM и WebGL2.",
     "card2Title": "NTFS ACL + POSIX + Квоты",
-    "card2Desc": "Правила Allow и Explicit Deny для ролей/пользователей, наследование прав, блокировка и МБ-квоты папок.",
+    "card2Desc": "Правила Allow/Deny, наследование, блокировки и квоты папок в МБ.",
     "card3Title": "VFS + Laravel и Node.js",
-    "card3Desc": "Работает автономно в браузере (VFS) или управляет физическими дисками серверов Laravel и Node.js.",
+    "card3Desc": "Автономный VFS в браузере или REST-коннектор для Laravel и Node.js.",
     "card4Title": "100% SOLID Конфигуратор",
-    "card4Desc": "Настраивайте панели инструментов, права доступа, языки и драйверы хранения через единый контракт конфигурации.",
-    "livePreviewHint": "Интерактивное превью: перейдите на /demo для полноэкранного режима или /documentation для интеграции с сервером.",
+    "card4Desc": "Панели, правила и драйверы задаются единым контрактом конфигурации.",
+    "livePreviewHint": "Откройте Демо для полного рабочего окна или Документацию для руководств по API.",
     "comparisonTitle": "Архитектурное сравнение: elFinder vs. Стандартный React FM vs. FileManGL",
-    "comparisonSubtitle": "Почему FileManGL обеспечивает превосходную архитектуру для управления корпоративными дисками и высокоскоростного рендеринга:",
-    "inspectDocsBtn": "Изучить документацию (/documentation)"
+    "comparisonSubtitle": "Ключевые архитектурные преимущества для корпоративных дисков:",
+    "inspectDocsBtn": "Изучить документацию"
   },
   "explorer": {
     "stressTest": "Стресс-тест:",
@@ -143,5 +143,15 @@
     "mountLabel": "Точка монтирования диска",
     "blockedExtLabel": "Заблокированные расширения",
     "languageLabel": "Язык интерфейса (i18n Locale)"
+  },
+    "docs": {
+    "quickstart": { "title": "Установка и Props", "subtitle": "<FileManGL /> props, 34 опции конфигурации, тема и загрузка", "badge": "Props & API" },
+    "connector_spec": { "title": "Протокол коннектора", "subtitle": "Схема команд JSON/Multipart и архитектура RestConnectorDriver", "badge": "JSON Spec" },
+    "laravel_backend": { "title": "Laravel 10/11 Backend", "subtitle": "Маршруты PHP 8.3 Sanctum, защита песочницы и сервис квот", "badge": "PHP 8.3" },
+    "nodejs_backend": { "title": "Node.js / Express Backend", "subtitle": "TypeScript sandbox guard, POSIX chmod и мультиарендные диски", "badge": "Node 20+" },
+    "permission_engine": { "title": "Гибридный движок ACL + POSIX", "subtitle": "5-уровневый NTFS ACL, POSIX 0755, блокировки и квоты МБ", "badge": "Zero-Trust" },
+    "solid_architecture": { "title": "Архитектура SOLID и WebGL", "subtitle": "Примеры SRP–DIP, драйвер S3 и конвейер шейдеров GLSL", "badge": "SOLID + GPU" },
+    "i18n_localization": { "title": "Локализация (i18n)", "subtitle": "Словари TR, EN, DE, RU в JSON и хук useI18n", "badge": "i18n JSON" },
+    "testing_automation": { "title": "Автотесты UX/UI", "subtitle": "Модульные, интеграционные, многовкладочные и WebGL2-тесты Vitest", "badge": "26+ Tests" }
   }
 }

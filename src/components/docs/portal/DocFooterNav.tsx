@@ -1,10 +1,12 @@
 import React from 'react';
-import type { DocSectionId, IDocModuleDefinition } from '../contracts/docTypes';
 import { useI18n } from '../../../core/i18n/I18nProvider';
+import type { DocSectionId } from '../contracts/docTypes';
+import type { DocModuleRegistryEntry } from '../registry/docModuleRegistry';
+import { getPortalCopy } from './portalCopy';
 
 interface DocFooterNavProps {
-  prevModule: IDocModuleDefinition | null;
-  nextModule: IDocModuleDefinition | null;
+  prevModule: DocModuleRegistryEntry | null;
+  nextModule: DocModuleRegistryEntry | null;
   onSelectModule: (id: DocSectionId) => void;
 }
 
@@ -13,22 +15,25 @@ export const DocFooterNav: React.FC<DocFooterNavProps> = ({
   nextModule,
   onSelectModule,
 }) => {
-  const { t } = useI18n();
+  const { locale } = useI18n();
+  const copy = getPortalCopy(locale);
 
   return (
-    <div className="pt-5 border-t border-slate-800/80 flex flex-col sm:flex-row items-stretch sm:items-center justify-between gap-3 mt-auto">
+    <footer className="pt-6 mt-2 border-t border-slate-800/80 flex flex-col sm:flex-row items-stretch sm:items-center justify-between gap-3">
       {prevModule ? (
         <button
           type="button"
           onClick={() => onSelectModule(prevModule.id)}
-          className="px-4 py-2.5 rounded-xl bg-slate-900 hover:bg-slate-800 border border-slate-800 text-xs text-slate-200 flex items-center gap-2 transition"
+          className="px-4 py-3 rounded-xl bg-slate-900 hover:bg-slate-800 border border-slate-800 text-xs text-slate-200 flex items-center gap-2.5 transition-colors"
         >
-          <span className="material-symbols-outlined shrink-0" style={{ fontSize: '16px' }}>
+          <span className="material-symbols-outlined text-[16px] shrink-0" aria-hidden="true">
             arrow_back
           </span>
           <div className="text-left min-w-0">
-            <div className="text-[10px] text-slate-400">{t('docs.portal.previousSection')}</div>
-            <div className="font-semibold text-white">{t(prevModule.titleKey)}</div>
+            <div className="text-[10px] text-slate-400">{copy.prevChapter}</div>
+            <div className="font-semibold text-white">
+              {prevModule.shortLabels[locale] || prevModule.shortLabels.en}
+            </div>
           </div>
         </button>
       ) : (
@@ -39,17 +44,19 @@ export const DocFooterNav: React.FC<DocFooterNavProps> = ({
         <button
           type="button"
           onClick={() => onSelectModule(nextModule.id)}
-          className="px-4 py-2.5 rounded-xl bg-slate-900 hover:bg-slate-800 border border-slate-800 text-xs text-slate-200 flex items-center justify-between sm:justify-end gap-2 transition sm:ml-auto"
+          className="px-4 py-3 rounded-xl bg-slate-900 hover:bg-slate-800 border border-slate-800 text-xs text-slate-200 flex items-center justify-between sm:justify-end gap-2.5 transition-colors sm:ml-auto"
         >
           <div className="text-left sm:text-right min-w-0">
-            <div className="text-[10px] text-slate-400">{t('docs.portal.nextSection')}</div>
-            <div className="font-semibold text-white">{t(nextModule.titleKey)}</div>
+            <div className="text-[10px] text-slate-400">{copy.nextChapter}</div>
+            <div className="font-semibold text-white">
+              {nextModule.shortLabels[locale] || nextModule.shortLabels.en}
+            </div>
           </div>
-          <span className="material-symbols-outlined shrink-0" style={{ fontSize: '16px' }}>
+          <span className="material-symbols-outlined text-[16px] shrink-0" aria-hidden="true">
             arrow_forward
           </span>
         </button>
       )}
-    </div>
+    </footer>
   );
 };
