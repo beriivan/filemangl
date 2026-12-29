@@ -160,6 +160,12 @@
       "title": "Installation & Props",
       "subtitle": "<FileManGL /> Props, 34 Config-Optionen, Theme/Radius und Upload-Regeln",
       "badge": "Props & API",
+      "theme": {
+        "heading": "1.4 Theme-Vererbung (SheetGL × FileManGL), Eckenradius und Schriftskalierung",
+        "intro": "Wenn **FileManGL** und **SheetGL** im selben Designsystem (z. B. **UXI**) verwendet werden, übernehmen sie mit `inheritHostTheme: true` automatisch die Farbe `--uxu-primary`, den Eckenradius `--uxu-radius-*` und die Schriftskalierung `--uxu-font-scale` des übergeordneten Themes. Sie können die Werte auch direkt über `config` oder mit CSS-Variablen anpassen:",
+        "codeTitle": "1.4 Konfiguration von Theme, Eckenradius ('sharp' | 'squircle' | 'pill' | px) und Schriftskalierung",
+        "codeDescription": "Ein Einrichtungsbeispiel mit derselben Schriftgröße (13.5px), demselben Eckenradius und derselben Akzentfarbe wie SheetGL."
+      },
       "presets": {
         "heading": "1.6 Vorgefertigte Konfigurationsprofile (CONFIG_PRESETS)",
         "codeTitle": "Modus mit fertigen Profilen in einer Zeile wechseln",

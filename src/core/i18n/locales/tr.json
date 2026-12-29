@@ -160,6 +160,12 @@
       "title": "Kurulum & Props Referansı",
       "subtitle": "<FileManGL /> props, 34 config ayarı, tema/radius ve yükleme seçenekleri",
       "badge": "Props & API",
+      "theme": {
+        "heading": "1.4 Tema Kalıtsallığı (SheetGL × FileManGL), Border Radius ve Font Ölçeği Ayarlama",
+        "intro": "**FileManGL** ve **SheetGL** aynı tasarım sisteminde (ör. **UXI**) kullanıldığında `inheritHostTheme: true` sayesinde üst temanın `--uxu-primary` rengini, `--uxu-radius-*` köşe yuvarlaklığını ve `--uxu-font-scale` yazı ölçeğini otomatik olarak miras alır. Ayrıca doğrudan `config` üzerinden veya CSS değişkenleriyle de özelleştirilebilir:",
+        "codeTitle": "1.4 Tema, Border Radius ('sharp' | 'squircle' | 'pill' | px) ve Font Ölçeği Konfigürasyonu",
+        "codeDescription": "SheetGL ile birebir aynı font boyutu (13.5px), köşe yarıçapı ve vurgu rengini paylaşan kurulum örneği."
+      },
       "presets": {
         "heading": "1.6 Hazır Konfigürasyon Profilleri (CONFIG_PRESETS)",
         "codeTitle": "Hazır Profillerle Tek Satırda Mod Değiştirme",
