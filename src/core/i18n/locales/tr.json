@@ -159,7 +159,12 @@
     "quickstart": {
       "title": "Kurulum & Props Referansı",
       "subtitle": "<FileManGL /> props, 34 config ayarı, tema/radius ve yükleme seçenekleri",
-      "badge": "Props & API"
+      "badge": "Props & API",
+      "presets": {
+        "heading": "1.6 Hazır Konfigürasyon Profilleri (CONFIG_PRESETS)",
+        "codeTitle": "Hazır Profillerle Tek Satırda Mod Değiştirme",
+        "codeDescription": "CONFIG_PRESETS içindeki 4 kurumsal profili doğrudan config state'inize uygulayabilirsiniz."
+      }
     },
     "connector_spec": {
       "title": "Universal Connector Protokolü",

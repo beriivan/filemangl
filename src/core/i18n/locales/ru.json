@@ -156,7 +156,16 @@
       "nextChapter": "Следующий раздел",
       "resizeHint": "Потяните для изменения ширины (Двойной клик: сброс)"
     },
-    "quickstart": { "title": "Установка и Props", "subtitle": "<FileManGL /> props, 34 опции конфигурации, тема и загрузка", "badge": "Props & API" },
+    "quickstart": {
+      "title": "Установка и Props",
+      "subtitle": "<FileManGL /> props, 34 опции конфигурации, тема и загрузка",
+      "badge": "Props & API",
+      "presets": {
+        "heading": "1.6 Готовые профили конфигурации (CONFIG_PRESETS)",
+        "codeTitle": "Смена режима одной строкой с готовыми профилями",
+        "codeDescription": "Вы можете применить 4 корпоративных профиля из CONFIG_PRESETS напрямую к вашему состоянию config."
+      }
+    },
     "connector_spec": { "title": "Протокол коннектора", "subtitle": "Схема команд JSON/Multipart и архитектура RestConnectorDriver", "badge": "JSON Spec" },
     "laravel_backend": { "title": "Laravel 10/11 Backend", "subtitle": "Маршруты PHP 8.3 Sanctum, защита песочницы и сервис квот", "badge": "PHP 8.3" },
     "nodejs_backend": { "title": "Node.js / Express Backend", "subtitle": "TypeScript sandbox guard, POSIX chmod и мультиарендные диски", "badge": "Node 20+" },

@@ -159,7 +159,12 @@
     "quickstart": {
       "title": "Installation & Props",
       "subtitle": "<FileManGL /> props, 34 config options, theme/radius, and upload settings",
-      "badge": "Props & API"
+      "badge": "Props & API",
+      "presets": {
+        "heading": "1.6 Ready-Made Configuration Profiles (CONFIG_PRESETS)",
+        "codeTitle": "Switch Modes in One Line with Ready-Made Profiles",
+        "codeDescription": "You can apply the 4 enterprise profiles in CONFIG_PRESETS directly to your config state."
+      }
     },
     "connector_spec": {
       "title": "Universal Connector Protocol",

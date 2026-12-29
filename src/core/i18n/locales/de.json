@@ -156,7 +156,16 @@
       "nextChapter": "Nächstes Kapitel",
       "resizeHint": "Ziehen zum Anpassen (Doppelklick: Zurücksetzen)"
     },
-    "quickstart": { "title": "Installation & Props", "subtitle": "<FileManGL /> Props, 34 Config-Optionen, Theme/Radius und Upload-Regeln", "badge": "Props & API" },
+    "quickstart": {
+      "title": "Installation & Props",
+      "subtitle": "<FileManGL /> Props, 34 Config-Optionen, Theme/Radius und Upload-Regeln",
+      "badge": "Props & API",
+      "presets": {
+        "heading": "1.6 Vorgefertigte Konfigurationsprofile (CONFIG_PRESETS)",
+        "codeTitle": "Modus mit fertigen Profilen in einer Zeile wechseln",
+        "codeDescription": "Sie können die 4 Enterprise-Profile aus CONFIG_PRESETS direkt auf Ihren config-State anwenden."
+      }
+    },
     "connector_spec": { "title": "Universelles Connector-Protokoll", "subtitle": "JSON/Multipart-Befehlsschema und RestConnectorDriver-Architektur", "badge": "JSON Spec" },
     "laravel_backend": { "title": "Laravel 10/11 Backend", "subtitle": "PHP 8.3 Sanctum-Routen, Sandbox-Schutz und Quota-Service", "badge": "PHP 8.3" },
     "nodejs_backend": { "title": "Node.js / Express Backend", "subtitle": "TypeScript Sandbox Guard, POSIX chmod und Mandanten-Disks", "badge": "Node 20+" },
