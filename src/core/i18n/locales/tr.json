@@ -236,6 +236,24 @@
         "enableAuditLog": "Gerçekleştirilen veya engellenen her dosya işlemini zaman damgası, kullanıcı kimliği ve izin sonucuyla canlı Denetim İzi (Audit Trail) listesine kaydeder.",
         "activeUserId": "İzin değerlendirmesinde kullanılacak aktif oturum kullanıcısının kimliği ('usr_admin' | 'usr_editor' | 'usr_auditor' | 'usr_guest')."
       },
+      "codeNotes": {
+        "installPackage": "Mevcut React 18 / 19 projenize FileManGL paketini kurun",
+        "addWorkspace": "Hazır <FileManGLWorkspace /> bileşenini projenize otomatik ekleyin (NPX / NPMX CLI)",
+        "createProject": "Sıfırdan Vite + React + TypeScript + FileManGL başlangıç projesi oluşturun",
+        "checkEnvironment": "Ortam uyumluluğunu (Node, React, WebGL2) denetleyin veya canlı demoyu açın",
+        "themeTitle": "Tema & Renk Kalıtsallığı",
+        "inheritTheme": "Üst temadan (--uxu-primary, --uxu-radius-*) otomatik miras alır",
+        "accentColor": "Veya özel vurgu rengi",
+        "radiusTitle": "Köşe Geometrisi (Border Radius)",
+        "radiusPresets": "Ön ayarlar: 'sharp' (4px) | 'squircle' (12px) | 'pill' (18px) veya piksel sayısı (ör. 14)",
+        "fontTitle": "SheetGL Standart Yazı Ölçeği (%85 - %125)",
+        "fontScale": "100 = 13.5px birincil metin, 12.5px üstbilgi (SheetGL standardı)",
+        "viewTitle": "Başlangıç Görünüm Modu & Paneller",
+        "windowsExplorer": "Windows 11 Standart Gezgin",
+        "dualPane": "Total Commander Çift Panel (Dual-Pane) Modu",
+        "spatialWorkstation": "WebGL2 3D Uzamsal İş İstasyonu",
+        "lockedVault": "Zero-Trust Kilitli Kasa (Misafir / Salt-Okunur Denetim Modu)"
+      },
       "theme": {
         "heading": "1.4 Tema Kalıtsallığı (SheetGL × FileManGL), Border Radius ve Font Ölçeği Ayarlama",
         "intro": "**FileManGL** ve **SheetGL** aynı tasarım sisteminde (ör. **UXI**) kullanıldığında `inheritHostTheme: true` sayesinde üst temanın `--uxu-primary` rengini, `--uxu-radius-*` köşe yuvarlaklığını ve `--uxu-font-scale` yazı ölçeğini otomatik olarak miras alır. Ayrıca doğrudan `config` üzerinden veya CSS değişkenleriyle de özelleştirilebilir:",

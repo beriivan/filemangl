@@ -1,7 +1,7 @@
 import React from 'react';
 import { HighlightedCodeBlock } from '../../ui/HighlightedCodeBlock';
 import { useI18n } from '../../../../core/i18n/I18nProvider';
-import { PRESETS_CODE } from './quickStartCodeSamples';
+import { getPresetsCode } from './quickStartCodeSamples';
 
 export const PresetsSection: React.FC = () => {
   const { t } = useI18n();
@@ -20,7 +20,7 @@ export const PresetsSection: React.FC = () => {
         language="tsx"
         solidPrinciple="DIP"
         description={t('docs.quickstart.presets.codeDescription')}
-        code={PRESETS_CODE}
+        code={getPresetsCode(t)}
       />
     </div>
   );

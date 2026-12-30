@@ -236,6 +236,24 @@
         "enableAuditLog": "Records every completed or blocked file operation in the live Audit Trail list with its timestamp, user ID and permission result.",
         "activeUserId": "ID of the active session user used for permission checks ('usr_admin' | 'usr_editor' | 'usr_auditor' | 'usr_guest')."
       },
+      "codeNotes": {
+        "installPackage": "Install the FileManGL package in your existing React 18 / 19 project",
+        "addWorkspace": "Add the ready-made <FileManGLWorkspace /> component to your project automatically (NPX / NPMX CLI)",
+        "createProject": "Create a Vite + React + TypeScript + FileManGL starter project from scratch",
+        "checkEnvironment": "Check environment compatibility (Node, React, WebGL2) or open the live demo",
+        "themeTitle": "Theme & Color Inheritance",
+        "inheritTheme": "Inherits automatically from the host theme (--uxu-primary, --uxu-radius-*)",
+        "accentColor": "Or a custom accent color",
+        "radiusTitle": "Corner Geometry (Border Radius)",
+        "radiusPresets": "Presets: 'sharp' (4px) | 'squircle' (12px) | 'pill' (18px) or a pixel value (e.g. 14)",
+        "fontTitle": "SheetGL Standard Font Scale (85% - 125%)",
+        "fontScale": "100 = 13.5px primary text, 12.5px header (SheetGL standard)",
+        "viewTitle": "Initial View Mode & Panels",
+        "windowsExplorer": "Windows 11 Standard Explorer",
+        "dualPane": "Total Commander Dual-Pane Mode",
+        "spatialWorkstation": "WebGL2 3D Spatial Workstation",
+        "lockedVault": "Zero-Trust Locked Vault (Guest / Read-Only Audit Mode)"
+      },
       "theme": {
         "heading": "1.4 Theme Inheritance (SheetGL × FileManGL), Border Radius and Font Scale",
         "intro": "When **FileManGL** and **SheetGL** are used in the same design system (e.g. **UXI**), `inheritHostTheme: true` lets them inherit the host theme's `--uxu-primary` color, `--uxu-radius-*` corner radius and `--uxu-font-scale` font scale automatically. You can also customize them directly through `config` or with CSS variables:",

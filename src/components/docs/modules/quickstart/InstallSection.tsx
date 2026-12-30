@@ -1,7 +1,7 @@
 import React from 'react';
 import { useI18n } from '../../../../core/i18n/I18nProvider';
 import { HighlightedCodeBlock } from '../../ui/HighlightedCodeBlock';
-import { INSTALL_CODE } from './quickStartCodeSamples';
+import { getInstallCode } from './quickStartCodeSamples';
 import { RichText } from '../../ui/RichText';
 
 export const InstallSection: React.FC = () => {
@@ -27,7 +27,7 @@ export const InstallSection: React.FC = () => {
         language="bash"
         solidPrinciple="SRP"
         description={t('docs.quickstart.install.codeDescription')}
-        code={INSTALL_CODE}
+        code={getInstallCode(t)}
       />
     </>
   );

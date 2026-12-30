@@ -236,6 +236,24 @@
         "enableAuditLog": "Записывает каждую выполненную или заблокированную операцию с файлами в журнал аудита (Audit Trail) в реальном времени с отметкой времени, идентификатором пользователя и результатом проверки прав.",
         "activeUserId": "Идентификатор пользователя активной сессии, который используется при проверке прав ('usr_admin' | 'usr_editor' | 'usr_auditor' | 'usr_guest')."
       },
+      "codeNotes": {
+        "installPackage": "Установите пакет FileManGL в существующий проект React 18 / 19",
+        "addWorkspace": "Автоматически добавьте готовый компонент <FileManGLWorkspace /> в проект (NPX / NPMX CLI)",
+        "createProject": "Создайте с нуля стартовый проект Vite + React + TypeScript + FileManGL",
+        "checkEnvironment": "Проверьте совместимость среды (Node, React, WebGL2) или откройте живую демонстрацию",
+        "themeTitle": "Наследование темы и цвета",
+        "inheritTheme": "Автоматически наследуется от родительской темы (--uxu-primary, --uxu-radius-*)",
+        "accentColor": "Или собственный акцентный цвет",
+        "radiusTitle": "Геометрия углов (Border Radius)",
+        "radiusPresets": "Готовые значения: 'sharp' (4px) | 'squircle' (12px) | 'pill' (18px) или число пикселей (например, 14)",
+        "fontTitle": "Стандартный масштаб шрифта SheetGL (85% - 125%)",
+        "fontScale": "100 = 13.5px основной текст, 12.5px заголовок (стандарт SheetGL)",
+        "viewTitle": "Начальный режим отображения и панели",
+        "windowsExplorer": "Стандартный проводник Windows 11",
+        "dualPane": "Двухпанельный режим (Dual-Pane) в стиле Total Commander",
+        "spatialWorkstation": "Пространственная рабочая станция WebGL2 3D",
+        "lockedVault": "Закрытое хранилище Zero-Trust (гостевой режим / аудит только для чтения)"
+      },
       "theme": {
         "heading": "1.4 Наследование темы (SheetGL × FileManGL), радиус углов и масштаб шрифта",
         "intro": "Когда **FileManGL** и **SheetGL** используются в одной дизайн-системе (например, **UXI**), параметр `inheritHostTheme: true` позволяет автоматически наследовать от родительской темы цвет `--uxu-primary`, радиус углов `--uxu-radius-*` и масштаб шрифта `--uxu-font-scale`. Эти значения также можно настроить напрямую через `config` или с помощью CSS-переменных:",

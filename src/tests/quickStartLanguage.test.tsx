@@ -1,7 +1,7 @@
 import React from 'react';
 import { describe, expect, it, vi } from 'vitest';
-
-import { fireEvent, render, screen } from '@testing-library/react';import { ComponentPropsSection } from '../components/docs/modules/quickstart/ComponentPropsSection';
+import { fireEvent, render, screen } from '@testing-library/react';
+import { ComponentPropsSection } from '../components/docs/modules/quickstart/ComponentPropsSection';
 import { InstallSection } from '../components/docs/modules/quickstart/InstallSection';
 import { PresetsSection } from '../components/docs/modules/quickstart/PresetsSection';
 import { DICTIONARIES, I18nProvider } from '../core/i18n/I18nProvider';
@@ -94,5 +94,20 @@ describe('QuickStart bölümlerinin dili', () => {
     fireEvent.change(searchBox, { target: { value: configDescriptions.showHiddenFiles } });
     expect(container.querySelectorAll('tbody tr')).toHaveLength(1);
     expect(screen.getByText('showHiddenFiles')).toBeInTheDocument();
+  });
+  
+  it.each(LOCALES)('%s dilinde örnek kodların notları sözlükten gelir', (locale) => {
+    const { container } = renderIn(
+      locale,
+      <>
+        <InstallSection />
+        <ThemeSection />
+        <PresetsSection />
+      </>
+    );
+
+    Object.values(DICTIONARIES[locale].docs.quickstart.codeNotes).forEach((text) => {
+      expect(container).toHaveTextContent(text);
+    });
   });
 });

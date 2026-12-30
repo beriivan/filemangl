@@ -1,7 +1,7 @@
 import React from 'react';
 import { useI18n } from '../../../../core/i18n/I18nProvider';
 import { HighlightedCodeBlock } from '../../ui/HighlightedCodeBlock';
-import { THEME_CONFIG_CODE } from './quickStartCodeSamples';
+import { getThemeConfigCode } from './quickStartCodeSamples';
 import { RichText } from '../../ui/RichText';
 
 export const ThemeSection: React.FC = () => {
@@ -25,7 +25,7 @@ export const ThemeSection: React.FC = () => {
         solidPrinciple="OCP"
         description={t('docs.quickstart.theme.codeDescription')}
         language="tsx"
-        code={THEME_CONFIG_CODE}
+        code={getThemeConfigCode(t)}
       />
     </div>
   );

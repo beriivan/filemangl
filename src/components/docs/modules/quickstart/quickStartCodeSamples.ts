@@ -1,20 +1,22 @@
-export const INSTALL_CODE = `# 1. Mevcut React 18 / 19 projenize FileManGL paketini kurun
+type Translate = (path: string) => string;
+
+export const getInstallCode = (t: Translate) => `# 1. ${t('docs.quickstart.codeNotes.installPackage')}
 npm install filemangl
 pnpm add filemangl
 yarn add filemangl
 bun add filemangl
 
-# 2. Hazır <FileManGLWorkspace /> bileşenini projenize otomatik ekleyin (NPX / NPMX CLI)
+# 2. ${t('docs.quickstart.codeNotes.addWorkspace')}
 npx filemangl init --dir src/components --lang tr
 
-# 3. Sıfırdan Vite + React + TypeScript + FileManGL başlangıç projesi oluşturun
+# 3. ${t('docs.quickstart.codeNotes.createProject')}
 npx filemangl create my-cloud-drive
 
-# 4. Ortam uyumluluğunu (Node, React, WebGL2) denetleyin veya canlı demoyu açın
+# 4. ${t('docs.quickstart.codeNotes.checkEnvironment')}
 npx filemangl doctor
 npx filemangl demo`;
 
-export const THEME_CONFIG_CODE = `import React, { useState } from 'react';
+export const getThemeConfigCode = (t: Translate) => `import React, { useState } from 'react';
 import {
   FileManGL,
   DEFAULT_FILE_MANAGER_CONFIG,
@@ -26,19 +28,19 @@ import 'filemangl/style.css';
 export function CustomThemedExplorer() {
   const [config, setConfig] = useState<IFileManagerConfig>({
     ...DEFAULT_FILE_MANAGER_CONFIG,
-    // 1. Tema & Renk Kalıtsallığı
+    // 1. ${t('docs.quickstart.codeNotes.themeTitle')}
     theme: 'dark',                 // 'dark' | 'light'
-    inheritHostTheme: true,        // Üst temadan (--uxu-primary, --uxu-radius-*) otomatik miras alır
-    accentColor: '#10b981',        // Veya özel vurgu rengi: '#2997ff' | '#10b981' | '#8b5cf6' | '#f59e0b'
+    inheritHostTheme: true,        // ${t('docs.quickstart.codeNotes.inheritTheme')}
+    accentColor: '#10b981',        // ${t('docs.quickstart.codeNotes.accentColor')}: '#2997ff' | '#10b981' | '#8b5cf6' | '#f59e0b'
 
-    // 2. Köşe Geometrisi (Border Radius)
-    // Ön ayarlar: 'sharp' (4px) | 'squircle' (12px) | 'pill' (18px) veya piksel sayısı (ör. 14)
+    // 2. ${t('docs.quickstart.codeNotes.radiusTitle')}
+    // ${t('docs.quickstart.codeNotes.radiusPresets')}
     borderRadius: 'squircle',
 
-    // 3. SheetGL Standart Yazı Ölçeği (%85 - %125)
-    fontScale: 100,                // 100 = 13.5px birincil metin, 12.5px üstbilgi (SheetGL standardı)
+    // 3. ${t('docs.quickstart.codeNotes.fontTitle')}
+    fontScale: 100,                // ${t('docs.quickstart.codeNotes.fontScale')}
 
-    // 4. Başlangıç Görünüm Modu & Paneller
+    // 4. ${t('docs.quickstart.codeNotes.viewTitle')}
     defaultViewMode: 'large_icons', // 'details' | 'large_icons' | 'webgl_spatial' | 'webgl_diskmap' ...
     enableRibbonToolbar: true,
     enableDualPane: false,
@@ -59,16 +61,16 @@ export function CustomThemedExplorer() {
   );
 }`;
 
-export const PRESETS_CODE = `import { DEFAULT_FILE_MANAGER_CONFIG, CONFIG_PRESETS } from 'filemangl';
+export const getPresetsCode = (t: Translate) => `import { DEFAULT_FILE_MANAGER_CONFIG, CONFIG_PRESETS } from 'filemangl';
 
-// 1. Windows 11 Standart Gezgin
+// 1. ${t('docs.quickstart.codeNotes.windowsExplorer')}
 const win11Config = { ...DEFAULT_FILE_MANAGER_CONFIG, ...CONFIG_PRESETS.win11_default.patch };
 
-// 2. Total Commander Çift Panel (Dual-Pane) Modu
+// 2. ${t('docs.quickstart.codeNotes.dualPane')}
 const dualPaneConfig = { ...DEFAULT_FILE_MANAGER_CONFIG, ...CONFIG_PRESETS.total_commander.patch };
 
-// 3. WebGL2 3D Uzamsal İş İstasyonu
+// 3. ${t('docs.quickstart.codeNotes.spatialWorkstation')}
 const webglConfig = { ...DEFAULT_FILE_MANAGER_CONFIG, ...CONFIG_PRESETS.webgl_workstation.patch };
 
-// 4. Zero-Trust Kilitli Kasa (Misafir / Salt-Okunur Denetim Modu)
+// 4. ${t('docs.quickstart.codeNotes.lockedVault')}
 const vaultConfig = { ...DEFAULT_FILE_MANAGER_CONFIG, ...CONFIG_PRESETS.zero_trust_vault.patch };`;

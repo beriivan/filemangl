@@ -236,6 +236,24 @@
         "enableAuditLog": "Zeichnet jede ausgeführte oder blockierte Dateioperation mit Zeitstempel, Benutzer-ID und Berechtigungsergebnis in der Live-Liste des Audit-Protokolls (Audit Trail) auf.",
         "activeUserId": "ID des aktiven Sitzungsbenutzers, die für die Berechtigungsprüfung verwendet wird ('usr_admin' | 'usr_editor' | 'usr_auditor' | 'usr_guest')."
       },
+      "codeNotes": {
+        "installPackage": "Installieren Sie das FileManGL-Paket in Ihrem bestehenden React-18-/19-Projekt",
+        "addWorkspace": "Fügen Sie die fertige Komponente <FileManGLWorkspace /> automatisch zu Ihrem Projekt hinzu (NPX / NPMX CLI)",
+        "createProject": "Erstellen Sie ein neues Startprojekt mit Vite + React + TypeScript + FileManGL",
+        "checkEnvironment": "Prüfen Sie die Kompatibilität der Umgebung (Node, React, WebGL2) oder öffnen Sie die Live-Demo",
+        "themeTitle": "Theme- & Farbvererbung",
+        "inheritTheme": "Wird automatisch vom übergeordneten Theme geerbt (--uxu-primary, --uxu-radius-*)",
+        "accentColor": "Oder eine eigene Akzentfarbe",
+        "radiusTitle": "Eckengeometrie (Border Radius)",
+        "radiusPresets": "Voreinstellungen: 'sharp' (4px) | 'squircle' (12px) | 'pill' (18px) oder ein Pixelwert (z. B. 14)",
+        "fontTitle": "SheetGL-Standard-Schriftskalierung (85 % - 125 %)",
+        "fontScale": "100 = 13.5px Haupttext, 12.5px Kopfzeile (SheetGL-Standard)",
+        "viewTitle": "Anfänglicher Ansichtsmodus & Bereiche",
+        "windowsExplorer": "Windows-11-Standard-Explorer",
+        "dualPane": "Zwei-Fenster-Modus (Dual-Pane) im Stil von Total Commander",
+        "spatialWorkstation": "Räumliche WebGL2-3D-Workstation",
+        "lockedVault": "Gesperrter Zero-Trust-Tresor (Gast- / schreibgeschützter Prüfmodus)"
+      },
       "theme": {
         "heading": "1.4 Theme-Vererbung (SheetGL × FileManGL), Eckenradius und Schriftskalierung",
         "intro": "Wenn **FileManGL** und **SheetGL** im selben Designsystem (z. B. **UXI**) verwendet werden, übernehmen sie mit `inheritHostTheme: true` automatisch die Farbe `--uxu-primary`, den Eckenradius `--uxu-radius-*` und die Schriftskalierung `--uxu-font-scale` des übergeordneten Themes. Sie können die Werte auch direkt über `config` oder mit CSS-Variablen anpassen:",
