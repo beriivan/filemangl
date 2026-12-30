@@ -167,6 +167,21 @@
         "codeTitle": "1.1 Terminal — Paketinstallation mit NPM / NPX / PNPM / YARN / BUN & CLI",
         "codeDescription": "Installieren Sie das Paket mit Ihrem bevorzugten Paketmanager oder erstellen Sie mit der CLI npx filemangl eine fertige Komponente bzw. ein Projekt."
       },
+      "componentProps": {
+        "heading": "1.2 <FileManGL /> Props der Hauptkomponente (FileManGLProps)",
+        "intro": "React-Props der obersten Ebene, die Sie direkt an die Komponente `<FileManGL />` übergeben können:",
+        "columnName": "Prop-Name",
+        "columnType": "TypeScript-Typ",
+        "columnRequired": "Erforderlich",
+        "columnDescription": "Beschreibung & Zweck",
+        "yes": "Ja",
+        "optional": "Optional",
+        "config": "Das zentrale Konfigurationsobjekt mit den Einstellungen für Ansicht, Theme, Eckenradius, Schriftskalierung, Treiber, Kontingent und Berechtigungen (mit `DEFAULT_FILE_MANAGER_CONFIG` erweiterbar).",
+        "onConfigChange": "Wird aufgerufen, wenn der Benutzer im Explorer das Theme, die Sprache, die Zwei-Fenster-Ansicht (Dual-Pane) oder den Ansichtsmodus ändert; hält den übergeordneten State synchron.",
+        "customDriver": "Ermöglicht es, einen eigenen Speichertreiber (z. B. AWS S3, Supabase, IndexedDB, GraphQL) direkt einzubinden.",
+        "isFullscreen": "Legt fest, ob der Explorer im Vollbildmodus (fixed inset-0 z-50) läuft.",
+        "onToggleFullscreen": "Callback-Funktion, die beim Klick auf die Vollbild-Schaltfläche oben rechts aufgerufen wird."
+      },
       "theme": {
         "heading": "1.4 Theme-Vererbung (SheetGL × FileManGL), Eckenradius und Schriftskalierung",
         "intro": "Wenn **FileManGL** und **SheetGL** im selben Designsystem (z. B. **UXI**) verwendet werden, übernehmen sie mit `inheritHostTheme: true` automatisch die Farbe `--uxu-primary`, den Eckenradius `--uxu-radius-*` und die Schriftskalierung `--uxu-font-scale` des übergeordneten Themes. Sie können die Werte auch direkt über `config` oder mit CSS-Variablen anpassen:",

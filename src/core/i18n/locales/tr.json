@@ -167,6 +167,21 @@
         "codeTitle": "1.1 Terminal — NPM / NPX / PNPM / YARN / BUN Paket Kurulumu & CLI",
         "codeDescription": "Paketi tercih ettiğiniz paket yöneticisiyle kurun veya npx filemangl CLI ile hazır bileşen/proje oluşturun."
       },
+      "componentProps": {
+        "heading": "1.2 <FileManGL /> Ana Bileşen Props (FileManGLProps)",
+        "intro": "`<FileManGL />` bileşenine doğrudan geçilebilen üst seviye React prop'ları:",
+        "columnName": "Prop Adı",
+        "columnType": "TypeScript Tipi",
+        "columnRequired": "Zorunlu",
+        "columnDescription": "Açıklama & Kullanım Amacı",
+        "yes": "Evet",
+        "optional": "Opsiyonel",
+        "config": "Görünüm, tema, border-radius, font ölçeği, sürücü, kota ve yetki bayraklarını tutan ana konfigürasyon nesnesi (`DEFAULT_FILE_MANAGER_CONFIG` ile genişletilebilir).",
+        "onConfigChange": "Kullanıcı gezgin içinden tema, dil, çift panel (dual-pane) veya görünüm modunu değiştirdiğinde tetiklenir; üst state'i senkronize tutar.",
+        "customDriver": "Kendi yazdığınız özel depolama sürücüsünü (ör. AWS S3, Supabase, IndexedDB, GraphQL) doğrudan enjekte etmenizi sağlar.",
+        "isFullscreen": "Gezginin tam ekran (fixed inset-0 z-50) modunda çalışıp çalışmadığını belirler.",
+        "onToggleFullscreen": "Sağ üst tam ekran butonuna tıklandığında çağrılan geri çağırma fonksiyonu."
+      },
       "theme": {
         "heading": "1.4 Tema Kalıtsallığı (SheetGL × FileManGL), Border Radius ve Font Ölçeği Ayarlama",
         "intro": "**FileManGL** ve **SheetGL** aynı tasarım sisteminde (ör. **UXI**) kullanıldığında `inheritHostTheme: true` sayesinde üst temanın `--uxu-primary` rengini, `--uxu-radius-*` köşe yuvarlaklığını ve `--uxu-font-scale` yazı ölçeğini otomatik olarak miras alır. Ayrıca doğrudan `config` üzerinden veya CSS değişkenleriyle de özelleştirilebilir:",

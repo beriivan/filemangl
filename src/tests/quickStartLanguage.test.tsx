@@ -1,6 +1,7 @@
 import React from 'react';
 import { describe, expect, it, vi } from 'vitest';
 import { render, screen } from '@testing-library/react';
+import { ComponentPropsSection } from '../components/docs/modules/quickstart/ComponentPropsSection';
 import { InstallSection } from '../components/docs/modules/quickstart/InstallSection';
 import { PresetsSection } from '../components/docs/modules/quickstart/PresetsSection';
 import { DICTIONARIES, I18nProvider } from '../core/i18n/I18nProvider';
@@ -53,6 +54,15 @@ describe('QuickStart bölümlerinin dili', () => {
   it.each(LOCALES)('%s dilinde yükleme bölümü sözlükten gelir', (locale) => {
     const texts = DICTIONARIES[locale].docs.quickstart.upload;
     const { container } = renderIn(locale, <UploadSection />);
+
+    Object.values(texts).forEach((text) => {
+      expect(container).toHaveTextContent(withoutMarks(text));
+    });
+  });
+  
+  it.each(LOCALES)('%s dilinde props bölümü sözlükten gelir', (locale) => {
+    const texts = DICTIONARIES[locale].docs.quickstart.componentProps;
+    const { container } = renderIn(locale, <ComponentPropsSection />);
 
     Object.values(texts).forEach((text) => {
       expect(container).toHaveTextContent(withoutMarks(text));

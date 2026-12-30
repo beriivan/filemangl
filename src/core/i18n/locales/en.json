@@ -167,6 +167,21 @@
         "codeTitle": "1.1 Terminal — NPM / NPX / PNPM / YARN / BUN Package Installation & CLI",
         "codeDescription": "Install the package with your preferred package manager, or create a ready-made component/project with the npx filemangl CLI."
       },
+      "componentProps": {
+        "heading": "1.2 <FileManGL /> Main Component Props (FileManGLProps)",
+        "intro": "Top-level React props you can pass directly to the `<FileManGL />` component:",
+        "columnName": "Prop Name",
+        "columnType": "TypeScript Type",
+        "columnRequired": "Required",
+        "columnDescription": "Description & Purpose",
+        "yes": "Yes",
+        "optional": "Optional",
+        "config": "The main configuration object that holds the view, theme, border radius, font scale, driver, quota and permission flags (can be extended with `DEFAULT_FILE_MANAGER_CONFIG`).",
+        "onConfigChange": "Called when the user changes the theme, language, dual-pane or view mode inside the explorer; keeps the parent state in sync.",
+        "customDriver": "Lets you directly inject your own custom storage driver (e.g. AWS S3, Supabase, IndexedDB, GraphQL).",
+        "isFullscreen": "Sets whether the explorer runs in fullscreen mode (fixed inset-0 z-50).",
+        "onToggleFullscreen": "Callback function that is called when the fullscreen button at the top right is clicked."
+      },
       "theme": {
         "heading": "1.4 Theme Inheritance (SheetGL × FileManGL), Border Radius and Font Scale",
         "intro": "When **FileManGL** and **SheetGL** are used in the same design system (e.g. **UXI**), `inheritHostTheme: true` lets them inherit the host theme's `--uxu-primary` color, `--uxu-radius-*` corner radius and `--uxu-font-scale` font scale automatically. You can also customize them directly through `config` or with CSS variables:",
