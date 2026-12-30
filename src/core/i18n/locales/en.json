@@ -182,6 +182,24 @@
         "isFullscreen": "Sets whether the explorer runs in fullscreen mode (fixed inset-0 z-50).",
         "onToggleFullscreen": "Callback function that is called when the fullscreen button at the top right is clicked."
       },
+      "configReference": {
+        "heading": "1.3 IFileManagerConfig — Full Options and Settings Reference",
+        "countLabel": "Options",
+        "intro": "Use the category buttons or the search box below to filter the options instantly.",
+        "searchLabel": "Search options",
+        "searchPlaceholder": "Search options (e.g. borderRadius, fontScale, quota)...",
+        "all": "All",
+        "theme": "🎨 Theme, Radius & Font",
+        "storage": "💾 Storage & Quota",
+        "ui": "🖥️ Panels & Explorer UX",
+        "webgl": "🚀 WebGL2, ZIP & Productivity",
+        "security": "🛡️ ACL, POSIX & Security",
+        "columnName": "Option (config.*)",
+        "columnCategory": "Category",
+        "columnType": "Accepted Values / Type",
+        "columnDefault": "Default",
+        "columnDescription": "Detailed Description"
+      },
       "theme": {
         "heading": "1.4 Theme Inheritance (SheetGL × FileManGL), Border Radius and Font Scale",
         "intro": "When **FileManGL** and **SheetGL** are used in the same design system (e.g. **UXI**), `inheritHostTheme: true` lets them inherit the host theme's `--uxu-primary` color, `--uxu-radius-*` corner radius and `--uxu-font-scale` font scale automatically. You can also customize them directly through `config` or with CSS variables:",

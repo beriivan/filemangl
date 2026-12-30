@@ -8,6 +8,7 @@ import { DICTIONARIES, I18nProvider } from '../core/i18n/I18nProvider';
 import type { SupportedLocale } from '../core/contracts/types';
 import { ThemeSection } from '../components/docs/modules/quickstart/ThemeSection';
 import { UploadSection } from '../components/docs/modules/quickstart/UploadSection';
+import { ConfigReferenceSection } from '../components/docs/modules/quickstart/ConfigReferenceSection';
 
 const LOCALES: SupportedLocale[] = ['tr', 'en', 'de', 'ru'];
 
@@ -50,7 +51,7 @@ describe('QuickStart bölümlerinin dili', () => {
     expect(screen.getByText(texts.codeTitle)).toBeInTheDocument();
     expect(screen.getByText(texts.codeDescription)).toBeInTheDocument();
   });
-  
+
   it.each(LOCALES)('%s dilinde yükleme bölümü sözlükten gelir', (locale) => {
     const texts = DICTIONARIES[locale].docs.quickstart.upload;
     const { container } = renderIn(locale, <UploadSection />);
@@ -59,13 +60,25 @@ describe('QuickStart bölümlerinin dili', () => {
       expect(container).toHaveTextContent(withoutMarks(text));
     });
   });
-  
+
   it.each(LOCALES)('%s dilinde props bölümü sözlükten gelir', (locale) => {
     const texts = DICTIONARIES[locale].docs.quickstart.componentProps;
     const { container } = renderIn(locale, <ComponentPropsSection />);
 
     Object.values(texts).forEach((text) => {
       expect(container).toHaveTextContent(withoutMarks(text));
+    });
+  });
+
+  it.each(LOCALES)('%s dilinde ayarlar bölümü sözlükten gelir', (locale) => {
+    const { searchLabel, searchPlaceholder, ...texts } =
+      DICTIONARIES[locale].docs.quickstart.configReference;
+    const { container } = renderIn(locale, <ConfigReferenceSection />);
+
+    const searchBox = screen.getByRole('textbox', { name: searchLabel });
+    expect(searchBox).toHaveAttribute('placeholder', searchPlaceholder);
+    Object.values(texts).forEach((text) => {
+      expect(container).toHaveTextContent(text);
     });
   });
 });

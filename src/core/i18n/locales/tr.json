@@ -182,6 +182,24 @@
         "isFullscreen": "Gezginin tam ekran (fixed inset-0 z-50) modunda çalışıp çalışmadığını belirler.",
         "onToggleFullscreen": "Sağ üst tam ekran butonuna tıklandığında çağrılan geri çağırma fonksiyonu."
       },
+      "configReference": {
+        "heading": "1.3 IFileManagerConfig — Tüm Özellikler ve Ayarlar Referansı",
+        "countLabel": "Özellik",
+        "intro": "Aşağıdaki kategori butonlarıyla veya arama kutusuyla istediğiniz özelliği anında filtreleyebilirsiniz.",
+        "searchLabel": "Özellik ara",
+        "searchPlaceholder": "Özellik ara (ör. borderRadius, fontScale, quota)...",
+        "all": "Tümü",
+        "theme": "🎨 Tema, Radius & Font",
+        "storage": "💾 Depolama & Kota",
+        "ui": "🖥️ Paneller & Gezgin UX",
+        "webgl": "🚀 WebGL2, ZIP & Üretkenlik",
+        "security": "🛡️ ACL, POSIX & Güvenlik",
+        "columnName": "Özellik (config.*)",
+        "columnCategory": "Kategori",
+        "columnType": "Kabul Edilen Değerler / Tip",
+        "columnDefault": "Varsayılan",
+        "columnDescription": "Detaylı Açıklama"
+      },
       "theme": {
         "heading": "1.4 Tema Kalıtsallığı (SheetGL × FileManGL), Border Radius ve Font Ölçeği Ayarlama",
         "intro": "**FileManGL** ve **SheetGL** aynı tasarım sisteminde (ör. **UXI**) kullanıldığında `inheritHostTheme: true` sayesinde üst temanın `--uxu-primary` rengini, `--uxu-radius-*` köşe yuvarlaklığını ve `--uxu-font-scale` yazı ölçeğini otomatik olarak miras alır. Ayrıca doğrudan `config` üzerinden veya CSS değişkenleriyle de özelleştirilebilir:",

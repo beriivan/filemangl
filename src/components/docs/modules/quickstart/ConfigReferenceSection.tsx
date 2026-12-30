@@ -1,13 +1,17 @@
 import React from 'react';
+import { useI18n } from '../../../../core/i18n/I18nProvider';
 import { ConfigPropertyTable } from './ConfigPropertyTable';
 import { ALL_CONFIG_PROPERTIES } from './configProperties';
-import type { ConfigCategoryFilter, ConfigPropertyDocRow } from './quickStartTypes';
+import type { ConfigCategoryFilter } from './quickStartTypes';
 import { useConfigFilter } from './useConfigFilter';
 
-const countByCategory = (category: ConfigPropertyDocRow['category']) =>
-  ALL_CONFIG_PROPERTIES.filter((item) => item.category === category).length;
+const CATEGORIES: ConfigCategoryFilter[] = ['all', 'theme', 'storage', 'ui', 'webgl', 'security'];
+
+const countByCategory = (category: ConfigCategoryFilter) =>
+  ALL_CONFIG_PROPERTIES.filter((item) => category === 'all' || item.category === category).length;
 
 export const ConfigReferenceSection: React.FC = () => {
+  const { t } = useI18n();
   const { catFilter, setCatFilter, propSearch, setPropSearch, filteredProps } = useConfigFilter();
 
   return (
@@ -22,49 +26,39 @@ export const ConfigReferenceSection: React.FC = () => {
               tune
             </span>
             <span>
-              1.3 IFileManagerConfig — Tüm Özellikler ve Ayarlar Referansı (
-              {ALL_CONFIG_PROPERTIES.length} Özellik)
+              {t('docs.quickstart.configReference.heading')} ({ALL_CONFIG_PROPERTIES.length}{' '}
+              {t('docs.quickstart.configReference.countLabel')})
             </span>
           </h3>
           <p className="text-xs text-slate-400 mt-0.5">
-            Aşağıdaki kategori butonlarıyla veya arama kutusuyla istediğiniz özelliği anında
-            filtreleyebilirsiniz.
+            {t('docs.quickstart.configReference.intro')}
           </p>
         </div>
 
         <input
           type="text"
-          aria-label="Özellik ara"
+          aria-label={t('docs.quickstart.configReference.searchLabel')}
           value={propSearch}
           onChange={(e) => setPropSearch(e.target.value)}
-          placeholder="Özellik ara (ör. borderRadius, fontScale, quota)..."
+          placeholder={t('docs.quickstart.configReference.searchPlaceholder')}
           className="w-full sm:w-72 bg-slate-950 border border-slate-700 focus:border-blue-500 rounded-lg px-3 py-1.5 text-xs text-white focus:outline-none"
         />
       </div>
 
       <div className="flex flex-wrap items-center gap-1.5">
-        {(
-          [
-            { id: 'all', label: `Tümü (${ALL_CONFIG_PROPERTIES.length})` },
-            { id: 'theme', label: `🎨 Tema, Radius & Font (${countByCategory('theme')})` },
-            { id: 'storage', label: `💾 Depolama & Kota (${countByCategory('storage')})` },
-            { id: 'ui', label: `🖥️ Paneller & Gezgin UX (${countByCategory('ui')})` },
-            { id: 'webgl', label: `🚀 WebGL2, ZIP & Üretkenlik (${countByCategory('webgl')})` },
-            { id: 'security', label: `🛡️ ACL, POSIX & Güvenlik (${countByCategory('security')})` },
-          ] as Array<{ id: ConfigCategoryFilter; label: string }>
-        ).map((tab) => (
+        {CATEGORIES.map((category) => (
           <button
-            key={tab.id}
+            key={category}
             type="button"
-            aria-pressed={catFilter === tab.id}
-            onClick={() => setCatFilter(tab.id)}
+            aria-pressed={catFilter === category}
+            onClick={() => setCatFilter(category)}
             className={`px-3 py-1.5 rounded-lg text-xs font-semibold border transition ${
-              catFilter === tab.id
+              catFilter === category
                 ? 'bg-blue-600 text-white border-blue-500'
                 : 'bg-slate-900/80 text-slate-300 border-slate-800 hover:bg-slate-800'
             }`}
           >
-            {tab.label}
+            {t(`docs.quickstart.configReference.${category}`)} ({countByCategory(category)})
           </button>
         ))}
       </div>

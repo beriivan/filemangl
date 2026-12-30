@@ -182,6 +182,24 @@
         "isFullscreen": "Legt fest, ob der Explorer im Vollbildmodus (fixed inset-0 z-50) läuft.",
         "onToggleFullscreen": "Callback-Funktion, die beim Klick auf die Vollbild-Schaltfläche oben rechts aufgerufen wird."
       },
+      "configReference": {
+        "heading": "1.3 IFileManagerConfig — Referenz aller Optionen und Einstellungen",
+        "countLabel": "Optionen",
+        "intro": "Mit den Kategorie-Schaltflächen oder dem Suchfeld können Sie die Optionen sofort filtern.",
+        "searchLabel": "Optionen suchen",
+        "searchPlaceholder": "Optionen suchen (z. B. borderRadius, fontScale, quota)...",
+        "all": "Alle",
+        "theme": "🎨 Theme, Radius & Schrift",
+        "storage": "💾 Speicher & Kontingent",
+        "ui": "🖥️ Bereiche & Explorer-UX",
+        "webgl": "🚀 WebGL2, ZIP & Produktivität",
+        "security": "🛡️ ACL, POSIX & Sicherheit",
+        "columnName": "Option (config.*)",
+        "columnCategory": "Kategorie",
+        "columnType": "Zulässige Werte / Typ",
+        "columnDefault": "Standard",
+        "columnDescription": "Ausführliche Beschreibung"
+      },
       "theme": {
         "heading": "1.4 Theme-Vererbung (SheetGL × FileManGL), Eckenradius und Schriftskalierung",
         "intro": "Wenn **FileManGL** und **SheetGL** im selben Designsystem (z. B. **UXI**) verwendet werden, übernehmen sie mit `inheritHostTheme: true` automatisch die Farbe `--uxu-primary`, den Eckenradius `--uxu-radius-*` und die Schriftskalierung `--uxu-font-scale` des übergeordneten Themes. Sie können die Werte auch direkt über `config` oder mit CSS-Variablen anpassen:",
