@@ -1,8 +1,10 @@
 import { useState } from 'react';
 import { ALL_CONFIG_PROPERTIES } from './configProperties';
 import type { ConfigCategoryFilter } from './quickStartTypes';
+import { useI18n } from '../../../../core/i18n/I18nProvider';
 
 export const useConfigFilter = () => {
+  const { t } = useI18n();
   const [catFilter, setCatFilter] = useState<ConfigCategoryFilter>('all');
   const [propSearch, setPropSearch] = useState('');
 
@@ -13,7 +15,7 @@ export const useConfigFilter = () => {
       !q ||
       item.prop.toLowerCase().includes(q) ||
       item.type.toLowerCase().includes(q) ||
-      item.description.toLowerCase().includes(q);
+      t(`docs.quickstart.configDescriptions.${item.prop}`).toLowerCase().includes(q);
     return matchCat && matchQuery;
   });
 

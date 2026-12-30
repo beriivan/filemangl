@@ -39,7 +39,7 @@ export const ConfigPropertyTable: React.FC<ConfigPropertyTableProps> = ({ rows }
                 {item.defaultVal}
               </td>
               <td className="py-2.5 px-3.5 text-slate-200 font-sans leading-relaxed">
-                {item.description}
+                {t(`docs.quickstart.configDescriptions.${item.prop}`)}
               </td>
             </tr>
           ))}

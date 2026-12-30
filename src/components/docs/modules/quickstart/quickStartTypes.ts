@@ -11,5 +11,4 @@ export interface ConfigPropertyDocRow {
   category: Exclude<ConfigCategoryFilter, 'all'>;
   type: string;
   defaultVal: string;
-  description: string;
 }

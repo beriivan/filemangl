@@ -1,7 +1,7 @@
 import React from 'react';
 import { describe, expect, it, vi } from 'vitest';
-import { render, screen } from '@testing-library/react';
-import { ComponentPropsSection } from '../components/docs/modules/quickstart/ComponentPropsSection';
+
+import { fireEvent, render, screen } from '@testing-library/react';import { ComponentPropsSection } from '../components/docs/modules/quickstart/ComponentPropsSection';
 import { InstallSection } from '../components/docs/modules/quickstart/InstallSection';
 import { PresetsSection } from '../components/docs/modules/quickstart/PresetsSection';
 import { DICTIONARIES, I18nProvider } from '../core/i18n/I18nProvider';
@@ -80,5 +80,19 @@ describe('QuickStart bölümlerinin dili', () => {
     Object.values(texts).forEach((text) => {
       expect(container).toHaveTextContent(text);
     });
+  });
+
+  it.each(LOCALES)('%s dilinde ayar açıklamaları görünür ve aranabilir', (locale) => {
+    const { configDescriptions, configReference } = DICTIONARIES[locale].docs.quickstart;
+    const { container } = renderIn(locale, <ConfigReferenceSection />);
+
+    Object.values(configDescriptions).forEach((text) => {
+      expect(container).toHaveTextContent(text);
+    });
+
+    const searchBox = screen.getByRole('textbox', { name: configReference.searchLabel });
+    fireEvent.change(searchBox, { target: { value: configDescriptions.showHiddenFiles } });
+    expect(container.querySelectorAll('tbody tr')).toHaveLength(1);
+    expect(screen.getByText('showHiddenFiles')).toBeInTheDocument();
   });
 });
