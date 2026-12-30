@@ -173,6 +173,15 @@
         "codeTitle": "1.4 Konfiguration von Theme, Eckenradius ('sharp' | 'squircle' | 'pill' | px) und Schriftskalierung",
         "codeDescription": "Ein Einrichtungsbeispiel mit derselben Schriftgröße (13.5px), demselben Eckenradius und derselben Akzentfarbe wie SheetGL."
       },
+      "upload": {
+        "heading": "1.5 Upload-Warteschlange (0–100 %), Ordner-Upload, Thumbnail-Cache & ZIP-Download",
+        "queueTitle": "1. Upload-Warteschlange im Google-Drive-Stil & Ordner-Upload",
+        "queueText": "Unterstützt das Hochladen mehrerer Dateien und ganzer Ordner mit allen Unterordnern (**Ordner-Upload**, `webkitdirectory`). Die Warteschlange unten rechts zeigt für jede Datei den Fortschritt von `0% → 100%` in Echtzeit, die Geschwindigkeit und die SHA-256-Prüfung an.",
+        "cacheTitle": "2. Zweistufiger Thumbnail-Cache (L1 LRU + IndexedDB)",
+        "cacheText": "`ThumbnailCacheService` wandelt hochgeladene Bilder in 256px große WebP/PNG-Vorschaubilder um. Sie werden im L1-LRU-Cache im Arbeitsspeicher und im L2-Cache `IndexedDB` des Browsers gespeichert und beim Ordnerwechsel sofort geladen.",
+        "zipTitle": "3. Auswahlrahmen (Marquee) & Ordner als ZIP herunterladen",
+        "zipText": "Mit `enableRubberBandSelection: true` und `enableArchiveCompression: true` können Sie mehrere mit der Maus ausgewählte Elemente oder einen Ordner samt seiner gesamten Unterordnerstruktur mit einem Klick als `.zip` herunterladen."
+      },
       "presets": {
         "heading": "1.6 Vorgefertigte Konfigurationsprofile (CONFIG_PRESETS)",
         "codeTitle": "Modus mit fertigen Profilen in einer Zeile wechseln",

@@ -173,6 +173,15 @@
         "codeTitle": "1.4 Theme, Border Radius ('sharp' | 'squircle' | 'pill' | px) and Font Scale Configuration",
         "codeDescription": "A setup example that shares the same font size (13.5px), corner radius and accent color as SheetGL."
       },
+      "upload": {
+        "heading": "1.5 Upload Queue (0–100%), Folder Upload, Thumbnail Cache & ZIP Download",
+        "queueTitle": "1. Google Drive-Style Upload Queue & Folder Upload",
+        "queueText": "Supports uploading multiple files and whole folders with all their subfolders (**Folder Upload**, `webkitdirectory`). The queue tray that opens at the bottom right shows real-time progress from `0% → 100%`, speed and SHA-256 verification for each file.",
+        "cacheTitle": "2. Two-Layer Thumbnail Cache (L1 LRU + IndexedDB)",
+        "cacheText": "`ThumbnailCacheService` converts uploaded images into 256px WebP/PNG thumbnails. They are stored in the L1 in-memory LRU cache and the L2 browser `IndexedDB` cache, so they load instantly when you switch folders.",
+        "zipTitle": "3. Selection Box (Marquee) & Folder ZIP Download",
+        "zipText": "With `enableRubberBandSelection: true` and `enableArchiveCompression: true`, you can download multiple items selected with the mouse, or a folder with its entire subfolder hierarchy, as a `.zip` in one click."
+      },
       "presets": {
         "heading": "1.6 Ready-Made Configuration Profiles (CONFIG_PRESETS)",
         "codeTitle": "Switch Modes in One Line with Ready-Made Profiles",

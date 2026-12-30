@@ -173,6 +173,15 @@
         "codeTitle": "1.4 Tema, Border Radius ('sharp' | 'squircle' | 'pill' | px) ve Font Ölçeği Konfigürasyonu",
         "codeDescription": "SheetGL ile birebir aynı font boyutu (13.5px), köşe yarıçapı ve vurgu rengini paylaşan kurulum örneği."
       },
+      "upload": {
+        "heading": "1.5 Yükleme Kuyruğu (%0–100), Klasör Yükleme, Thumbnail Cache & ZIP İndirme",
+        "queueTitle": "1. Google Drive Tarzı Yükleme Kuyruğu & Klasör Yükleme",
+        "queueText": "Çoklu dosya ve tüm alt dizinleriyle **Klasör Yükle** (`webkitdirectory`) desteği sunar. Sağ altta açılan kuyruk tepsisinde her dosya için `0% → 100%` gerçek zamanlı ilerleme, hız ve SHA-256 doğrulaması gösterilir.",
+        "cacheTitle": "2. İki Katmanlı Thumbnail Cache (L1 LRU + IndexedDB)",
+        "cacheText": "Yüklenen görseller `ThumbnailCacheService` tarafından 256px WebP/PNG küçük resme dönüştürülür; L1 bellek içi LRU ve L2 tarayıcı `IndexedDB` önbelleğine kaydedilerek klasör geçişlerinde anında yüklenir.",
+        "zipTitle": "3. Seçim Dörtgeni (Marquee) & Klasör ZIP İndirme",
+        "zipText": "`enableRubberBandSelection: true` ve `enableArchiveCompression: true` ile fareyle seçtiğiniz birden fazla öğeyi veya bir klasörü tüm alt klasör hiyerarşisiyle birlikte tek tıkla `.zip` olarak indirebilirsiniz."
+      },
       "presets": {
         "heading": "1.6 Hazır Konfigürasyon Profilleri (CONFIG_PRESETS)",
         "codeTitle": "Hazır Profillerle Tek Satırda Mod Değiştirme",

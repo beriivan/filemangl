@@ -6,6 +6,7 @@ import { PresetsSection } from '../components/docs/modules/quickstart/PresetsSec
 import { DICTIONARIES, I18nProvider } from '../core/i18n/I18nProvider';
 import type { SupportedLocale } from '../core/contracts/types';
 import { ThemeSection } from '../components/docs/modules/quickstart/ThemeSection';
+import { UploadSection } from '../components/docs/modules/quickstart/UploadSection';
 
 const LOCALES: SupportedLocale[] = ['tr', 'en', 'de', 'ru'];
 
@@ -47,5 +48,14 @@ describe('QuickStart bölümlerinin dili', () => {
     expect(screen.getByText(texts.heading)).toBeInTheDocument();
     expect(screen.getByText(texts.codeTitle)).toBeInTheDocument();
     expect(screen.getByText(texts.codeDescription)).toBeInTheDocument();
+  });
+  
+  it.each(LOCALES)('%s dilinde yükleme bölümü sözlükten gelir', (locale) => {
+    const texts = DICTIONARIES[locale].docs.quickstart.upload;
+    const { container } = renderIn(locale, <UploadSection />);
+
+    Object.values(texts).forEach((text) => {
+      expect(container).toHaveTextContent(withoutMarks(text));
+    });
   });
 });
