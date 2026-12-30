@@ -160,6 +160,13 @@
       "title": "Installation & Props",
       "subtitle": "<FileManGL /> Props, 34 Config-Optionen, Theme/Radius und Upload-Regeln",
       "badge": "Props & API",
+      "install": {
+        "chapter": "Kapitel 01 • Installation, Komponenten-Props & vollständige IFileManagerConfig-Referenz",
+        "heading": "1. Leitfaden zu Installation, <FileManGL /> Props & IFileManagerConfig-Optionen",
+        "intro": "Mit **FileManGL v1.0.5** verwalten Sie über eine einzige Komponente `<FileManGL />` und das Konfigurationsobjekt `IFileManagerConfig` alle Ansichtsmodi, den Eckenradius (`borderRadius`), die Schriftskalierung (`fontScale`), die Farbvererbung vom übergeordneten Theme (`accentColor` / `inheritHostTheme`), die Upload-Warteschlange für Dateien und Ordner, die ZIP-Archivierung und die 5-stufige Berechtigungs-Engine.",
+        "codeTitle": "1.1 Terminal — Paketinstallation mit NPM / NPX / PNPM / YARN / BUN & CLI",
+        "codeDescription": "Installieren Sie das Paket mit Ihrem bevorzugten Paketmanager oder erstellen Sie mit der CLI npx filemangl eine fertige Komponente bzw. ein Projekt."
+      },
       "theme": {
         "heading": "1.4 Theme-Vererbung (SheetGL × FileManGL), Eckenradius und Schriftskalierung",
         "intro": "Wenn **FileManGL** und **SheetGL** im selben Designsystem (z. B. **UXI**) verwendet werden, übernehmen sie mit `inheritHostTheme: true` automatisch die Farbe `--uxu-primary`, den Eckenradius `--uxu-radius-*` und die Schriftskalierung `--uxu-font-scale` des übergeordneten Themes. Sie können die Werte auch direkt über `config` oder mit CSS-Variablen anpassen:",

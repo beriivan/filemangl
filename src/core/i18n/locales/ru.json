@@ -160,6 +160,13 @@
       "title": "Установка и Props",
       "subtitle": "<FileManGL /> props, 34 опции конфигурации, тема и загрузка",
       "badge": "Props & API",
+      "install": {
+        "chapter": "Глава 01 • Установка, props компонента и полный справочник IFileManagerConfig",
+        "heading": "1. Руководство по установке, props <FileManGL /> и параметрам IFileManagerConfig",
+        "intro": "**FileManGL v1.0.5** позволяет через один компонент `<FileManGL />` и объект конфигурации `IFileManagerConfig` управлять всеми режимами отображения, радиусом углов (`borderRadius`), масштабом шрифта (`fontScale`), наследованием цвета родительской темы (`accentColor` / `inheritHostTheme`), очередью загрузки файлов и папок, архивацией в ZIP и 5-уровневым движком прав доступа.",
+        "codeTitle": "1.1 Терминал — установка пакета через NPM / NPX / PNPM / YARN / BUN и CLI",
+        "codeDescription": "Установите пакет с помощью удобного вам менеджера пакетов или создайте готовый компонент либо проект через CLI npx filemangl."
+      },
       "theme": {
         "heading": "1.4 Наследование темы (SheetGL × FileManGL), радиус углов и масштаб шрифта",
         "intro": "Когда **FileManGL** и **SheetGL** используются в одной дизайн-системе (например, **UXI**), параметр `inheritHostTheme: true` позволяет автоматически наследовать от родительской темы цвет `--uxu-primary`, радиус углов `--uxu-radius-*` и масштаб шрифта `--uxu-font-scale`. Эти значения также можно настроить напрямую через `config` или с помощью CSS-переменных:",

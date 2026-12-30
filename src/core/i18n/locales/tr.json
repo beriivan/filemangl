@@ -160,6 +160,13 @@
       "title": "Kurulum & Props Referansı",
       "subtitle": "<FileManGL /> props, 34 config ayarı, tema/radius ve yükleme seçenekleri",
       "badge": "Props & API",
+      "install": {
+        "chapter": "Bölüm 01 • Kurulum, Bileşen Props & IFileManagerConfig Tam Referansı",
+        "heading": "1. Kurulum, <FileManGL /> Props & IFileManagerConfig Özellikleri Rehberi",
+        "intro": "**FileManGL v1.0.5**, tek bir `<FileManGL />` bileşeni ve `IFileManagerConfig` yapılandırma nesnesi üzerinden tüm görünüm modlarını, köşe yuvarlaklığını (`borderRadius`), yazı ölçeğini (`fontScale`), üst tema renk kalıtsallığını (`accentColor` / `inheritHostTheme`), dosya/klasör yükleme kuyruğunu, ZIP arşivlemeyi ve 5 katmanlı izin motorunu yönetmenizi sağlar.",
+        "codeTitle": "1.1 Terminal — NPM / NPX / PNPM / YARN / BUN Paket Kurulumu & CLI",
+        "codeDescription": "Paketi tercih ettiğiniz paket yöneticisiyle kurun veya npx filemangl CLI ile hazır bileşen/proje oluşturun."
+      },
       "theme": {
         "heading": "1.4 Tema Kalıtsallığı (SheetGL × FileManGL), Border Radius ve Font Ölçeği Ayarlama",
         "intro": "**FileManGL** ve **SheetGL** aynı tasarım sisteminde (ör. **UXI**) kullanıldığında `inheritHostTheme: true` sayesinde üst temanın `--uxu-primary` rengini, `--uxu-radius-*` köşe yuvarlaklığını ve `--uxu-font-scale` yazı ölçeğini otomatik olarak miras alır. Ayrıca doğrudan `config` üzerinden veya CSS değişkenleriyle de özelleştirilebilir:",

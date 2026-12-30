@@ -160,6 +160,13 @@
       "title": "Installation & Props",
       "subtitle": "<FileManGL /> props, 34 config options, theme/radius, and upload settings",
       "badge": "Props & API",
+      "install": {
+        "chapter": "Chapter 01 • Installation, Component Props & Full IFileManagerConfig Reference",
+        "heading": "1. Installation, <FileManGL /> Props & IFileManagerConfig Options Guide",
+        "intro": "**FileManGL v1.0.5** lets you manage all view modes, corner radius (`borderRadius`), font scale (`fontScale`), host theme color inheritance (`accentColor` / `inheritHostTheme`), the file/folder upload queue, ZIP archiving and the 5-layer permission engine through a single `<FileManGL />` component and the `IFileManagerConfig` configuration object.",
+        "codeTitle": "1.1 Terminal — NPM / NPX / PNPM / YARN / BUN Package Installation & CLI",
+        "codeDescription": "Install the package with your preferred package manager, or create a ready-made component/project with the npx filemangl CLI."
+      },
       "theme": {
         "heading": "1.4 Theme Inheritance (SheetGL × FileManGL), Border Radius and Font Scale",
         "intro": "When **FileManGL** and **SheetGL** are used in the same design system (e.g. **UXI**), `inheritHostTheme: true` lets them inherit the host theme's `--uxu-primary` color, `--uxu-radius-*` corner radius and `--uxu-font-scale` font scale automatically. You can also customize them directly through `config` or with CSS variables:",
