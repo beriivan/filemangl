@@ -95,7 +95,7 @@ describe('QuickStart bölümlerinin dili', () => {
     expect(container.querySelectorAll('tbody tr')).toHaveLength(1);
     expect(screen.getByText('showHiddenFiles')).toBeInTheDocument();
   });
-  
+
   it.each(LOCALES)('%s dilinde örnek kodların notları sözlükten gelir', (locale) => {
     const { container } = renderIn(
       locale,
@@ -109,5 +109,13 @@ describe('QuickStart bölümlerinin dili', () => {
     Object.values(DICTIONARIES[locale].docs.quickstart.codeNotes).forEach((text) => {
       expect(container).toHaveTextContent(text);
     });
+  });
+
+  it.each(LOCALES)('%s dilinde kod kutusunun yazıları sözlükten gelir', (locale) => {
+    const { lines, copy } = DICTIONARIES[locale].docs.codeBlock;
+    const { container } = renderIn(locale, <InstallSection />);
+
+    expect(container).toHaveTextContent(`15 ${lines}`);
+    expect(container).toHaveTextContent(copy);
   });
 });

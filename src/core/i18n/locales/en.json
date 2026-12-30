@@ -156,6 +156,11 @@
       "nextChapter": "Next Chapter",
       "resizeHint": "Drag to resize sidebar (Double-click: Reset)"
     },
+    "codeBlock": {
+      "lines": "lines",
+      "copy": "Copy code",
+      "copied": "Copied"
+    },
     "quickstart": {
       "title": "Installation & Props",
       "subtitle": "<FileManGL /> props, 34 config options, theme/radius, and upload settings",

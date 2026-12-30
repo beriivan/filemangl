@@ -156,6 +156,11 @@
       "nextChapter": "Nächstes Kapitel",
       "resizeHint": "Ziehen zum Anpassen (Doppelklick: Zurücksetzen)"
     },
+    "codeBlock": {
+      "lines": "Zeilen",
+      "copy": "Code kopieren",
+      "copied": "Kopiert"
+    },
     "quickstart": {
       "title": "Installation & Props",
       "subtitle": "<FileManGL /> Props, 34 Config-Optionen, Theme/Radius und Upload-Regeln",

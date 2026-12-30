@@ -156,6 +156,11 @@
       "nextChapter": "Sonraki Bölüm",
       "resizeHint": "Genişliği ayarlamak için sürükleyin (Çift tık: Sıfırla)"
     },
+    "codeBlock": {
+      "lines": "satır",
+      "copy": "Kodu Kopyala",
+      "copied": "Kopyalandı"
+    },
     "quickstart": {
       "title": "Kurulum & Props Referansı",
       "subtitle": "<FileManGL /> props, 34 config ayarı, tema/radius ve yükleme seçenekleri",

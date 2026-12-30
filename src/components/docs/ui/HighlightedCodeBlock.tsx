@@ -4,6 +4,7 @@ import {
   SolidPrincipleTag,
 } from '../contracts/docTypes';
 import { SyntaxHighlighterEngine } from '../syntax/SyntaxHighlighterEngine';
+import { useI18n } from '../../../core/i18n/I18nProvider';
 
 const SOLID_BADGE_META: Record<
   SolidPrincipleTag,
@@ -40,6 +41,7 @@ export const HighlightedCodeBlock: React.FC<HighlightedCodeBlockProps> = ({
   description,
   showLineNumbers = true,
 }) => {
+  const { t } = useI18n();
   const [copied, setCopied] = useState(false);
 
   const tokenizedLines = useMemo(
@@ -89,7 +91,7 @@ export const HighlightedCodeBlock: React.FC<HighlightedCodeBlockProps> = ({
           </span>
 
           <span className="hidden sm:inline text-[10px] font-mono text-slate-400 shrink-0">
-            {tokenizedLines.length} satır
+            {tokenizedLines.length} {t('docs.codeBlock.lines')}
           </span>
 
           {solidMeta && (
@@ -114,7 +116,7 @@ export const HighlightedCodeBlock: React.FC<HighlightedCodeBlockProps> = ({
             {copied ? 'check_circle' : 'content_copy'}
           </span>
           <span className="hidden xs:inline sm:inline">
-            {copied ? 'Kopyalandı' : 'Kodu Kopyala'}
+            {copied ? t('docs.codeBlock.copied') : t('docs.codeBlock.copy')}
           </span>
         </button>
       </div>
