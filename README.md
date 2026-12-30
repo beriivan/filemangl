@@ -233,6 +233,18 @@ export default function App() {
 }
 ```
 
+### 📖 Usage Guides
+
+Short guides for everyday tasks:
+
+| Guide | English | Türkçe |
+|---|---|---|
+| Uploading files | [Read](docs/en/UPLOAD.md) | [Oku](docs/tr/UPLOAD.md) |
+| Working with folders | [Read](docs/en/FOLDERS.md) | [Oku](docs/tr/FOLDERS.md) |
+| Previewing files | [Read](docs/en/PREVIEW.md) | [Oku](docs/tr/PREVIEW.md) |
+| Permissions | [Read](docs/en/PERMISSIONS.md) | [Oku](docs/tr/PERMISSIONS.md) |
+
+
 ### Prerequisites (Local Repository Development)
 - **Node.js**: `v18.0.0` or higher (tested on Node v20 & v24)
 - **Package Manager**: `npm`, `pnpm`, or `yarn`
